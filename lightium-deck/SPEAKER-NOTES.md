@@ -16,14 +16,16 @@ Please stop me any time. I'd rather have a conversation than a monologue.
 
 ## 02 · My path  (~1:00)
 
-I studied visual communication at Bezalel, in Jerusalem.
-In the middle of it, I spent a semester at HSLU, in Lucerne. That was autumn 2014 into winter 2015.
-These are the photos. Shared dinners, a lot of snow, and the sheep that were our neighbours.
-*(beat)*
-After graduating, I joined Lightricks. I grew from leading six designers to heading product creative, with thirteen people across motion, graphics and 3D.
-Then four years at AI21 Labs, making a hard technology — language models — clear for buyers.
-For the last year and a bit, I've freelanced for companies like Notch and Elementor.
-And now, twelve years after Lucerne, I'd like to come back to Switzerland. Not for the snow. For this job.
+Quick version of my path.
+I studied visual communication at Bezalel, in Jerusalem. *(Bezalel photo line — TBD once photos are in.)*
+Halfway through, I did an exchange semester at HSLU, in Lucerne. Autumn 2014, into a very snowy winter.
+Shared dinners. Castles. And the sheep — they were our neighbours.
+I liked it enough that I came back to visit. That's 2016, and some alpacas.
+Then: Lightricks, where I grew from leading six designers to heading product creative.
+Four years at AI21 Labs, making language models clear for buyers.
+Freelance for the last year and a bit — Notch, Elementor, and others.
+*(point at the empty frame)*
+And this one is still empty. I'd like to take it in Zürich.
 
 ---
 

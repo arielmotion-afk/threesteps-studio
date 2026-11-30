@@ -82,11 +82,14 @@ h2 { font-size: 72px; }
 .node.next::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 16px var(--accent); }
 .node.next .org, .node.next .yr { color: var(--accent); }
 
-.photos { position: absolute; top: 340px; display: flex; gap: 12px; }
-.photos figure { width: 178px; }
-.photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(.3) contrast(1.02); border: 1px solid var(--line); }
-.photos figcaption { margin-top: 8px; font-family: var(--mono); font-size: 14px; letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; }
-.photos::after { content: ""; position: absolute; left: 21px; top: 100%; width: 1px; height: 26px; background: var(--ink-3); }
+.strip .ph { position: absolute; top: 370px; width: 150px; }
+.strip .ph img, .strip .ph .img { display: block; width: 150px; height: 150px; object-fit: cover; border: 1px solid var(--line); filter: grayscale(.3) contrast(1.02); }
+.strip .ph:nth-child(odd) { transform: rotate(-1.2deg); } .strip .ph:nth-child(even) { transform: rotate(1deg); }
+.strip .ph .img { display: grid; place-items: center; text-align: center; border: 1px dashed var(--ink-3); font-family: var(--mono); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.strip .ph figcaption { margin-top: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; white-space: nowrap; }
+.strip .ph.next { transform: rotate(-1.5deg); }
+.strip .ph.next .img { border-color: var(--accent); color: var(--accent); font-size: 56px; font-family: var(--sans); }
+.strip .ph.next figcaption { color: var(--accent); }
 
 /* ---------- 09 · Lightium from the outside ---------- */
 .s-out h2 { position: absolute; left: var(--pad); top: 150px; font-size: 64px; color: var(--ink-2); }
@@ -132,22 +135,28 @@ h2 { font-size: 72px; }
   <!-- 02 -->
   <section class="slide s-path" data-n="02">
     <div class="label"><b>02</b> / 11 — My path</div>
-    <h2>Twelve years later,<br><span class="dim">back to Switzerland.</span></h2>
+    <h2>Lucerne, 2014.<br><span class="dim">Zürich, next?</span></h2>
 
-    <div class="photos" style="left: 380px;">
-      <figure><img src="media/hslu-dinner-2014.jpg" alt="Shared dinner with exchange students, Lucerne"><figcaption>Oct 2014</figcaption></figure>
-      <figure><img src="media/hslu-sheep-2014.jpg" alt="Sheep grazing on a hillside, the neighbours"><figcaption>Dec 2014</figcaption></figure>
-      <figure><img src="media/hslu-snow-2015.jpg" alt="Ariel and a friend in the snow, Lucerne"><figcaption>Jan 2015</figcaption></figure>
-      <figure><img src="media/hslu-forest-2015.jpg" alt="Snowy forest walk"><figcaption>Jan 2015</figcaption></figure>
-      <figure><img src="media/hslu-castle-2015.jpg" alt="Castle wall at dusk with Alps behind"><figcaption>Jan 2015</figcaption></figure>
+    <div class="strip">
+      <figure class="ph todo" style="left: 120px;"><div class="img">Bezalel<br>photo</div><figcaption>Jerusalem</figcaption></figure>
+      <figure class="ph todo" style="left: 282px;"><div class="img">Bezalel<br>photo</div><figcaption>Jerusalem</figcaption></figure>
+
+      <figure class="ph" style="left: 470px;"><img src="media/hslu-dinner-2014.jpg" alt="Shared dinner with exchange students, Lucerne"><figcaption>Oct 2014</figcaption></figure>
+      <figure class="ph" style="left: 632px;"><img src="media/hslu-sheep-2014.jpg" alt="Sheep on the hillside: the neighbours"><figcaption>The neighbours</figcaption></figure>
+      <figure class="ph" style="left: 794px;"><img src="media/hslu-snow-2015.jpg" alt="Ariel and a friend in the snow, Lucerne"><figcaption>Jan 2015</figcaption></figure>
+      <figure class="ph" style="left: 956px;"><img src="media/hslu-castle-2015.jpg" alt="Castle wall at dusk, Alps behind"><figcaption>Jan 2015</figcaption></figure>
+
+      <figure class="ph" style="left: 1144px;"><img src="media/swiss-alpacas-2016.jpg" alt="Alpacas grazing on a Swiss farm"><figcaption>2016 · back again</figcaption></figure>
+
+      <figure class="ph next" style="left: 1540px;"><div class="img">?</div><figcaption>Zürich · photo pending</figcaption></figure>
     </div>
 
     <div class="track"><div class="lit"></div></div>
     <div class="node" style="left: 120px;"><div class="yr">→ 2017</div><div class="what"><div class="org">Bezalel</div><div class="sub">B.Des. Visual<br>Communication</div></div></div>
-    <div class="node" style="left: 395px;"><div class="yr">2014–15</div><div class="what"><div class="org">HSLU</div><div class="sub">Exchange semester,<br>Lucerne</div></div></div>
-    <div class="node" style="left: 670px;"><div class="yr">2017–2022</div><div class="what"><div class="org">Lightricks</div><div class="sub">Design Team Lead →<br>Head of Product Creative</div></div></div>
-    <div class="node" style="left: 945px;"><div class="yr">2022–2026</div><div class="what"><div class="org">AI21 Labs</div><div class="sub">Senior Marketing Designer<br>&amp; Video Lead</div></div></div>
-    <div class="node" style="left: 1220px;"><div class="yr">2025–now</div><div class="what"><div class="org">Freelance</div><div class="sub">Notch, Elementor, Island,<br>Noma, Loora, Dappas</div></div></div>
+    <div class="node" style="left: 470px;"><div class="yr">2014–15</div><div class="what"><div class="org">HSLU</div><div class="sub">Exchange semester,<br>Lucerne</div></div></div>
+    <div class="node" style="left: 760px;"><div class="yr">2017–2022</div><div class="what"><div class="org">Lightricks</div><div class="sub">Team Lead →<br>Head of Product Creative</div></div></div>
+    <div class="node" style="left: 1040px;"><div class="yr">2022–2026</div><div class="what"><div class="org">AI21 Labs</div><div class="sub">Senior Marketing<br>Designer &amp; Video Lead</div></div></div>
+    <div class="node" style="left: 1290px;"><div class="yr">2025–now</div><div class="what"><div class="org">Freelance</div><div class="sub">Notch, Elementor,<br>Island, Noma…</div></div></div>
     <div class="node next" style="left: 1540px;"><div class="yr">Next</div><div class="what"><div class="org">Lightium</div><div class="sub">Marketing Lead,<br>Content &amp; Brand</div></div></div>
     <div class="foot l">Ariel Paz</div>
   </section>
