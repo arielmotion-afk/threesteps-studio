@@ -1,122 +1,142 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="ice">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Ariel Paz · Lightium</title>
+<script>
+  // theme: ?theme=night or the last one picked (T toggles). Ice chrome is the portfolio default.
+  (function () {
+    let t = new URLSearchParams(location.search).get('theme');
+    try { t = t || localStorage.getItem('deck-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t === 'night' ? 'night' : 'ice';
+  }());
+</script>
 <style>
-@font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.ttf") format("truetype"); font-weight: 100 900; }
-@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Mona Sans"; src: url("fonts/MonaSans-Wide.woff2") format("woff2"); font-weight: 500 900; font-stretch: 125%; }
+@font-face { font-family: "Inter Tight"; src: url("fonts/InterTight.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/Bricolage.woff2") format("woff2"); font-weight: 400 500; }
 
+/* Portfolio tokens (css/v2.css): Ice chrome */
 :root {
-  --bg: #0A0C0F;
-  --bg-2: #11151A;
-  --ink: #E9ECEF;
-  --ink-2: #9AA3AD;
-  --ink-3: #5B646E;
-  --line: #222A33;
-  --accent: #53D6E8;          /* the one accent — swap here */
-  --sans: "Geist", system-ui, sans-serif;
-  --mono: "Geist Mono", ui-monospace, monospace;
-  --W: 1920px; --H: 1080px;
-  --pad: 120px;
+  --field: #E4E9F1;          /* ice chrome */
+  --surface: #FFFFFF;
+  --surface-2: #F1F4F9;
+  --ink: #060A16;
+  --ink-2: #2B3140;
+  --muted: #737B8C;
+  --line: #D2D8E3;
+  --mark: #35F2BE;           /* electric mint: highlights only, never text */
+  --chip-bg: #060A16; --chip-ink: #E4E9F1;
+  --glow-a: rgba(63, 182, 255, .55);
+  --glow-b: rgba(169, 139, 255, .50);
+  --shadow: 0 1px 2px rgba(6,10,22,.06), 0 12px 32px rgba(6,10,22,.08);
+
+  --head: "Mona Sans", "Inter Tight", sans-serif;
+  --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --label: "Bricolage Grotesque", "Inter Tight", sans-serif;
+  --radius: 20px;
+  --W: 1920px; --H: 1080px; --pad: 120px;
 }
+/* Night: the same system on the dark field */
+:root[data-theme="night"] {
+  --field: #060A16;
+  --surface: #0E1426;
+  --surface-2: #0A1020;
+  --ink: #E4E9F1;
+  --ink-2: #B9C1CF;
+  --muted: #7A8396;
+  --line: #1C2438;
+  --chip-bg: #E4E9F1; --chip-ink: #060A16;
+  --glow-a: rgba(47, 123, 255, .45);
+  --glow-b: rgba(143, 107, 255, .38);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.35);
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #000; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+html, body { height: 100%; background: #000; color: var(--ink); font-family: var(--display); -webkit-font-smoothing: antialiased; }
 body { overflow: hidden; }
 
 /* stage: fixed 1920×1080, scaled to fit the window */
 .deck { position: absolute; left: 50%; top: 50%; width: var(--W); height: var(--H); transform-origin: 0 0; }
 .slide {
-  position: absolute; inset: 0; background: var(--bg); overflow: hidden;
-  opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s;
+  position: absolute; inset: 0; background: var(--field); overflow: hidden;
+  opacity: 0; visibility: hidden; transition: opacity .4s cubic-bezier(.2,0,0,1), visibility 0s linear .4s;
 }
-.slide.active { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+.slide.active { opacity: 1; visibility: visible; transition: opacity .4s cubic-bezier(.2,0,0,1); }
 
-/* faint engineering grid */
-.slide::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(to right, rgba(255,255,255,.028) 1px, transparent 1px);
-  background-size: calc((var(--W) - 2 * var(--pad)) / 12) 100%;
-  background-position: var(--pad) 0;
-}
+/* the portfolio's two glows, breathing slowly in a corner (static slides) */
+.glow::before, .glow::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; filter: blur(40px); }
+.glow::before { width: 1400px; height: 900px; right: -420px; bottom: -560px; background: radial-gradient(closest-side, var(--glow-a), transparent); animation: breathe 16s ease-in-out infinite; }
+.glow::after  { width: 1000px; height: 700px; right: 240px; bottom: -520px; background: radial-gradient(closest-side, var(--glow-b), transparent); animation: breathe 21s ease-in-out -6s infinite; }
+@keyframes breathe { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-30px, -16px) scale(1.06); } }
 
-/* chrome */
-.label, .foot { position: absolute; font-family: var(--mono); font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.label { top: 72px; left: var(--pad); }
-.label b { color: var(--accent); font-weight: 400; }
-.foot { bottom: 64px; right: var(--pad); }
-.foot.l { left: var(--pad); right: auto; }
+/* bubble scenes (js/bubbles.js) */
+.bub { position: absolute; inset: 0; cursor: grab; }
+.bub canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bub .fallback { position: absolute; clip-path: inset(50%); }
+.bub.no-gl .fallback { clip-path: none; }
+.bub.no-gl canvas { display: none; }
 
-h1, h2 { font-weight: 500; letter-spacing: -.025em; line-height: 1.02; }
-h2 { font-size: 72px; }
-.mono { font-family: var(--mono); }
-.dim { color: var(--ink-2); }
-.acc { color: var(--accent); }
+/* chrome: black pill chip top-left (like the site's pills), quiet label bottom */
+.chip { position: absolute; top: 64px; left: var(--pad); z-index: 5; display: inline-flex; gap: 14px; align-items: center;
+  background: var(--chip-bg); color: var(--chip-ink); border-radius: 99px; padding: 12px 24px;
+  font: 800 15px/1 var(--head); font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--mark); }
+.foot { position: absolute; bottom: 56px; z-index: 5; font: 400 20px var(--label); color: var(--muted); }
+.foot.l { left: var(--pad); } .foot.r { right: var(--pad); }
+
+h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 76px; line-height: .98; letter-spacing: -.01em; }
+.dim { color: var(--muted); }
 
 /* ---------- 01 · title ---------- */
-.s-title .name { position: absolute; left: var(--pad); top: 360px; font-size: 168px; font-weight: 500; letter-spacing: -.04em; }
-.s-title .role { position: absolute; left: var(--pad); top: 590px; font-size: 44px; color: var(--ink-2); font-weight: 400; letter-spacing: -.01em; }
-.s-title .role span { color: var(--ink); }
-.s-title .rule { position: absolute; left: var(--pad); top: 700px; height: 1px; width: calc(var(--W) - 2 * var(--pad)); background: var(--line); }
-.s-title .rule i { position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-.s-title .meta { position: absolute; left: var(--pad); top: 740px; font-family: var(--mono); font-size: 22px; letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; }
-.s-title .meta span + span::before { content: "·"; margin: 0 18px; }
-.s-title.active .rule i { animation: draw 2.4s cubic-bezier(.6,0,.2,1) .5s forwards; }
-.s-title.active .fade { animation: up .9s cubic-bezier(.2,.7,.2,1) both; }
-.s-title.active .fade.d1 { animation-delay: .15s; } .s-title.active .fade.d2 { animation-delay: .35s; } .s-title.active .fade.d3 { animation-delay: 1.4s; }
-@keyframes draw { to { width: 34%; } }
-@keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.s-title .corner { position: absolute; z-index: 5; font: 400 22px var(--label); color: var(--muted); }
 
 /* ---------- 02 · path ---------- */
-.s-path h2 { position: absolute; left: var(--pad); top: 150px; }
-.track { position: absolute; left: var(--pad); right: var(--pad); top: 640px; height: 1px; background: var(--line); }
-.track .lit { position: absolute; right: 0; top: 0; height: 1px; width: 12%; background: linear-gradient(to right, transparent, var(--accent)); }
-.node { position: absolute; top: 640px; width: 260px; transform: translateX(-6px); }
-.node::before { content: ""; position: absolute; left: 0; top: -6px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 1px solid var(--ink-2); }
-.node .yr { position: absolute; top: -52px; left: 0; font-family: var(--mono); font-size: 19px; letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
-.node .what { padding-top: 40px; }
-.node .org { font-size: 34px; font-weight: 500; letter-spacing: -.015em; }
-.node .sub { margin-top: 10px; font-size: 21px; line-height: 1.35; color: var(--ink-2); }
-.node.next::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 16px var(--accent); }
-.node.next .org, .node.next .yr { color: var(--accent); }
+.s-path h2 { position: absolute; left: var(--pad); top: 150px; z-index: 2; }
+.strip .ph { position: absolute; top: 360px; width: 156px; z-index: 2; }
+.strip .ph img, .strip .ph .img { display: block; width: 156px; height: 156px; object-fit: cover; border-radius: 14px; border: 5px solid var(--surface); box-shadow: var(--shadow); background: var(--surface-2); }
+.strip .ph:nth-child(odd) { transform: rotate(-2deg); } .strip .ph:nth-child(even) { transform: rotate(1.6deg); }
+.strip .ph .img { display: grid; place-items: center; text-align: center; border-style: dashed; border-width: 2px; border-color: var(--muted); box-shadow: none; background: transparent;
+  font: 400 16px/1.25 var(--label); color: var(--muted); }
+.strip .ph figcaption { margin-top: 10px; font: 400 16px var(--label); color: var(--muted); white-space: nowrap; }
+.strip .ph.next { transform: rotate(-3deg); }
+.strip .ph.next .img { border-color: var(--ink); color: var(--ink); font: 900 64px var(--head); font-stretch: 125%; background: color-mix(in srgb, var(--mark) 22%, transparent); }
+.strip .ph.next figcaption { color: var(--ink); }
 
-.strip .ph { position: absolute; top: 370px; width: 150px; }
-.strip .ph img, .strip .ph .img { display: block; width: 150px; height: 150px; object-fit: cover; border: 1px solid var(--line); filter: grayscale(.3) contrast(1.02); }
-.strip .ph:nth-child(odd) { transform: rotate(-1.2deg); } .strip .ph:nth-child(even) { transform: rotate(1deg); }
-.strip .ph .img { display: grid; place-items: center; text-align: center; border: 1px dashed var(--ink-3); font-family: var(--mono); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
-.strip .ph figcaption { margin-top: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; white-space: nowrap; }
-.strip .ph.next { transform: rotate(-1.5deg); }
-.strip .ph.next .img { border-color: var(--accent); color: var(--accent); font-size: 56px; font-family: var(--sans); }
-.strip .ph.next figcaption { color: var(--accent); }
+.track { position: absolute; left: var(--pad); right: var(--pad); top: 640px; height: 2px; border-radius: 2px; background: var(--line); z-index: 2; }
+.track .lit { position: absolute; right: 0; top: 0; height: 2px; width: 16%; background: linear-gradient(to right, transparent, var(--mark)); }
+.node { position: absolute; top: 640px; width: 260px; transform: translateX(-7px); z-index: 2; }
+.node::before { content: ""; position: absolute; left: 0; top: -7px; width: 16px; height: 16px; border-radius: 50%; background: var(--field); border: 2px solid var(--ink); }
+.node .yr { position: absolute; top: -46px; left: 0; font: 400 19px var(--label); color: var(--muted); white-space: nowrap; }
+.node .what { padding-top: 38px; }
+.node .org { font: 800 30px var(--head); font-stretch: 125%; letter-spacing: -.005em; }
+.node .sub { margin-top: 10px; font: 400 21px/1.35 var(--display); color: var(--ink-2); }
+.node.next::before { background: var(--mark); border-color: var(--ink); box-shadow: 0 0 0 6px color-mix(in srgb, var(--mark) 30%, transparent); }
+.node.next .yr { color: var(--ink); }
 
-/* ---------- 09 · Lightium from the outside ---------- */
-.s-out h2 { position: absolute; left: var(--pad); top: 150px; font-size: 64px; color: var(--ink-2); }
-.s-out .thesis { position: absolute; left: var(--pad); top: 290px; width: 760px; font-size: 76px; font-weight: 500; letter-spacing: -.03em; line-height: 1.04; }
-.s-out .thesis em { font-style: normal; color: var(--accent); }
-.s-out .src { position: absolute; left: var(--pad); top: 600px; width: 700px; font-family: var(--mono); font-size: 17px; letter-spacing: .05em; color: var(--ink-3); text-transform: uppercase; line-height: 1.6; }
-
-.aud { position: absolute; left: 1000px; right: var(--pad); top: 290px; }
-.aud .row { display: grid; grid-template-columns: 300px 1fr; align-items: baseline; padding: 30px 0; border-top: 1px solid var(--line); }
-.aud .row:last-child { border-bottom: 1px solid var(--line); }
-.aud .who { font-size: 30px; font-weight: 500; letter-spacing: -.01em; }
-.aud .who small { display: block; margin-top: 6px; font-family: var(--mono); font-size: 15px; font-weight: 400; letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; }
-.aud .need { font-size: 26px; color: var(--ink-2); line-height: 1.3; }
-.aud .need::before { content: "→ "; color: var(--accent); }
-.aud-head { position: absolute; left: 1000px; top: 236px; font-family: var(--mono); font-size: 17px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+/* ---------- 09 · from the outside ---------- */
+.s-out h2 { position: absolute; left: var(--pad); top: 160px; z-index: 3; font-size: 56px; }
+.s-out .src { position: absolute; left: var(--pad); top: 640px; z-index: 3; font: 400 19px/1.5 var(--label); color: var(--muted); }
+.aud { position: absolute; left: 1150px; right: var(--pad); top: 160px; z-index: 3; display: grid; gap: 14px; }
+.aud-head { font: 400 19px var(--label); color: var(--muted); margin-bottom: 4px; }
+.card { background: var(--surface); border-radius: var(--radius); padding: 26px 30px; box-shadow: var(--shadow); }
+.card .who { display: flex; align-items: center; gap: 12px; font: 800 24px var(--head); font-stretch: 125%; }
+.card .who small { margin-left: auto; font: 400 16px var(--label); color: var(--muted); }
+.card .need { margin-top: 10px; font: 400 22px/1.35 var(--display); color: var(--ink-2); }
+.card .who::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--mark); flex: none; }
 
 /* ---------- print / PDF: one page per slide ---------- */
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
-  html, body { background: var(--bg); overflow: visible; height: auto; }
+  html, body { background: var(--field); overflow: visible; height: auto; }
   .deck { position: static; transform: none !important; }
-  .slide { position: relative; opacity: 1 !important; visibility: visible !important; page-break-after: always; break-after: page; width: var(--W); height: var(--H); transition: none; }
-  .slide * { animation: none !important; }
-  .s-title .rule i { width: 34%; }
+  .slide { position: relative; opacity: 1 !important; visibility: visible !important; break-after: page; width: var(--W); height: var(--H); transition: none; }
+  .slide *, .slide::before, .slide::after { animation: none !important; }
   .hud { display: none; }
 }
-.hud { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); font: 12px var(--mono); color: #444; letter-spacing: .08em; }
+.hud { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); font: 12px var(--label); color: #555; letter-spacing: .04em; }
 </style>
 </head>
 <body>
@@ -124,29 +144,29 @@ h2 { font-size: 72px; }
 
   <!-- 01 -->
   <section class="slide s-title" data-n="01">
-    <div class="label">Lightium · 2nd-round interview</div>
-    <h1 class="name fade d1">Ariel Paz</h1>
-    <div class="role fade d2"><span>Marketing Lead,</span> Content &amp; Brand</div>
-    <div class="rule"><i></i></div>
-    <div class="meta fade d3"><span>16 Dec 2026</span><span>Frédéric Loizeau &amp; technical team</span></div>
-    <div class="foot">threesteps.studio</div>
+    <div class="bub" id="bubTitle">
+      <canvas></canvas>
+      <div class="fallback"><h1>Ariel Paz</h1><p>Marketing Lead, Content &amp; Brand · Lightium · 16 Dec 2026</p></div>
+    </div>
+    <div class="corner" style="left: var(--pad); top: 64px;">Lightium · 2nd-round interview</div>
+    <div class="corner" style="right: var(--pad); bottom: 56px;">threesteps.studio</div>
   </section>
 
   <!-- 02 -->
-  <section class="slide s-path" data-n="02">
-    <div class="label"><b>02</b> / 11 — My path</div>
+  <section class="slide s-path glow" data-n="02">
+    <div class="chip"><i></i>02 · My path</div>
     <h2>Lucerne, 2014.<br><span class="dim">Zürich, next?</span></h2>
 
     <div class="strip">
       <figure class="ph todo" style="left: 120px;"><div class="img">Bezalel<br>photo</div><figcaption>Jerusalem</figcaption></figure>
-      <figure class="ph todo" style="left: 282px;"><div class="img">Bezalel<br>photo</div><figcaption>Jerusalem</figcaption></figure>
+      <figure class="ph todo" style="left: 290px;"><div class="img">Bezalel<br>photo</div><figcaption>Jerusalem</figcaption></figure>
 
       <figure class="ph" style="left: 470px;"><img src="media/hslu-dinner-2014.jpg" alt="Shared dinner with exchange students, Lucerne"><figcaption>Oct 2014</figcaption></figure>
-      <figure class="ph" style="left: 632px;"><img src="media/hslu-sheep-2014.jpg" alt="Sheep on the hillside: the neighbours"><figcaption>The neighbours</figcaption></figure>
-      <figure class="ph" style="left: 794px;"><img src="media/hslu-snow-2015.jpg" alt="Ariel and a friend in the snow, Lucerne"><figcaption>Jan 2015</figcaption></figure>
-      <figure class="ph" style="left: 956px;"><img src="media/hslu-castle-2015.jpg" alt="Castle wall at dusk, Alps behind"><figcaption>Jan 2015</figcaption></figure>
+      <figure class="ph" style="left: 640px;"><img src="media/hslu-sheep-2014.jpg" alt="Sheep on the hillside: the neighbours"><figcaption>The neighbours</figcaption></figure>
+      <figure class="ph" style="left: 810px;"><img src="media/hslu-snow-2015.jpg" alt="Ariel and a friend in the snow, Lucerne"><figcaption>Jan 2015</figcaption></figure>
+      <figure class="ph" style="left: 980px;"><img src="media/hslu-castle-2015.jpg" alt="Castle wall at dusk, Alps behind"><figcaption>Jan 2015</figcaption></figure>
 
-      <figure class="ph" style="left: 1144px;"><img src="media/swiss-alpacas-2016.jpg" alt="Alpacas grazing on a Swiss farm"><figcaption>2016 · back again</figcaption></figure>
+      <figure class="ph" style="left: 1170px;"><img src="media/swiss-alpacas-2016.jpg" alt="Alpacas grazing on a Swiss farm"><figcaption>2016 · back again</figcaption></figure>
 
       <figure class="ph next" style="left: 1540px;"><div class="img">?</div><figcaption>Zürich · photo pending</figcaption></figure>
     </div>
@@ -163,17 +183,20 @@ h2 { font-size: 72px; }
 
   <!-- 09 -->
   <section class="slide s-out" data-n="09">
-    <div class="label"><b>09</b> / 11 — Lightium, from the outside</div>
-    <h2>My read, to be corrected.</h2>
-    <p class="thesis">The bottleneck isn’t physics. It’s <em>trust in manufacturing.</em></p>
-    <p class="src">After F. Loizeau, “Making terabit optics”,<br>PIC Magazine — paraphrased</p>
+    <div class="bub" id="bubOut">
+      <canvas></canvas>
+      <div class="fallback"><p>It’s trust in manufacturing.</p></div>
+    </div>
+    <div class="chip"><i></i>09 · Lightium, from the outside</div>
+    <h2>The bottleneck<br>isn’t physics.</h2>
+    <p class="src">My read of F. Loizeau, “Making terabit optics”,<br>PIC Magazine. Paraphrased, to be corrected.</p>
 
-    <div class="aud-head">Who needs to believe it — and what</div>
     <div class="aud">
-      <div class="row"><div class="who">Chip designers<small>Customers</small></div><div class="need">My design comes back working, on a date I can plan around.</div></div>
-      <div class="row"><div class="who">Module makers<small>Customers at volume</small></div><div class="need">This scales past a lab — consistent wafers, real supply.</div></div>
-      <div class="row"><div class="who">Investors<small>Capital</small></div><div class="need">TFLN is ready for volume, and this is the team to make it.</div></div>
-      <div class="row"><div class="who">European partners<small>Ecosystem</small></div><div class="need">An open-access TFLN foundry, here in Europe.</div></div>
+      <div class="aud-head">Who needs to believe it, and what</div>
+      <div class="card"><div class="who">Chip designers<small>Customers</small></div><div class="need">My design comes back working, on a date I can plan around.</div></div>
+      <div class="card"><div class="who">Module makers<small>Volume customers</small></div><div class="need">This scales past a lab: consistent wafers, real supply.</div></div>
+      <div class="card"><div class="who">Investors<small>Capital</small></div><div class="need">TFLN is ready for volume, and this is the team to make it.</div></div>
+      <div class="card"><div class="who">European partners<small>Ecosystem</small></div><div class="need">An open-access TFLN foundry, here in Europe.</div></div>
     </div>
     <div class="foot l">Ariel Paz</div>
   </section>
@@ -181,11 +204,13 @@ h2 { font-size: 72px; }
 </div>
 <div class="hud" id="hud"></div>
 
+<script src="js/bubbles.js"></script>
 <script>
 (() => {
   const deck = document.getElementById('deck');
   const slides = [...deck.querySelectorAll('.slide')];
   const hud = document.getElementById('hud');
+  const theme = document.documentElement.dataset.theme;
   let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
 
   function fit() {
@@ -195,8 +220,8 @@ h2 { font-size: 72px; }
   function show(n) {
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((el, k) => el.classList.toggle('active', k === i));
-    history.replaceState(null, '', '#' + (i + 1));
-    hud.textContent = `${i + 1} / ${slides.length}  ·  ← →  ·  F fullscreen  ·  ⌘P to PDF`;
+    history.replaceState(null, '', location.search + '#' + (i + 1));
+    hud.textContent = `${i + 1} / ${slides.length}  ·  ← →  ·  F fullscreen  ·  T theme (${theme})  ·  ⌘P to PDF`;
   }
   addEventListener('keydown', e => {
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
@@ -204,11 +229,34 @@ h2 { font-size: 72px; }
     else if (e.key === 'Home') show(0);
     else if (e.key === 'End') show(slides.length - 1);
     else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (e.key.toLowerCase() === 't') {
+      const next = theme === 'night' ? 'ice' : 'night';
+      try { localStorage.setItem('deck-theme', next); } catch (err) {}
+      location.replace(location.pathname + '?theme=' + next + location.hash);
+    }
   });
-  addEventListener('click', e => show(i + (e.clientX > innerWidth / 3 ? 1 : -1)));
+  // clicks on a bubble scene drag bubbles; anywhere else steps the deck
+  addEventListener('click', e => { if (e.target.closest('.bub')) return; show(i + (e.clientX > innerWidth / 3 ? 1 : -1)); });
   addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
   addEventListener('resize', fit);
   fit(); show(i);
+
+  // bubble scenes: one per slide that wants one; each pauses while its slide is hidden
+  const scheme = theme === 'night' ? 'Night' : 'Ice chrome';
+  const scene = (id, cfg) => {
+    const el = document.getElementById(id), slide = el.closest('.slide');
+    Bubbles.scene(el, el.querySelector('canvas'), { scheme, noPhone: true, active: () => slide.classList.contains('active'), ...cfg });
+  };
+  scene('bubTitle', {
+    a: ['ARIEL', 'PAZ'], b: ['MARKETING LEAD,', 'CONTENT & BRAND'], center: true,
+    pills: ['LIGHTIUM', '16 DEC 2026'], pillCaps: true, seed: 7,
+    homes: [{ hx: .63, hy: .24, r: .22 }, { hx: .3, hy: .7, r: .12 }, { hx: .8, hy: .62, r: .06 }], phone: [],
+  });
+  scene('bubOut', {
+    a: ['IT’S TRUST IN', 'MANUFACTURING.'], b: [], top: .38, scale: .5, maxW: .5, seed: 19,
+    homes: [{ hx: .21, hy: .4, r: .13 }, { hx: .5, hy: .58, r: .05 }], phone: [],
+    glow: [.2, 1.05, .8, 1.3], glow2: [.55, 1.08, 1.2, 1.8],
+  });
 })();
 </script>
 </body>
