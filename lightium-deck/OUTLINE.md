@@ -5,23 +5,41 @@ Role: Marketing Lead, Content & Brand (first marketing hire, works closely with 
 
 Split: slides 1–8 = my story (~8 min) · slides 9–11 = Lightium (~5 min) · target ≤ 14 min.
 
-| # | Slide | On screen (very little text) | Visual | Time |
-|---|-------|------------------------------|--------|------|
-| 1 | Title | Ariel Paz · Marketing Lead, Content & Brand · Lightium · 16 Dec 2026 | Dark field, one hairline draws across, name fades up | 0:30 |
-| 2 | My path | Timeline: Bezalel → HSLU Lucerne → Lightricks → AI21 Labs → Freelance → Lightium | Hairline timeline; two Lucerne photos (Oct 2014, Jan 2015) on the HSLU node; Lightium node in accent | 1:00 |
-| 3 | Leading at scale | Lightricks · 2017–2022 · team of 6 → 13 designers (motion, graphic, 3D) · company-wide motion standards | Product-creative montage / app stills | 1:00 |
-| 4 | Making deep tech clear | AI21 Maestro launch: one visual language → explainers, launch film, sales deck, booth concepts | Maestro hero video + deck stills; small "lesson" tag: start from what sales needs | 1:30 |
-| 5 | Identities from zero | Jamba hackathon (brand, swag, social, landing, participant kit) + Ardent (datasheet + sales deck) | Two columns; Ardent AR‑1 datasheet + deck spreads big | 1:30 |
-| 6 | Craft | Notch: Adam explainer → retainer → the Notch orb | Full-bleed Adam explainer loop, orb inset | 1:00 |
-| 7 | Systems | YAAP podcast (identity, studio, Descript templates, ~20 episodes) + Wordtune motion | Template grid → episode thumbnails | 1:00 |
-| 8 | Tools & methods | Tool grid · brief → system → templates · "AI does the first 70%, I do the 30% that makes it good" | Monochrome tool grid + 3-step flow | 1:00 |
-| 9 | Lightium from the outside | Positioning around trust in manufacturing · 4 audiences and what each needs to believe | Hairline diagram, audiences as 4 nodes | 1:30 |
-| 10 | First 90 days + what sales needs | Listen → Foundations → Rhythm · brand path: positioning (me) → core identity (specialist studio) → rollout (me) | Three-phase hairline track | 1:30 |
-| 11 | A taste | ~20 s explainer: how a TFLN modulator turns electricity into light | Video slot (Ariel makes it in After Effects) | 1:00 |
-| — | Close / Q&A | "Thank you — questions?" + threesteps.studio | Same field as slide 1 | — |
+| # | Slide | Light/dark | On screen | Media | Time |
+|---|-------|-----------|-----------|-------|------|
+| 1 | Title | Light · bubbles | ARIEL PAZ · Marketing Lead, Content & Brand · pills: Lightium, 16 Dec 2026 | Live bubble scene | 0:30 |
+| 2 | My path | Light | "Lucerne, 2014. Zürich, next?" · timeline Bezalel → Lightium | Lucerne photos, 2016 alpacas, empty Zürich frame | 1:00 |
+| 3 | Leading at scale | Dark | "Six designers. Then thirteen." · Lightricks roles · Motion / Graphic / 3D | **Placeholder: Lightricks visuals** | 1:00 |
+| 4 | Making deep tech clear | Dark | "One visual language. Every surface." · lesson card: start from what sales needs | Maestro launch film, web explainer, sales deck, booth render | 1:30 |
+| 5 | Brands from zero | Light | Jamba hackathon + Ardent ("closest to what Lightium needs") | One-pager, tee, landing loop · AR-1 datasheet, sales deck | 1:30 |
+| 6 | Craft | Dark | "Brand moments, built from the real UI." · Adam → retainer → orb | Notch Adam explainer, orb still | 1:00 |
+| 7 | Systems | Light | "Systems that ship without me." · YAAP + Wordtune | YAAP loop + episode stills, Wordtune film | 1:00 |
+| 8 | How I work | Light | Brief → System → Templates · "AI does the first 70%…" · tool pills | – | 1:00 |
+| 9 | From the outside | Light · bubbles | "The bottleneck isn't physics. It's trust in manufacturing." · 4 audiences | Live bubble scene (lens on TRUST) | 1:30 |
+| 10 | First 90 days | Dark | "Start from what sales needs." · Listen / Foundations / Rhythm · brand path | – | 1:30 |
+| 11 | A taste | Dark | "How a TFLN modulator turns electricity into light." | **Slot: media/tfln-explainer.mp4** (plays automatically once the file exists) | 1:00 |
+| 12 | Close | Dark · bubbles | THANK YOU. QUESTIONS? · threesteps.studio | Live bubble scene | 0:15 |
+
+Total ≈ 12:45.
 
 Joke slot: marked in speaker notes, slide 9 (or move to 11).
 
 Design system: the threesteps.studio portfolio, extended. Ice chrome field `#E4E9F1`, ink `#060A16`, electric mint `#35F2BE` for highlights only; Mona Sans wide (headings), Inter Tight (body), Bricolage Grotesque (labels), all self-hosted in `fonts/`. Black pill chips for slide labels, 20px-radius white cards, the two breathing glows. Live WebGL bubble scenes (forked engine in `js/bubbles.js`) on the title and slide 9: glass lenses bending the type, which suits a photonics company. A dark 'Night' version of the same system is one keypress away (T).
 
 Rules: no invented metrics, results, quotes or client numbers. Lightium's logo is not redesigned or reinterpreted anywhere.
+
+## To do (Ariel)
+
+- [ ] Bezalel photos for slide 2 (drop into `media/`, replace the two dashed frames)
+- [ ] Lightricks visuals for slide 3 (2–3 pieces)
+- [ ] TFLN explainer render → `media/tfln-explainer.mp4`
+- [ ] Joke for slide 9
+- [ ] Check the PIC Magazine paraphrase against the article
+- [ ] Bezalel start year (slide 2 says "→ 2017")
+- [ ] Rehearse with a timer; export a PDF backup (⌘P) the day before
+
+## Notes
+
+- Media on slides 4–7 is referenced from the portfolio (`../images`, `../videos`, `../assets`), so open the deck from inside the repo.
+- `media/` (personal photos) is git-ignored on this machine only, so it isn't pushed and a fresh checkout has empty frames.
+- T flips every slide between light and dark; the default mixes them as in the table.
