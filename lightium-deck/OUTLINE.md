@@ -12,11 +12,11 @@ Split: slides 1–8 = my story (~8 min) · slides 9–11 = Lightium (~5 min) · 
 | 3 | Leading at scale | Dark | "Six designers. Then thirteen." · Lightricks roles · Motion / Graphic / 3D | **Placeholder: Lightricks visuals** | 1:00 |
 | 4 | Making deep tech clear | Dark | "One visual language. Every surface." · lesson card: start from what sales needs | Maestro launch film, web explainer, sales deck, booth render | 1:30 |
 | 5 | Brands from zero | Light | Jamba hackathon + Ardent ("closest to what Lightium needs") | One-pager, tee, landing loop · AR-1 datasheet, sales deck | 1:30 |
-| 6 | Craft | Dark | "Brand moments, built from the real UI." · Adam → retainer → orb | Notch Adam explainer, orb still | 1:00 |
+| 6 | Craft | Dark | Opens on CRAFT. with a reel playing inside the letters → click: flies through the T into the Notch film → "Brand moments, built from the real UI." | Reel (Maestro, Jamba, YAAP, Wordtune) → Notch Adam, orb still | 1:00 |
 | 7 | Systems | Light | "Systems that ship without me." · YAAP + Wordtune | YAAP loop + episode stills, Wordtune film | 1:00 |
 | 8 | How I work | Light | Brief → System → Templates · "AI does the first 70%…" · tool pills | – | 1:00 |
 | 9 | From the outside | Light · bubbles | "The bottleneck isn't physics. It's trust in manufacturing." · 4 audiences | Live bubble scene (lens on TRUST) | 1:30 |
-| 10 | First 90 days | Dark | "Start from what sales needs." · Listen / Foundations / Rhythm · brand path | – | 1:30 |
+| 10 | First 90 days | Dark | "Start from what sales needs." · a 2027 wall calendar fills phase by phase; OFC (7–11 Mar, LA) lands on day 63 · brand path | Built in code; DAY1 is configurable | 1:30 |
 | 11 | A taste | Dark | "How a TFLN modulator turns electricity into light." | **Slot: media/tfln-explainer.mp4** (plays automatically once the file exists) | 1:00 |
 | 12 | Close | Dark · bubbles | THANK YOU. QUESTIONS? · threesteps.studio | Live bubble scene | 0:15 |
 
@@ -39,6 +39,9 @@ Rules: no invented metrics, results, quotes or client numbers. Lightium's logo i
 - [ ] Rehearse with a timer; export a PDF backup (⌘P) the day before
 
 ## Notes
+
+- Every slide builds on click ([data-step]); the speaker notes mark each **[click]**.
+- Slide 10 assumes day 1 = Mon 4 Jan 2027. Change `DAY1` in `buildCalendar()` and the calendar, day count and note update.
 
 - Media on slides 4–7 is referenced from the portfolio (`../images`, `../videos`, `../assets`), so open the deck from inside the repo.
 - `media/` (personal photos) is git-ignored on this machine only, so it isn't pushed and a fresh checkout has empty frames.

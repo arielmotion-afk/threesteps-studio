@@ -189,6 +189,45 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
 .slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); opacity: 0; z-index: 3; }
 .slot.has-video video { opacity: 1; }
 
+/* ---------- builds: [data-step] appears on click, on cue ---------- */
+.slide [data-step] { opacity: 0; translate: 0 18px; transition: opacity .5s cubic-bezier(.2,0,0,1) var(--d, 0s), translate .7s cubic-bezier(.2,0,0,1) var(--d, 0s); }
+.slide [data-step].on { opacity: 1; translate: 0 0; }
+
+/* ---------- 06 · type window: the reel inside the word ---------- */
+#tw { left: 0; top: 0; width: 1920px; height: 1080px; z-index: 1; pointer-events: none; }
+.reel { display: none; }
+
+/* ---------- 10 · the wall calendar ---------- */
+.s-90 h2 { font-size: 56px; top: 150px; }
+.s-90 .calnote { right: var(--pad); top: 190px; z-index: 2; text-align: right; }
+.wall { left: var(--pad); top: 290px; width: 1680px; z-index: 2; transform: rotate(-.35deg); transform-origin: 50% 0;
+  --p-ink: #060A16; --p-muted: #8A93A3; --p-line: #DCE2EB;
+  background: linear-gradient(180deg, #F7F9FC, #EEF2F7); color: var(--p-ink); border-radius: 6px; padding: 26px 34px 30px;
+  box-shadow: 0 2px 0 rgba(255,255,255,.6) inset, 0 30px 60px rgba(0,0,0,.45), 0 8px 18px rgba(0,0,0,.3); }
+.wall::before { content: ""; position: absolute; left: 0; right: 0; top: 112px; height: 10px; background: #1A2030; }
+.wall::after { content: ""; position: absolute; inset: 0; border-radius: 6px; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: radial-gradient(rgba(6,10,22,.06) 1px, transparent 1px); background-size: 4px 4px; }
+.wall .top { display: grid; grid-template-columns: 300px repeat(3, 1fr); gap: 26px; align-items: start; height: 96px; }
+.wall .yr { font: 900 88px/1 var(--head); font-stretch: 125%; letter-spacing: -.02em; }
+.wall .ph { font: 400 16px/1.35 var(--label); color: var(--p-muted); }
+.wall .ph b { display: flex; align-items: center; gap: 8px; font: 800 17px var(--head); font-stretch: 125%; color: var(--p-ink); margin-bottom: 4px; }
+.wall .ph b i { width: 14px; height: 14px; border-radius: 4px; background: var(--c); }
+.wall .ph b span { margin-left: auto; font: 400 15px var(--label); color: var(--p-muted); }
+.cal { margin-top: 34px; display: grid; grid-template-columns: 40px repeat(17, 1fr); grid-template-rows: 26px repeat(7, 50px); position: relative; }
+.cal .mo { font: 400 16px var(--label); color: var(--p-muted); align-self: end; padding: 0 0 4px 8px; white-space: nowrap; }
+.cal .wd { font: 400 15px var(--label); color: var(--p-muted); align-self: center; }
+.cal .c { position: relative; font: 500 21px/1 var(--display); padding: 8px 0 0 9px; border: 0 solid var(--p-ink); }
+.cal .c.we { color: #C24A3A; }
+.cal .c.out { color: transparent; }
+.cal .c::before { content: ""; position: absolute; inset: 3px; border-radius: 6px; background: var(--c, transparent); opacity: 0; transform: scale(.6);
+  transition: opacity .35s ease var(--d, 0s), transform .45s cubic-bezier(.3,0,0,1.3) var(--d, 0s); z-index: -1; }
+.cal .c.fill::before { opacity: 1; transform: none; }
+.cal .tag { position: absolute; z-index: 3; white-space: nowrap; font: 800 13px/1 var(--head); font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase;
+  background: var(--p-ink); color: #F1F4F9; border-radius: 99px; padding: 7px 11px; }
+.cal .c.ofc-day::after { content: ""; position: absolute; inset: 1px; border: 3px solid var(--p-ink); border-radius: 8px; opacity: 0; transform: scale(1.15); transition: opacity .3s ease var(--d2, 0s), transform .4s cubic-bezier(.3,0,0,1.3) var(--d2, 0s); }
+.cal .c.ofc-day.ofc-on::after { opacity: 1; transform: none; }
+.s-90 .brandpath { top: 925px; }
+
 /* ---------- print / PDF: one page per slide ---------- */
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
@@ -196,6 +235,9 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
   .deck { position: static; transform: none !important; }
   .slide { position: relative; opacity: 1 !important; visibility: visible !important; break-after: page; width: var(--W); height: var(--H); transition: none; }
   .slide *, .slide::before, .slide::after { animation: none !important; }
+  .slide [data-step] { opacity: 1 !important; translate: 0 0 !important; transition: none !important; }
+  .cal .c.ph-on::before { opacity: 1; transform: none; transition: none; }
+  .cal .c.ofc-day::after { opacity: 1; transform: none; transition: none; }
   .hud { display: none; }
 }
 .hud { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); font: 12px var(--label); color: #555; letter-spacing: .04em; }
@@ -221,20 +263,20 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
     <div class="strip">
       <figure class="ph todo" style="left: 120px;"><div class="img">Bezalel<br>photo</div><figcaption>Jerusalem</figcaption></figure>
       <figure class="ph todo" style="left: 290px;"><div class="img">Bezalel<br>photo</div><figcaption>Jerusalem</figcaption></figure>
-      <figure class="ph" style="left: 470px;"><img src="media/hslu-dinner-2014.jpg" alt="Shared dinner with exchange students, Lucerne"><figcaption>Oct 2014</figcaption></figure>
-      <figure class="ph" style="left: 640px;"><img src="media/hslu-sheep-2014.jpg" alt="Sheep on the hillside: the neighbours"><figcaption>The neighbours</figcaption></figure>
-      <figure class="ph" style="left: 810px;"><img src="media/hslu-snow-2015.jpg" alt="Ariel and a friend in the snow, Lucerne"><figcaption>Jan 2015</figcaption></figure>
-      <figure class="ph" style="left: 980px;"><img src="media/hslu-castle-2015.jpg" alt="Castle wall at dusk, Alps behind"><figcaption>Jan 2015</figcaption></figure>
-      <figure class="ph" style="left: 1170px;"><img src="media/swiss-alpacas-2016.jpg" alt="Alpacas grazing on a Swiss farm"><figcaption>2016 · back again</figcaption></figure>
-      <figure class="ph next" style="left: 1540px;"><div class="img">?</div><figcaption>Zürich · photo pending</figcaption></figure>
+      <figure class="ph" data-step="1" style="left: 470px; --d: 0.00s;"><img src="media/hslu-dinner-2014.jpg" alt="Shared dinner with exchange students, Lucerne"><figcaption>Oct 2014</figcaption></figure>
+      <figure class="ph" data-step="1" style="left: 640px; --d: 0.10s;"><img src="media/hslu-sheep-2014.jpg" alt="Sheep on the hillside: the neighbours"><figcaption>The neighbours</figcaption></figure>
+      <figure class="ph" data-step="1" style="left: 810px; --d: 0.20s;"><img src="media/hslu-snow-2015.jpg" alt="Ariel and a friend in the snow, Lucerne"><figcaption>Jan 2015</figcaption></figure>
+      <figure class="ph" data-step="1" style="left: 980px; --d: 0.30s;"><img src="media/hslu-castle-2015.jpg" alt="Castle wall at dusk, Alps behind"><figcaption>Jan 2015</figcaption></figure>
+      <figure class="ph" data-step="1" style="left: 1170px; --d: 0.41s;"><img src="media/swiss-alpacas-2016.jpg" alt="Alpacas grazing on a Swiss farm"><figcaption>2016 · back again</figcaption></figure>
+      <figure class="ph next" data-step="3" style="left: 1540px;"><div class="img">?</div><figcaption>Zürich · photo pending</figcaption></figure>
     </div>
-    <div class="track"><div class="lit"></div></div>
+    <div class="track"><div class="lit" data-step="3"></div></div>
     <div class="node" style="left: 120px;"><div class="yr">→ 2017</div><div class="what"><div class="org">Bezalel</div><div class="sub">B.Des. Visual<br>Communication</div></div></div>
     <div class="node" style="left: 470px;"><div class="yr">2014–15</div><div class="what"><div class="org">HSLU</div><div class="sub">Exchange semester,<br>Lucerne</div></div></div>
-    <div class="node" style="left: 760px;"><div class="yr">2017–2022</div><div class="what"><div class="org">Lightricks</div><div class="sub">Team Lead →<br>Head of Product Creative</div></div></div>
-    <div class="node" style="left: 1040px;"><div class="yr">2022–2026</div><div class="what"><div class="org">AI21 Labs</div><div class="sub">Senior Marketing<br>Designer &amp; Video Lead</div></div></div>
-    <div class="node" style="left: 1290px;"><div class="yr">2025–now</div><div class="what"><div class="org">Freelance</div><div class="sub">Notch, Elementor,<br>Island, Noma…</div></div></div>
-    <div class="node next" style="left: 1540px;"><div class="yr">Next</div><div class="what"><div class="org">Lightium</div><div class="sub">Marketing Lead,<br>Content &amp; Brand</div></div></div>
+    <div class="node" data-step="2" style="left: 760px; --d: 0s;"><div class="yr">2017–2022</div><div class="what"><div class="org">Lightricks</div><div class="sub">Team Lead →<br>Head of Product Creative</div></div></div>
+    <div class="node" data-step="2" style="left: 1040px; --d: .12s;"><div class="yr">2022–2026</div><div class="what"><div class="org">AI21 Labs</div><div class="sub">Senior Marketing<br>Designer &amp; Video Lead</div></div></div>
+    <div class="node" data-step="2" style="left: 1290px; --d: .24s;"><div class="yr">2025–now</div><div class="what"><div class="org">Freelance</div><div class="sub">Notch, Elementor,<br>Island, Noma…</div></div></div>
+    <div class="node next" data-step="3" style="left: 1540px; --d: .15s;"><div class="yr">Next</div><div class="what"><div class="org">Lightium</div><div class="sub">Marketing Lead,<br>Content &amp; Brand</div></div></div>
     <div class="foot">Ariel Paz</div>
   </section>
 
@@ -246,7 +288,7 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
       <div class="lbl">Lightricks · 2017–2022</div>
       <div class="role">Design Team Lead →<br>Head of Product Creative</div>
       <div class="pills"><span class="pill">Motion</span><span class="pill">Graphic</span><span class="pill">3D</span></div>
-      <p class="lede">Set the company-wide motion standards, for apps used by millions.</p>
+      <p class="lede" data-step="1">Set the company-wide motion standards, for apps used by millions.</p>
     </div>
     <div class="tile todo" style="left: 960px; top: 160px; width: 840px; height: 760px;"><span>Lightricks work<br>2–3 visuals to add</span></div>
     <div class="foot">Ariel Paz</div>
@@ -256,18 +298,18 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
   <section class="slide s-ma dark">
     <div class="chip"><i></i>04 · Making deep tech clear</div>
     <h2>One visual language.<br><span class="dim">Every surface.</span></h2>
-    <div class="lesson card"><div class="lbl">The lesson</div><p>Sales came in too late. Next time, I start from what sales needs.</p></div>
+    <div class="lesson card" data-step="2"><div class="lbl">The lesson</div><p>Sales came in too late. Next time, I start from what sales needs.</p></div>
 
-    <div class="tile" style="left: 120px; top: 500px; width: 300px; height: 300px;">
+    <div class="tile" data-step="1" style="--d: 0.0s; left: 120px; top: 500px; width: 300px; height: 300px;">
       <video src="../images/process/maestro-launch/hero.mp4" poster="../images/process/maestro-launch/hero-poster.jpg" muted loop playsinline preload="metadata"></video><span class="cap">Launch film</span></div>
-    <div class="tile contain" style="left: 440px; top: 500px; width: 380px; height: 300px;">
+    <div class="tile contain" data-step="1" style="--d: 0.1s; left: 440px; top: 500px; width: 380px; height: 300px;">
       <video src="../images/process/maestro-launch/web-hiw01.mp4" poster="../images/process/maestro-launch/web-hiw01.jpg" muted loop playsinline preload="metadata"></video><span class="cap">Website explainers</span></div>
-    <div class="tile" style="left: 840px; top: 500px; width: 533px; height: 300px;">
+    <div class="tile" data-step="1" style="--d: 0.2s; left: 840px; top: 500px; width: 533px; height: 300px;">
       <img src="../images/process/maestro-launch/deck-1.jpg" alt="Maestro sales deck cover"><span class="cap">Sales deck</span></div>
-    <div class="tile" style="left: 1393px; top: 500px; width: 407px; height: 300px;">
+    <div class="tile" data-step="1" style="--d: 0.3s; left: 1393px; top: 500px; width: 407px; height: 300px;">
       <img src="../images/process/maestro-launch/booth-render-1.jpg" alt="HumanX booth concept render"><span class="cap">Booth concept · designed, not built</span></div>
 
-    <p class="credit lbl">AI21 Maestro launch · Visual language by Adva Cohen · Motion system, films, deck and booth concepts by me</p>
+    <p class="credit lbl" data-step="1" style="--d: .4s;">AI21 Maestro launch · Visual language by Adva Cohen · Motion system, films, deck and booth concepts by me</p>
     <div class="foot">Ariel Paz</div>
   </section>
 
@@ -281,24 +323,30 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
     <div class="tile" style="left: 440px; top: 440px; width: 340px; height: 202px;"><img src="../images/process/ai21-hackathon/tee.jpg" alt="Hackathon t-shirt"><span class="cap">Swag</span></div>
     <div class="tile" style="left: 440px; top: 662px; width: 340px; height: 203px;"><video src="../images/thumbnails/video/jamba-hackathon.mp4" poster="../images/thumbnails/posters/jamba-hackathon.jpg" muted loop playsinline preload="metadata"></video><span class="cap">Landing page</span></div>
 
-    <div class="zero-head lbl" style="left: 900px;"><b>Ardent</b>Science startup · the brand, end to end, and the sales kit</div>
-    <div class="tile" style="left: 900px; top: 440px; width: 300px; height: 425px;"><img src="../images/process/ardent/sales-datasheet-2.jpg" alt="Ardent AR-1 datasheet"><span class="cap">AR-1 datasheet</span></div>
-    <div class="tile" style="left: 1220px; top: 440px; width: 580px; height: 326px;"><img src="../images/process/ardent/sales-deck-01.jpg" alt="Ardent sales deck"><span class="cap">Sales deck</span></div>
-    <div class="pills" style="left: 1220px; top: 790px; z-index: 2;"><span class="pill solid ai">Closest to what Lightium needs</span></div>
+    <div class="zero-head lbl" data-step="1" style="left: 900px;"><b>Ardent</b>Science startup · the brand, end to end, and the sales kit</div>
+    <div class="tile" data-step="1" style="--d: .1s; left: 900px; top: 440px; width: 300px; height: 425px;"><img src="../images/process/ardent/sales-datasheet-2.jpg" alt="Ardent AR-1 datasheet"><span class="cap">AR-1 datasheet</span></div>
+    <div class="tile" data-step="1" style="--d: .2s; left: 1220px; top: 440px; width: 580px; height: 326px;"><img src="../images/process/ardent/sales-deck-01.jpg" alt="Ardent sales deck"><span class="cap">Sales deck</span></div>
+    <div class="pills" data-step="2" style="left: 1220px; top: 790px; z-index: 2;"><span class="pill solid ai">Closest to what Lightium needs</span></div>
     <div class="foot">Ariel Paz</div>
   </section>
 
-  <!-- 06 · Craft: Notch -->
+  <!-- 06 · Craft: the reel inside the word, then through a letter into Notch -->
   <section class="slide s-no dark glow glow-l">
+    <canvas id="tw" width="1920" height="1080"></canvas>
+    <div class="reel" aria-hidden="true">
+      <video src="../images/process/maestro-launch/hero.mp4" poster="../images/process/maestro-launch/hero-poster.jpg" muted loop playsinline preload="auto"></video>
+      <video src="../images/thumbnails/video/jamba-hackathon.mp4" poster="../images/thumbnails/posters/jamba-hackathon.jpg" muted loop playsinline preload="auto"></video>
+      <video src="../images/thumbnails/video/yaap.mp4" poster="../images/thumbnails/posters/yaap.jpg" muted loop playsinline preload="auto"></video>
+      <video src="../videos/wordtune.mp4" poster="../images/thumbnails/wordtune.jpg" muted loop playsinline preload="auto"></video>
+      <video id="twNotch" src="../videos/notch-adam.mp4" poster="../images/thumbnails/posters/notch.jpg" muted loop playsinline preload="auto"></video>
+    </div>
     <div class="chip"><i></i>06 · Craft</div>
-    <h2>Brand moments,<br>built from<br><span class="dim">the real UI.</span></h2>
-    <p class="lbl" style="left: 120px; top: 420px; width: 560px; z-index: 2;">Notch · Art direction of the “Adam” product explainer</p>
-    <div class="orb">
+    <h2 data-step="1" style="--d: 1.3s;">Brand moments,<br>built from<br><span class="dim">the real UI.</span></h2>
+    <p class="lbl" data-step="1" style="--d: 1.45s; left: 120px; top: 420px; width: 560px; z-index: 2;">Notch · Art direction of the “Adam” product explainer</p>
+    <div class="orb" data-step="2">
       <div class="tile"><img src="../images/process/notch-agent/agent-canvas.jpg" alt="The Notch orb"></div>
       <p class="lede" style="position: static; font-size: 22px;">That film led to a retainer, and to the Notch orb.</p>
     </div>
-    <div class="tile" style="left: 740px; top: 248px; width: 1060px; height: 596px;">
-      <video src="../videos/notch-adam.mp4" poster="../images/thumbnails/posters/notch.jpg" muted loop playsinline preload="metadata"></video></div>
     <div class="foot">Ariel Paz</div>
   </section>
 
@@ -312,8 +360,8 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
     <div class="tile" style="left: 740px; top: 480px; width: 280px; height: 159px;"><img src="../assets/yaap/ana-poster.webp" alt="YAAP episode"></div>
     <div class="tile" style="left: 740px; top: 659px; width: 280px; height: 159px;"><img src="../assets/yaap/dagan-poster.webp" alt="YAAP episode"></div>
 
-    <div class="zero-head lbl" style="left: 1100px; top: 380px;"><b>Wordtune</b>All the motion for many Wordtune animations</div>
-    <div class="tile" style="left: 1100px; top: 480px; width: 700px; height: 338px;"><video src="../videos/wordtune.mp4" poster="../images/thumbnails/wordtune.jpg" muted loop playsinline preload="metadata"></video></div>
+    <div class="zero-head lbl" data-step="1" style="left: 1100px; top: 380px;"><b>Wordtune</b>All the motion for many Wordtune animations</div>
+    <div class="tile" data-step="1" style="--d: .1s; left: 1100px; top: 480px; width: 700px; height: 338px;"><video src="../videos/wordtune.mp4" poster="../images/thumbnails/wordtune.jpg" muted loop playsinline preload="metadata"></video></div>
     <div class="foot">Ariel Paz</div>
   </section>
 
@@ -322,12 +370,12 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
     <div class="chip"><i></i>08 · Tools &amp; methods</div>
     <h2>How I work.</h2>
     <div class="steps">
-      <div class="card"><b>01</b><h3>Brief</h3><p>Start from what sales and customers need to hear.</p></div>
-      <div class="card"><b>02</b><h3>System</h3><p>One visual language: type, colour, motion rules.</p></div>
-      <div class="card"><b>03</b><h3>Templates</h3><p>So the team keeps shipping without me.</p></div>
+      <div class="card" data-step="1"><b>01</b><h3>Brief</h3><p>Start from what sales and customers need to hear.</p></div>
+      <div class="card" data-step="2"><b>02</b><h3>System</h3><p>One visual language: type, colour, motion rules.</p></div>
+      <div class="card" data-step="3"><b>03</b><h3>Templates</h3><p>So the team keeps shipping without me.</p></div>
     </div>
-    <p class="quote">AI does the first 70%.<br><em>I do the 30% that makes it good.</em></p>
-    <div class="tools">
+    <p class="quote" data-step="4">AI does the first 70%.<br><em>I do the 30% that makes it good.</em></p>
+    <div class="tools" data-step="5">
       <span class="lbl">Craft</span>
       <div class="pills"><span class="pill solid">After Effects</span><span class="pill solid">Figma</span><span class="pill solid">Adobe CC</span><span class="pill solid">Lottie</span><span class="pill solid">Rive</span><span class="pill solid">Descript</span><span class="pill solid">Monday · Asana</span></div>
       <span class="lbl">AI</span>
@@ -347,27 +395,29 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
     <p class="src lbl">My read of F. Loizeau, “Making terabit optics”,<br>PIC Magazine. Paraphrased, to be corrected.</p>
     <div class="aud">
       <div class="lbl">Who needs to believe it, and what</div>
-      <div class="card"><div class="who">Chip designers<small>Customers</small></div><div class="need">My design comes back working, on a date I can plan around.</div></div>
-      <div class="card"><div class="who">Module makers<small>Volume customers</small></div><div class="need">This scales past a lab: consistent wafers, real supply.</div></div>
-      <div class="card"><div class="who">Investors<small>Capital</small></div><div class="need">TFLN is ready for volume, and this is the team to make it.</div></div>
-      <div class="card"><div class="who">European partners<small>Ecosystem</small></div><div class="need">An open-access TFLN foundry, here in Europe.</div></div>
+      <div class="card" data-step="1"><div class="who">Chip designers<small>Customers</small></div><div class="need">My design comes back working, on a date I can plan around.</div></div>
+      <div class="card" data-step="2"><div class="who">Module makers<small>Volume customers</small></div><div class="need">This scales past a lab: consistent wafers, real supply.</div></div>
+      <div class="card" data-step="3"><div class="who">Investors<small>Capital</small></div><div class="need">TFLN is ready for volume, and this is the team to make it.</div></div>
+      <div class="card" data-step="4"><div class="who">European partners<small>Ecosystem</small></div><div class="need">An open-access TFLN foundry, here in Europe.</div></div>
     </div>
     <div class="foot">Ariel Paz</div>
   </section>
 
-  <!-- 10 · First 90 days -->
+  <!-- 10 · First 90 days, on a 2027 wall calendar -->
   <section class="slide s-90 dark glow">
     <div class="chip"><i></i>10 · First 90 days</div>
     <h2>Start from what<br><span class="dim">sales needs.</span></h2>
-    <div class="phases">
-      <div class="card"><div class="lbl"><span>01</span><span>Days 1–30</span></div><h3>Listen</h3>
-        <ul><li>Sit in on sales calls</li><li>Talk to customers</li><li>Learn the process from the engineers</li></ul></div>
-      <div class="card"><div class="lbl"><span>02</span><span>Days 31–60</span></div><h3>Foundations</h3>
-        <ul><li>Sales deck</li><li>Datasheet template</li><li>Website quick wins</li><li>Brand brief</li></ul></div>
-      <div class="card"><div class="lbl"><span>03</span><span>Days 61–90</span></div><h3>Rhythm</h3>
-        <ul><li>A steady content rhythm</li><li>OFC 2027 plan · Los Angeles, March</li></ul></div>
+    <p class="calnote lbl" id="calNote"></p>
+    <div class="wall">
+      <div class="top">
+        <div class="yr">2027</div>
+        <div class="ph" data-step="1" style="--c: rgba(63,182,255,.45);"><b><i></i>Listen<span>Days 1–30</span></b>Sales calls · customers · learning the process from the engineers</div>
+        <div class="ph" data-step="2" style="--c: rgba(169,139,255,.45);"><b><i></i>Foundations<span>Days 31–60</span></b>Sales deck · datasheet template · website quick wins · brand brief · OFC plan</div>
+        <div class="ph" data-step="3" style="--c: rgba(53,242,190,.6);"><b><i></i>Rhythm<span>Days 61–90</span></b>OFC, live · then a steady content rhythm</div>
+      </div>
+      <div class="cal" id="cal"></div>
     </div>
-    <div class="brandpath">
+    <div class="brandpath" data-step="5">
       <span class="lbl">Brand path</span>
       <div class="row">
         <span class="pill">Positioning <small>me</small></span><span class="arrow">→</span>
@@ -375,7 +425,7 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
         <span class="pill solid ai">Rollout <small>me</small></span>
       </div>
     </div>
-    <div class="foot">Ariel Paz</div>
+    <div class="foot" style="display: none;">Ariel Paz</div>
   </section>
 
   <!-- 11 · A taste -->
@@ -419,18 +469,29 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
     const s = Math.min(innerWidth / 1920, innerHeight / 1080);
     deck.style.transform = `scale(${s}) translate(-50%, -50%)`;
   }
-  function show(n) {
+  // builds: each slide has steps 0..max; → reveals the next [data-step], then moves on
+  let step = 0;
+  const maxStep = (el) => Math.max(0, ...[...el.querySelectorAll('[data-step]')].map((e) => +e.dataset.step));
+  function setStep(k) {
+    step = k; const el = slides[i];
+    el.querySelectorAll('[data-step]').forEach((e) => e.classList.toggle('on', +e.dataset.step <= k));
+    el.dispatchEvent(new CustomEvent('step', { detail: k }));
+  }
+  const next = () => step < maxStep(slides[i]) ? setStep(step + 1) : (i < slides.length - 1 && show(i + 1));
+  const prev = () => step > 0 ? setStep(step - 1) : (i > 0 && show(i - 1, true));
+  function show(n, atEnd) {
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((el, k) => {
       const on = k === i; el.classList.toggle('active', on);
       el.querySelectorAll('video').forEach(v => { if (on) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
     });
+    setStep(atEnd ? maxStep(slides[i]) : 0);
     history.replaceState(null, '', location.search + '#' + (i + 1));
     hud.textContent = `${i + 1} / ${slides.length}  ·  ← →  ·  F fullscreen  ·  T flip light/dark  ·  ⌘P to PDF`;
   }
   addEventListener('keydown', e => {
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
     else if (e.key === 'Home') show(0);
     else if (e.key === 'End') show(slides.length - 1);
     else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
@@ -441,10 +502,105 @@ h2 { font-family: var(--head); font-stretch: 125%; font-weight: 800; font-size: 
     }
   });
   // clicks on a bubble scene drag bubbles; anywhere else steps the deck
-  addEventListener('click', e => { if (e.target.closest('.bub')) return; show(i + (e.clientX > innerWidth / 3 ? 1 : -1)); });
+  addEventListener('click', e => { if (e.target.closest('.bub')) return; e.clientX > innerWidth / 3 ? next() : prev(); });
   addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
   addEventListener('resize', fit);
+  window.__deck = { next, prev, show, get step() { return step; } };   // handy for rehearsal from the console
+  buildCalendar(); typeWindow();
   fit(); show(i);
+
+  // ---- slide 10: a 2027 wall calendar; the 90 days fill in phase by phase ----
+  function buildCalendar() {
+    const DAY1 = new Date(2027, 0, 4);                 // ← change to the real start date
+    const OFC = [new Date(2027, 2, 7), new Date(2027, 2, 11)];   // OFC 2027, Los Angeles: 7–11 March (exhibition 9–11)
+    const cal = document.getElementById('cal'), slide = cal.closest('.slide');
+    const first = new Date(2026, 11, 28), WEEKS = 17, DAYMS = 864e5;
+    const dayOf = (d) => Math.round((d - DAY1) / DAYMS) + 1;
+    const cols = ['rgba(63,182,255,.45)', 'rgba(169,139,255,.45)', 'rgba(53,242,190,.6)'];
+    const M = ['January', 'February', 'March', 'April', 'May'];
+    cal.append(Object.assign(document.createElement('div'), { className: 'mo' }));
+    for (let w = 0; w < WEEKS; w++) {                   // month labels over the week where the month starts
+      const m = document.createElement('div'); m.className = 'mo';
+      for (let r = 0; r < 7; r++) { const d = new Date(first.getTime() + (w * 7 + r) * DAYMS); if (d.getDate() === 1 && d.getFullYear() === 2027) m.textContent = M[d.getMonth()]; }
+      cal.append(m);
+    }
+    const cells = [];
+    ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach((wd, r) => {
+      cal.append(Object.assign(document.createElement('div'), { className: 'wd', textContent: wd }));
+      for (let w = 0; w < WEEKS; w++) {
+        const d = new Date(first.getTime() + (w * 7 + r) * DAYMS), c = document.createElement('div');
+        c.className = 'c' + (r > 4 ? ' we' : '') + (d.getFullYear() < 2027 ? ' out' : '');
+        c.textContent = d.getDate();
+        const up = new Date(d.getTime() - DAYMS), left = new Date(d.getTime() - 7 * DAYMS);   // stepped month borders, like a printed year planner
+        if (r > 0 && up.getMonth() !== d.getMonth() && d.getFullYear() === 2027) c.style.borderTopWidth = '2px';
+        if (w > 0 && left.getMonth() !== d.getMonth() && d.getFullYear() === 2027) c.style.borderLeftWidth = '2px';
+        const n = dayOf(d); c.dataset.day = n; c.style.gridColumn = w + 2; c.style.gridRow = r + 2;
+        if (n >= 1 && n <= 90) { const ph = Math.ceil(n / 30); c.dataset.ph = ph; c.style.setProperty('--c', cols[ph - 1]); c.style.setProperty('--d', ((n - 1) % 30) * .018 + 's'); c.classList.add('ph-on'); }
+        cal.append(c); cells.push(c);
+      }
+    });
+    const at = (d) => cells.find((c) => +c.dataset.day === dayOf(d));
+    const tag = (cell, text, dx, dy, stepN) => { const t = Object.assign(document.createElement('span'), { className: 'tag', textContent: text }); t.dataset.step = stepN;
+      t.style.left = cell.offsetLeft + dx + 'px'; t.style.top = cell.offsetTop + dy + 'px'; cal.append(t); return t; };
+    // OFC days get an outline; the tag sits above the column that holds most of the week
+    cells.forEach((c) => { const n = +c.dataset.day, k = n - dayOf(OFC[0]); if (k >= 0 && n <= dayOf(OFC[1])) { c.classList.add('ofc-day'); c.style.setProperty('--d2', k * .08 + 's'); } });
+    requestAnimationFrame(() => {
+      const col = at(new Date(2027, 2, 8));
+      tag(col, 'OFC · LA · from day ' + dayOf(OFC[0]), 0, -46, 4);
+      tag(at(DAY1), 'Day 1', 28, -20, 1);
+    });
+    document.getElementById('calNote').innerHTML = 'If day 1 is Monday ' + DAY1.getDate() + ' January 2027';
+    slide.addEventListener('step', (e) => cells.forEach((c) => { c.classList.toggle('fill', +c.dataset.ph > 0 && +c.dataset.ph <= e.detail); c.classList.toggle('ofc-on', e.detail >= 4); }));
+  }
+
+  // ---- slide 6: the reel plays inside the word, then the camera flies through the T into the Notch film ----
+  function typeWindow() {
+    const cv = document.getElementById('tw'), x = cv.getContext('2d'), slide = cv.closest('.slide');
+    const vids = [...slide.querySelectorAll('.reel video')], notch = document.getElementById('twNotch');
+    const posters = vids.map((v) => Object.assign(new Image(), { src: v.poster }));
+    const WORD = 'CRAFT.', TILE = { x: 740, y: 248, w: 1060, h: 596 };
+    let t = 0, target = 0, last = 0, reelK = 0, reelT = 0, size = 0, x0 = 0, base = 0, ox = 0, oy = 0;
+    const font = (px) => `900 ${px}px "Mona Sans"`;
+    function layout() {
+      x.font = font(100); const w = x.measureText(WORD).width; size = 100 * 1660 / w;
+      x.font = font(size); const full = x.measureText(WORD).width; x0 = (1920 - full) / 2; base = 540 + size * .36;
+      ox = x0 + x.measureText('CRAF').width + x.measureText('T').width / 2; oy = base - size * .3;   // a point inside the T's stem
+    }
+    const src = (k) => (vids[k].readyState >= 2 ? vids[k] : posters[k]);
+    function cover(img, rx, ry, rw, rh) {
+      const iw = img.videoWidth || img.naturalWidth, ih = img.videoHeight || img.naturalHeight; if (!iw) return;
+      const k = Math.max(rw / iw, rh / ih); x.drawImage(img, rx + (rw - iw * k) / 2, ry + (rh - ih * k) / 2, iw * k, ih * k);
+    }
+    const ease = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    function draw() {
+      x.clearRect(0, 0, 1920, 1080); x.globalCompositeOperation = 'source-over'; x.fillStyle = '#fff';
+      const k = t > 0 ? vids.length - 1 : reelK, A = Math.min(1, t / .62), B = Math.max(0, (t - .62) / .38);
+      let r = { x: 0, y: 0, w: 1920, h: 1080 };
+      if (B > 0) {                                   // the full frame settles into its place on the slide
+        const e = ease(B); r = { x: TILE.x * e, y: TILE.y * e, w: 1920 + (TILE.w - 1920) * e, h: 1080 + (TILE.h - 1080) * e };
+        x.beginPath(); x.roundRect(r.x, r.y, r.w, r.h, 20 * e); x.fill();
+      } else {
+        const sc = 1 + Math.pow(A, 3.2) * 70;          // fly into the T
+        if (sc > 40) x.fillRect(0, 0, 1920, 1080);
+        else { x.save(); x.translate(ox, oy); x.scale(sc, sc); x.translate(-ox, -oy); x.font = font(size); x.fillText(WORD, x0, base); x.restore(); }
+      }
+      x.globalCompositeOperation = 'source-in'; cover(src(k), r.x, r.y, r.w, r.h);
+      x.globalCompositeOperation = 'source-over';
+      if (t === 0) { x.font = font(size); x.lineWidth = 2; x.strokeStyle = 'rgba(228,233,241,.22)'; x.strokeText(WORD, x0, base); }   // keeps the letterforms readable over dark footage
+    }
+    let drawn = false;
+    (function loop(now) {
+      requestAnimationFrame(loop);
+      const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+      if (drawn && !slide.classList.contains('active')) return; drawn = true;
+      if (!size) { if (!document.fonts.check(font(40))) return; layout(); }
+      reelT += dt; if (reelT > 1.3 && t === 0) { reelT = 0; reelK = (reelK + 1) % (vids.length - 1); }
+      t = target ? Math.min(1, t + dt / 2.1) : 0;
+      draw();
+    })(0);
+    document.fonts.load(font(40));
+    slide.addEventListener('step', (e) => { target = e.detail >= 1 ? 1 : 0; if (!target) t = 0; if (target) notch.currentTime = 0; });
+  }
 
   // bubble scenes: scheme follows the slide's light/dark; each pauses while its slide is hidden
   const scene = (id, cfg) => {

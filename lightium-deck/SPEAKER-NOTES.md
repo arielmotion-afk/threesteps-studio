@@ -1,6 +1,7 @@
 # Speaker notes · Lightium, 16 Dec 2026
 
 First full draft. Spoken English, short sentences. About 1 minute a slide.
+**[click]** marks a build: the next element appears on → (or a click on the right two-thirds of the screen).
 Running total is about 12:45, which leaves room to breathe inside the 10–15 min slot.
 *(Italics are stage directions or things to check before the day.)*
 
@@ -63,11 +64,13 @@ That's most of the job, I think.
 
 ## 06 · Craft  (1:00)
 
-This one is my favourite, so I'll keep it short.
+*(slide opens on CRAFT. with a reel of my work playing inside the letters)*
+That's a few years of work, playing inside one word.
+This one is my favourite, so I'll keep it short. **[click]**
+*(the camera flies through the T into the Notch film)*
 For Notch, I art-directed the “Adam” product explainer.
-The idea was to build the brand moments from the real product UI, not from stock visuals. The product is the hero.
+The idea was to build the brand moments from the real product UI, not from stock visuals. The product is the hero. **[click]**
 That film led to a retainer. And on that retainer, I created the Notch orb, their agent's visual identity.
-*(let the film play for a few seconds)*
 
 ---
 
@@ -112,11 +115,13 @@ Every piece of content I make should answer one of these four questions. If it d
 
 ## 10 · First 90 days  (1:30)
 
-So, the first ninety days. And yes, I'm starting from what sales needs.
-The first month is listening. Sitting in on sales calls. Talking to customers. Learning the process from the engineers, so I never say something they'd wince at.
-The second month is foundations. A sales deck. A datasheet template. Quick wins on the website. And a brand brief.
-The third month is rhythm. A steady content rhythm, and a real plan for OFC in Los Angeles next March.
-On the brand: I'd write the positioning myself. For the core identity, I'd bring in a specialist studio. And then I own the rollout, everywhere it shows up.
+So, the first ninety days. On a real calendar, because dates change plans.
+*(if day 1 isn't 4 January, change DAY1 in the deck's script and this updates itself)*
+**[click]** The first month is listening. Sitting in on sales calls. Talking to customers. Learning the process from the engineers, so I never say something they'd wince at.
+**[click]** The second month is foundations. A sales deck. A datasheet template. Quick wins on the website. A brand brief. And the OFC plan.
+**[click]** The third month is rhythm.
+**[click]** And here's why the OFC plan can't wait: OFC opens on the 7th of March. If I start in early January, that's day sixty-three. *(exhibition is 9–11 March)*
+**[click]** On the brand: I'd write the positioning myself. For the core identity, I'd bring in a specialist studio. And then I own the rollout, everywhere it shows up.
 The logo stays. The system around it is what grows.
 
 ---
