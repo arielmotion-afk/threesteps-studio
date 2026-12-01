@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass 2: path and transitions</title>
+<style>
+body { margin: 0; background: #EEF0F3; color: #0A0D14; font: 14px/1.45 system-ui, sans-serif; padding: 24px; }
+h1 { font: 800 26px/1.1 system-ui; margin: 0; } p.sub { color: #6B7280; margin: 6px 0 0; }
+.c { background: #fff; border-radius: 16px; padding: 16px; margin-top: 16px; }
+.c h2 { font: 800 17px system-ui; margin: 0 0 4px; } .c > p { color: #6B7280; margin: 0 0 10px; }
+.f5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; } .f3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+figure { margin: 0; } svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+figcaption { font-size: 12.5px; color: #6B7280; margin-top: 4px; } figcaption b { color: #0A0D14; }
+.map { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.map .s { width: 64px; height: 36px; border-radius: 5px; font: 10px monospace; padding: 3px; box-sizing: border-box; }
+.map .t { font: 11px system-ui; color: #0A0D14; background: #FFE9A8; border-radius: 99px; padding: 2px 7px; }
+</style>
+</head>
+<body>
+<h1>Pass 2: the path, and how every slide changes</h1>
+<p class="sub">Decided: the path is the helix that unspools into a timeline. Yellow = the light. Wireframes only.</p>
+
+<section class="c"><h2>My path: helix → spool</h2>
+  <p>One shape, read three ways: a vortex (where it starts), a helix (time moving), a straight line (the clean timeline). Each chapter is a star riding the helix; the unspooling happens left to right, chapter by chapter.</p>
+  <div class="f5" id="path"></div>
+</section>
+
+<section class="c"><h2>Transitions map</h2>
+  <p>Every slide change, in order. Three moves only, each with one job, so the motion becomes a language instead of decoration.</p>
+  <div class="map" id="map"></div>
+  <p style="margin-top:10px"><b style="color:#0A0D14">Bloom</b> = a star grows until it fills the screen with light colour (dark → light). &nbsp;<b style="color:#0A0D14">Light path</b> = a yellow streak runs to the next slide on a faint grid (between project slides; light version below). &nbsp;<b style="color:#0A0D14">Shrink</b> = the slide becomes a point of light among the stars (light → dark). &nbsp;Inside the dark acts the camera simply flies on.</p>
+</section>
+
+<section class="c"><h2>Light path, light version (between project slides)</h2>
+  <p>The same move as on the dark plane, redrawn for cream: ink hairline grid, a yellow streak (thick, so it survives compression), the next slide standing up at the end.</p>
+  <div class="f3" id="lp"></div>
+</section>
+
+<script>
+const W = 1600, H = 900, INK = '#0A0D14', CREAM = '#F3EEE4', BLUE = '#DDE8F5', Y = '#FFC93C';
+const NAMES = ['Bezalel', 'Lucerne', 'Lightricks', 'AI21 Labs', 'Freelance'], YEARS = ['2013', '2014', '2017', '2022', '2025'];
+let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const C = (x, y, r, f, ex = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${ex}/>`;
+const T = (x, y, s, z = 22, c = 'rgba(255,255,255,.85)', a = 'middle') => `<text x="${x}" y="${y}" fill="${c}" font-size="${z}" font-family="monospace" text-anchor="${a}">${s}</text>`;
+const star = (x, y) => C(x, y, 30, Y, 'opacity=".28"') + C(x, y, 7, '#fff');
+const field = () => { let s = ''; seed = 9; for (let i = 0; i < 120; i++) s += C(rnd() * W, rnd() * H, rnd() * 1.6 + .3, '#fff', `opacity="${.12 + rnd() * .4}"`); return s; };
+// turn: 0 end-on → 1 side-on. spool: 0 helix → 1 straight (progresses left to right)
+function path(turn, spool, labels) {
+  let s = `<rect width="${W}" height="${H}" fill="${INK}"/>` + field(); const N = 300, amp = 150;
+  const pt = (t) => { const a = t * Math.PI * 9, u = Math.min(1, Math.max(0, (spool * 1.25 - t) / .25 + 0)); const k = spool ? Math.min(1, Math.max(0, spool * 1.3 - t * 1.0) * 3) : 0;
+    const xs = 160 + t * 1280, ys = 450 + Math.sin(a) * amp * (1 - k);
+    const xe = 800 + Math.cos(a) * (40 + t * 300) * 1.3, ye = 450 + Math.sin(a) * (40 + t * 300);
+    return [xe + (xs - xe) * turn, ye + (ys - ye) * turn, k]; };
+  for (let i = 0; i < N; i++) { const [x, y, k] = pt(i / N); s += C(x, y, k > .95 ? 2.6 : 2.2, k > .95 ? Y : '#fff', `opacity="${k > .95 ? .9 : .25 + .45 * (turn ? (Math.cos(i / N * Math.PI * 9) + 1) / 2 : i / N)}"`); }
+  for (let i = 0; i < 5; i++) { const t = (i + .5) / 5, [x, y, k] = pt(t); s += star(x, y);
+    if (labels && turn > .9) { s += T(x, y + 56, NAMES[i], 22); if (k > .95) s += T(x, y - 38, YEARS[i], 18, 'rgba(255,255,255,.55)'); } }
+  if (spool >= 1) s += `<line x1="1440" y1="450" x2="1560" y2="450" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-dasharray="8 10"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+document.getElementById('path').innerHTML = [
+  [path(0, 0), '<b>Arrive</b> · end-on: a vortex, five stars in it'],
+  [path(.5, 0), '<b>Click 1</b> · the camera turns'],
+  [path(1, 0, true), '<b>Click 2</b> · side-on: a helix, names appear'],
+  [path(1, .45, true), '<b>Clicks 3–4</b> · it unspools left to right; straightened stars get their year'],
+  [path(1, 1, true), '<b>End</b> · a clean timeline, dotted into space'],
+].map(([s, c]) => `<figure>${s}<figcaption>${c}</figcaption></figure>`).join('');
+
+const ORDER = [['1 title', BLUE, 0], ['intro', INK, 1], ['2 path', INK, 1], ['3 Lightricks', CREAM, 0], ['4 Maestro', BLUE, 0], ['5 brands', CREAM, 0], ['6 Craft', INK, 1], ['7 systems', BLUE, 0], ['8 how I work', CREAM, 0], ['9 outside', INK, 1], ['10 90 days', CREAM, 0, 1], ['11 a taste', INK, 1], ['12 close', INK, 1]];
+const move = (a, b) => (a[2] && !b[2]) ? 'bloom' : (!a[2] && b[2]) ? 'shrink' : a[2] ? 'fly on' : 'light path';
+document.getElementById('map').innerHTML = ORDER.map((s, i) => `<div class="s" style="background:${s[1]};color:${s[2] ? '#fff' : INK};${s[3] ? 'outline:2px dashed #F2333C' : ''}">${s[0]}</div>` + (i < ORDER.length - 1 ? `<span class="t">${i === 0 ? 'into the bubble' : move(s, ORDER[i + 1])}</span>` : '')).join('');
+
+function lightPath(k) {
+  let s = `<rect width="${W}" height="${H}" fill="${CREAM}"/>`; const P = (u, v) => [800 + (u - v) * 120, 160 + (u + v) * 52];
+  for (let i = -6; i <= 6; i++) { s += `<line x1="${P(i, -6)[0]}" y1="${P(i, -6)[1]}" x2="${P(i, 6)[0]}" y2="${P(i, 6)[1]}" stroke="rgba(10,13,20,.12)" stroke-width="1.5"/><line x1="${P(-6, i)[0]}" y1="${P(-6, i)[1]}" x2="${P(6, i)[0]}" y2="${P(6, i)[1]}" stroke="rgba(10,13,20,.12)" stroke-width="1.5"/>`; }
+  const route = [[-3, -1], [0, -1], [0, 3]]; const a = P(...route[0]), b = P(...route[1]), c = P(...route[2]);
+  const card = (p, lift) => `<rect x="${p[0] - 170}" y="${p[1] - 200 - lift}" width="340" height="190" rx="12" fill="#fff" stroke="rgba(10,13,20,.25)" stroke-width="2"/><rect x="${p[0] - 145}" y="${p[1] - 175 - lift}" width="150" height="16" rx="8" fill="${INK}"/><rect x="${p[0] - 145}" y="${p[1] - 140 - lift}" width="290" height="110" rx="8" fill="rgba(10,13,20,.08)"/>`;
+  if (k === 0) s += card(a, 0);
+  if (k >= 1) s += `<polyline points="${a.join(',')} ${b.join(',')} ${k === 1 ? b.join(',') : c.join(',')}" fill="none" stroke="${Y}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>` + C(...(k === 1 ? b : c), 16, Y);
+  if (k === 2) s += card(c, 20);
+  return `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+document.getElementById('lp').innerHTML = [[lightPath(0), '<b>On a slide</b> · (shown pulled back; normally full screen)'], [lightPath(1), '<b>Transition</b> · the streak runs the path'], [lightPath(2), '<b>Arrive</b> · the next slide stands up, then fills the screen']]
+  .map(([s, c]) => `<figure>${s}<figcaption>${c}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>

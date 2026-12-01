@@ -163,6 +163,16 @@ What I did, in one line.
 
 ---
 
+## 7a. Decisions log
+
+- **1 Dec:** intro = title bubbles → into the thin film → one point of light (prototype built). Copy kept generic, not Lightium-specific.
+- **1 Dec:** direction = space, light, fibers; restrained and professional (The Art of Waiting + references in `drafts/fiber-wireframes.html`).
+- **1 Dec:** **path = the helix that unspools into a timeline** (`drafts/pass2.html`).
+- **1 Dec:** keeps from the fiber sheet: B chaos → order (wafer), C light paths (transitions), D signal → tunnel (close).
+- **1 Dec:** light project slides in the middle (cream / light blue); colour rules in 7b.
+- **1 Dec:** transitions = three moves: bloom (dark → light), light path (between light slides), shrink (light → dark).
+- **Open:** slide 10 light or dark (storyboard recommends light).
+
 ## 7b. Colour rules (decided 1 Dec)
 
 **Palette:** neutrals cream `#F3EEE4`, light blue `#DDE8F5`, ink `#0A0D14` (type and space). Accents: yellow `#FFC93C`, violet `#6E4BFF`, red `#F2333C`.
