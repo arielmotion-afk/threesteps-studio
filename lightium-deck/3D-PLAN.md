@@ -1,7 +1,7 @@
 # Lightium deck · 3D plan
 
 Status: plan only, nothing built. Interview Wed 16 Dec 2026 (15 days from today, 1 Dec).
-Slide 1 stays as it is (the bubbles). From slide 2, the deck becomes one 3D world.
+Remote interview (screen share). 4 hero 3D moments; the projects are shown plainly so they're easy to understand.
 
 ---
 
@@ -32,95 +32,118 @@ I took apart the saved file (one 5 MB self-contained HTML).
 - **Writing.** One idea per scene, and the physical metaphor *is* the argument (anchor = a boat chained to a rising sea; 2027 = a calendar whose days resize). On-screen text is one line. The notes are stage directions ("Say it flatly. Let the slide be boring. Wait.").
 
 **What made it work, so what to copy:** one idea per scene · the object does the explaining · choreographed timing (dur + hold) · one consistent finish · a surprise at the start.
-**What not to copy:** its look, its scenes, its fake-PowerPoint gag as-is, its subject.
+**What not to copy:** its look, its scenes, its subject, and its opening gag (a fake boring slide in Arial, the default font, as a joke about corporate decks). We don't need a fake boring slide; the bubbles are already the opposite of one.
 
 ---
 
-## 2. The concept for your deck: one beam of light, through your real work
+## 2. The shape: three acts
 
-Lightium turns electrical signals into light. So the whole deck is **one continuous beam** that the camera follows. Each slide is a physical "station" the beam passes through, each on its own bold colour field (the HUMAN.md idea).
+The rule: **fun at the start, once in the middle, and at the end. The work in between is shown plainly.**
 
-**Your real work is the star, not decoration.** Every project is shown properly: films play on surfaces in the world, and at the key moment the camera **flies into the screen**, so the real film plays full screen at full quality. Then you click and fly back out to the world.
+| Act | Slides | Mode | Why |
+|---|---|---|---|
+| **1 · Who I am** | 1 title · 2 my path | Bubbles → **3D hero** | A memorable, personal opening. |
+| **2 · My work** | 3 Lightricks · 4 Maestro · 5 Jamba + Ardent · 6 Notch · 7 YAAP + Wordtune · 8 How I work | **Clean screening room** (2D), one fun beat at 6 | The projects have to be easy to understand. No metaphors in the way: the work, big, with one line of context. |
+| **3 · Lightium** | 9 from the outside · 10 first 90 days · 11 a taste · 12 close | **3D heroes** | Lightium in its own language: light, wafers, optics. |
 
-### Photonics accuracy: this audience will notice
-The technical team designs optics for a living, so the metaphors have to be physically right:
-- A **prism only splits white (multi-wavelength) light.** A single-colour beam doesn't fan into a spectrum. Either start with a white beam, or (better for a foundry) use a **beam splitter / 1×4 splitter**: one input, four outputs of the same colour, the way an MMI splitter on a photonic chip works.
-- A **TFLN modulator is a Mach–Zehnder interferometer.** Light splits into two arms, the electric field changes the refractive index in one arm (the electro-optic effect), and recombining the arms turns that phase change into on/off intensity. Show that, not a generic "chip that glows".
-- The wafer is **200 mm**.
-- Ask someone you trust in photonics to sanity-check the stills before the 16th.
-
----
-
-## 3. Scene by scene
-
-Tiers set the effort: **H** = hero scene (custom shaders, the "wow"), **M** = medium, **S** = simple. Recommendation: build the 4 hero scenes to Last-Boring-Slide quality and keep the rest clean.
-
-| # | Station: the physical object | The one idea | Your real work in it | Beats (clicks) | Tier |
-|---|---|---|---|---|---|
-| 2 | **Swiss yellow hiking signpost in the snow.** Arrow signs: Bezalel, Luzern, Lightricks, AI21 Labs, Freelance… the last one, "Zürich", lights up. Lucerne polaroids clipped to the post, snow falling. | Twelve years later, back to Switzerland. | Lucerne photos + Bezalel photos | 1 early signs · 2 career signs · 3 Zürich sign + Lightium | M |
-| (opt.) | **The boring slide.** Before the signpost: your interview brief as a plain Arial slide ("Educational and employment history. Technical achievements. Tools/methodologies."). The beam burns through it. | You asked for a few slides. | – | 1 the beam cuts the slide open | S |
-| 3 | **A long studio table.** 6 desks with monitors; 7 more drop in. Then all 13 screens play the **same** animation, perfectly in sync. | 6 → 13 designers; "motion standards" = everyone moving to one rhythm. | Lightricks pieces on the monitors (you supply) | 1 desks drop in · 2 screens sync | M |
-| 4 | **The splitter.** The beam enters a glass splitter and becomes 4 beams, each lighting a standing screen: launch film, web explainer, sales deck, booth. A yellow sticky note lands on the splitter: the lesson. | One visual language, every surface. | Maestro films + deck + booth render | 1 four beams light up · 2 fly into the launch film · 3 back out, sticky note | **H** |
-| 5 | **Two cardboard boxes.** Lids open; real paper flies out: the Jamba one-pager, tee, badges; then the Ardent AR-1 datasheet and deck pages fanning like a flip-book. | Brands from zero. Ardent = the sales kit. | Jamba kit, Ardent datasheet + deck | 1 Jamba box · 2 Ardent box · 3 the datasheet comes to camera | M |
-| 6 | **A cinema.** The projector beam is *our* beam. On screen: "CRAFT." with your reel inside the letters (already built in 2D, it becomes the screen texture). Camera flies through the T into the Notch film. The orb floats in the dark. | Brand moments built from the real UI. | Reel, Notch Adam, Notch orb | 1 fly into the T · 2 orb | **H** |
-| 7 | **A conveyor belt.** YAAP episodes roll past a press that stamps the identity onto each one. An empty chair with a "back in 5" sign. | Systems that ship without me. | YAAP episode stills, Descript templates, Wordtune | 1 belt starts · 2 Wordtune lane | M |
-| 8 | **A giant keyboard.** BRIEF / SYSTEM / TEMPLATES keys press down in turn. Tool keycaps (AE, Figma, Rive, Lottie, Descript, Weavy, Kling, Veo, Runway, Claude Code). A bar of 10 blocks: 7 grey ones drop in by machine, 3 mint ones placed by hand. | AI does the first 70%, I do the 30%. | – | 1–3 the three keys · 4 the 70/30 blocks | S |
-| 9 | **A 200 mm wafer under the glass bubble lens** (callback to slide 1), in amber cleanroom light. Each click, the lens glides to a die and that audience's need appears. | It's trust in manufacturing. | – | 1–4 one audience per die | **H** |
-| 10 | **The 2027 wall calendar** on a cobalt wall: already built in 2D, it becomes a hanging paper object. Days fill per phase; a pin on OFC (7–11 March, day 63). | Start from what sales needs. | – | 1–3 phases · 4 OFC pin · 5 brand path | M (port) |
-| 11 | **The lab bench.** A monitor plays your After Effects TFLN explainer; next to it a small Mach–Zehnder modulator with the beam flickering on and off as the electrodes pulse. | A taste. | Your AE explainer | 1 play | **H** |
-| 12 | **Pull back.** The camera rises until the whole world is visible: every station on one beam, ending at the Zürich sign. "Thank you. Questions?" | The journey, in one shot. | – | – | S |
+**The beam is the thread.** It switches on at the end of slide 2 (your path leads to Zürich). It "goes dark" while your work plays (act 2 is about the work, not the effects), and it comes back on at slide 9 when the talk turns to Lightium. On the close, it's the line that connects everything.
 
 ---
 
-## 4. How to build it
+## 3. The four heroes
 
-**Keep what works:** the current deck shell (keys, click builds, speaker notes, PDF export) and slide 1. Add one three.js world behind it.
+Chosen because each one carries an idea that's hard to say in words, and together they bookend the talk.
 
-**Engine (copy the idea, not the code)**
-- `world.js`: one renderer, one scene graph, one camera.
-- Each station is a module: `{ id, anchor, camera: {pos, look}, beats: [{dur, hold}], build(ctx), update(t, beat) }`. This is the same beat model as the reference: deterministic and rehearsable.
-- The camera travels on a CatmullRom spline that follows the beam between stations (about 1.8 s, eased).
-- **"Fly into the screen":** animate the camera to fill the frame with the in-world screen, then crossfade to a real full-screen `<video>` for full quality, and reverse on the next click.
-- **Text:** headlines stay as HTML overlays (crisp and easy to edit). In-world labels use SDF text (`troika-three-text`) or canvas textures.
+### Hero 1 · Slide 2 · The signpost (opening)
+A Swiss yellow hiking signpost in the snow. Arrow signs, one per click: **Bezalel · HSLU Luzern · Lightricks · AI21 Labs · Freelance**. The last sign reads **Zürich · Lightium**, with a "?" polaroid clipped under it. Lucerne polaroids hang on the post. Snow falls.
+- **Why it's a hero:** it's personal and funny, and very Swiss (the people in the room will recognise the sign instantly). It turns a CV timeline into a wink.
+- **Clicks:** 1 early signs · 2 career signs · 3 the Zürich sign swings in → the beam switches on, pointing where the sign points.
+- **Build:** procedural (sign shapes, post, photos as textures, instanced snowflakes). Snow is kept sparse with big flakes, because fine particles turn to mush over a screen share.
 
-**One finish across every scene** (this is what makes it feel expensive)
-- AgX or ACES tone mapping, one colour LUT, subtle film grain, soft contact shadows, bloom only on the beam.
-- One floor/sweep per station in that station's colour field.
+### Hero 2 · Slide 9 · The wafer and the lens (middle pivot)
+A 200 mm wafer on a stand in amber cleanroom light. The glass bubble from slide 1 comes back as a **lens**. Each click it glides to a die, and through the lens that die reads one audience and what they need to believe.
+- **Why it's a hero:** it carries the core argument (trust in manufacturing) and it's the turn from "me" to "you". The bubble coming back ties the whole deck together.
+- **Clicks:** 1–4 one audience each (chip designers · module makers · investors · European partners).
+- **Build:** procedural wafer (die grid in a shader), glass lens (three.js transmission material for real refraction), labels as in-world text.
 
-**Where other models come in**
-- **Complex props → generated 3D:** cinema seats + projector, cardboard box with hinged flaps, office chair, studio desk + monitor, cleanroom wafer stand, lab bench. Use a text- or image-to-3D tool (Meshy, Tripo, Rodin, or Spline), export GLB, then compress with `gltf-transform` (Meshopt + KTX2). Budget: under 30k triangles per prop, real-world scale in metres, PBR materials, no text baked into textures.
-- **Style frames first:** generate one still per scene with an image model (Weavy / Figma Weave work from this session too) to lock the look before anyone writes code. The first step is a one-page storyboard of 11 frames.
-- **Procedural (code, no models):** the beam, the signpost signs, keyboard, keycaps, conveyor, calendar, wafer + dies, lens, splitter, snow. These are simple shapes, and code keeps them sharp and editable.
-- **Code generation:** each station is a self-contained module with a clear spec (section 3 + the props list), so it can be handed to another model or session one at a time.
+### Hero 3 · Slide 10 · The wall calendar (first 90 days)
+The 2027 calendar already built in 2D becomes a hanging paper object on a cobalt wall, slightly curled, lit from one side. The days fill phase by phase; a pin goes into OFC (7–11 March, day 63 if you start on 4 January).
+- **Why it's a hero:** the plan becomes physical and dated, and "day 63" lands as a reason, not a slide bullet.
+- **Clicks:** 1 Listen · 2 Foundations · 3 Rhythm · 4 the OFC pin · 5 the brand path.
+- **Build:** the existing calendar redrawn onto a canvas texture (cheapest hero: the logic is done) on a lightly bent plane; pin and string as simple meshes.
 
-**Assets you need to supply**
-- Bezalel photos
-- 2–3 Lightricks pieces
-- the TFLN explainer
-- optionally a portrait
+### Hero 4 · Slides 11–12 · The modulator, then the pull-back (ending)
+A lab bench. Your After Effects explainer plays on a monitor. Next to it, a small **Mach–Zehnder modulator**: the beam splits into two arms, the electrodes pulse, the light blinks on and off. On the last click the camera rises and pulls back until the whole world is visible: the signpost, the wafer, the calendar, the bench, all on one beam. "Thank you. Questions?"
+- **Why it's a hero:** it ends on their technology, done accurately, and the pull-back shows the whole talk as one line.
+- **Clicks:** 1 play the explainer (cut to full screen) · 2 the modulator pulses · 3 pull back to the close.
+- **Build:** procedural (chip, waveguides, electrodes, beam as glowing tubes); the explainer as a video texture plus a full-screen video. The camera path re-uses the beam spline.
 
----
-
-## 5. Risks and decisions
-
-- **Remote or in person?** If the interview is on Zoom or Teams, screen-sharing heavy WebGL and video can stutter. Plan B is ready either way: **record each scene as a video** (built into the plan) plus the PDF.
-- **Scope.** Thirteen Last-Boring-Slide-grade scenes took its author a long time. In 15 days, 4 hero scenes + 6 clean ones is realistic; ten heroes is not.
-- **The brief asks for "a few slides" in 10–15 minutes.** The world must never slow you down: each station is one idea and 1–3 clicks, with camera flights under 2 seconds.
-- **Your laptop is the target.** Test there early, plus on a projector, at 60 fps.
-- **Don't touch their logo.** Lightium appears only as text ("Zürich · Lightium").
+**The fun beat in the middle:** slide 6's "CRAFT." reel inside the letters, which flies through the T into the Notch film. It's already built and works in 2D. Keep it.
 
 ---
 
-## 6. Schedule (1 → 16 Dec)
+## 4. Act 2: the screening room (how the projects are shown)
 
-| Days | What | Output |
-|---|---|---|
-| 1–2 Dec | Lock the storyboard; generate style frames for the 4 hero scenes; decide on the optional "boring slide" opener | 11 frames, one look |
-| 3–5 Dec | World engine: camera rail, beam, beats, overlay text, fly-into-screen; station 2 (signpost) as the test scene | Navigable skeleton, slides 2–12 as grey boxes |
-| 6–9 Dec | Hero scenes: splitter (4), cinema (6), wafer + lens (9), modulator bench (11) | Four finished heroes |
-| 9–11 Dec | Medium/simple scenes 3, 5, 7, 8, 10, 12; generated props in | Whole deck in 3D |
-| 12–13 Dec | One finish pass (grading, grain, shadows); TFLN explainer in; timing pass against the speaker notes | Final look |
-| 14 Dec | Rehearse with a timer; record backup videos; export PDF; photonics sanity check | Plan B ready |
-| 15 Dec | Freeze. Only fix bugs. | – |
+Same template for every project, so they're easy to follow:
 
-**Next step:** pick the 4 hero scenes (or swap some), say yes or no to the "boring slide" opener, and tell me whether the interview is in person or remote.
+```
+[ client · year ]                                     [ 04 / 12 ]
+What it is, in one line.
+What I did, in one line.
+
+┌──────────────────────────────────────────────────────┐
+│               the work, big: video playing             │
+└──────────────────────────────────────────────────────┘
+```
+
+- **One project per slide**, or two only when they make one point (Jamba + Ardent = brands from zero).
+- The work is **as big as possible**. Click once to make the video full screen; click again to return.
+- **One line of context max**: what it is, what I did. The story goes in the speaker notes.
+- **Look:** neutral dark "screening room" with the same type as the 3D scenes, no bubbles or glows. It's a calm background so the work carries the colour.
+- **Slides:** 3 Lightricks (assets from you) · 4 Maestro + the sales lesson · 5 Jamba + Ardent · 6 Notch ("CRAFT." reel → Adam → orb) · 7 YAAP + Wordtune · 8 How I work (tools + 70/30, the only text slide).
+- **Mostly done:** the current 2D slides 3–8 already have this content and the click builds. This is a restyle, not a rebuild.
+
+---
+
+## 5. Remote: what changes because it's a screen share
+
+- **Video calls compress hard, at maybe 15–30 fps.** Fine grain, thin lines, small text and particles turn to mush, so:
+  - type ≥ 40 px at 1080p, and no film grain;
+  - 2 px+ lines, sparse and large snow;
+  - camera flights of 1.5–2 s, eased, with no whip-pans.
+- **Share a Chrome tab**, not the whole screen, with "optimise for video" (Zoom) or tab audio on (Meet/Teams) if the explainer has sound. **Ask the recruiter which platform** and rehearse on it with a friend.
+- **Your laptop does three jobs at once** (the call, WebGL and video decoding). Test the fps *during a call*, plugged in, with other apps closed.
+- **Presenter view:** a second window with notes, a timer and the next slide, so you can look at the camera instead of reading. Worth building in the shell.
+- **Plan B, one key away:** each 3D hero is also recorded as an MP4. If WebGL stutters live, press V and the deck plays the recordings instead. The PDF is plan C, and the follow-up email afterwards.
+- **After the call:** send a link or a PDF. A private hosted version is easy once you want it.
+
+---
+
+## 6. How to build it
+
+**Shell (exists):** keys, click builds, speaker notes, PDF. Add the presenter window and the MP4 fallback switch.
+
+**3D world (new):** one three.js renderer used only by acts 1 and 3. The four heroes are modules on one beam spline, each following the reference's beat model: `{ id, camera, beats: [{dur, hold}], build(ctx), update(t, beat) }`. Text: headlines as HTML overlays; in-world labels with `troika-three-text`. One finish: AgX tone mapping, one colour grade, soft shadows, bloom only on the beam.
+
+**What other models make:**
+- **Style frames (first, day 1–2):** one still per hero from an image model (Weavy or Figma Weave from this session) to lock the look.
+- **Props (only if a scene needs them):** the lab bench, monitor and a wafer stand from text/image-to-3D (Meshy, Tripo, Rodin or Spline) as GLB, compressed with `gltf-transform`. Everything else is simple enough to model in code: the signpost, wafer, lens, calendar, chip and beam.
+- **Code:** each hero is a self-contained module with the spec above, so it can go to another model or session one at a time.
+
+**Accuracy (technical audience):** the modulator is a Mach–Zehnder interferometer; the wafer is 200 mm. Show the hero stills to someone in photonics before the 16th.
+
+**Assets you supply:** Bezalel photos · 2–3 Lightricks pieces · the TFLN explainer.
+
+---
+
+## 7. Schedule (1 → 16 Dec)
+
+| Days | What |
+|---|---|
+| 1–2 Dec | Style frames for the 4 heroes · restyle act 2 as the screening room · ask which video platform |
+| 3–5 Dec | 3D world: renderer, beam spline, beats, overlays · Hero 1 (signpost) as the test scene · rehearse it on a real call |
+| 6–8 Dec | Hero 2 (wafer + lens) · Hero 3 (calendar) |
+| 9–11 Dec | Hero 4 (modulator + pull-back) · your explainer in |
+| 12–13 Dec | One finish pass · presenter view · timing against the notes |
+| 14 Dec | Record MP4 fallbacks · PDF · photonics check · full rehearsal on the call platform |
+| 15 Dec | Freeze. Bug fixes only. |
