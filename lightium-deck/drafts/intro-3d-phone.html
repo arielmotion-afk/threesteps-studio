@@ -29,6 +29,8 @@ canvas { display: block; width: 100vw; height: 100vh; }
 <div class="line" id="l3">Everything I’ve made ends up as this:<br><em>light on a screen.</em></div>
 <div class="line" id="l5">All of it, laid out like chips on a wafer.<small>every tile is real work</small></div>
 <div class="hud" id="hud"></div>
+<style>html, body { touch-action: manipulation; -webkit-user-select: none; user-select: none; } .nav { position: fixed; right: 16px; bottom: 34px; z-index: 8; display: flex; gap: 10px; } .nav button { width: 56px; height: 56px; border-radius: 50%; border: 0; background: rgba(255,255,255,.88); color: #060A16; font: 700 30px/1 sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.35); cursor: pointer; }</style>
+<div class="nav"><button data-go="-1" aria-label="Back">‹</button><button data-go="1" aria-label="Next">›</button></div>
 <div class="turn">Turn your phone sideways ↻<br><small style="font: 400 14px sans-serif; opacity: .6">then tap the right side to go forward</small></div>
 
 <script type="text/plain" id="three-src">/**
@@ -389,7 +391,7 @@ addEventListener('keydown', (e) => {
   else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(beat - 1, true); }
   else if (e.key.toLowerCase() === 'r') go(0);
 });
-addEventListener('click', (e) => go(beat + (e.clientX > innerWidth / 3 ? 1 : -1), e.clientX <= innerWidth / 3));
+addEventListener('pointerup', (e) => { const nb = e.target.closest('[data-go]'); if (nb) { const d = +nb.dataset.go; go(beat + d, d < 0); return; } go(beat + (e.clientX > innerWidth / 3 ? 1 : -1), e.clientX <= innerWidth / 3); });
 addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight);
   [camA, camS].forEach((c) => { c.aspect = innerWidth / innerHeight; c.updateProjectionMatrix(); });
