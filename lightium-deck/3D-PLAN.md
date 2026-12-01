@@ -163,6 +163,32 @@ What I did, in one line.
 
 ---
 
+## 7b. Colour rules (decided 1 Dec)
+
+**Palette:** neutrals cream `#F3EEE4`, light blue `#DDE8F5`, ink `#0A0D14` (type and space). Accents: yellow `#FFC93C`, violet `#6E4BFF`, red `#F2333C`.
+
+**60-30-10:** about 60% neutral background, 30% the work itself (imagery carries the colour), 10% accent. **One accent per slide.**
+
+**Each accent has a job, not a mood:**
+| Accent | Job | Where |
+|---|---|---|
+| Yellow | **the light**: stars, beams, the thread through the deck | everywhere; on light slides only as a highlighter fill |
+| Violet | **their world**: wafer, chips, the 90 days | slides 9–11 |
+| Red | **remember this**: the lesson, OFC on the calendar | at most 2–3 moments in the whole deck |
+
+**Contrast (WCAG: 4.5:1 for text, 3:1 for large text and shapes):**
+| | on ink | on cream | on light blue |
+|---|---|---|---|
+| Yellow | 12.7 ✓ text | 1.3 ✗ fill only, ink type on it (12.7) | 1.2 ✗ fill only |
+| Violet | 3.8: large/shapes only | 4.4: large text | 4.1: large text |
+| Red | 4.9 ✓ | 3.4: large/shapes only | 3.2: large/shapes only |
+
+Body text is always ink on light or white on dark; accents never carry small text.
+
+**Because it's a screen share:** video compression stores colour at lower resolution than brightness, so thin, saturated red, blue and violet lines and text blur first. Use accents as solid fills and thick strokes (≥4 px at 1080p), avoid large saturated gradients (they band), and test on the real call.
+
+Sources: [Ethos3](https://ethos3.com/color-rules-for-presentation-design/) · [Prezi, 60-30-10](https://prezi.com/blog/designer-tips-volume-2-common-color-mistakes-and-the-60-30-10-rule/) · [SlidesCarnival](https://www.slidescarnival.com/?p=24698) · [chroma subsampling guide](https://www.capcut.com/create/chroma-subsampling-guide-video-quality) · [Citrix on colour compression](https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/2203-ltsr/graphics/thinwire/colorspace.html)
+
 ## 8. Token budget: fixed scope, no additions
 
 The scope is frozen at what's listed here. Anything new replaces something on this list or waits until after the 16th.
