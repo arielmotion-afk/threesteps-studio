@@ -174,6 +174,24 @@ What I did, in one line.
 - **1 Dec:** slide 10 = **B · the layer stack**, as a placeholder; circle back.
 - **1 Dec:** slide 10 is light and not a calendar (options in `drafts/pass2.html`).
 
+## 7c. Space language (code)
+
+`space/space.js` is the deck's 3D world as one three.js kit: one palette, one set of easings (`EASE`), one timing table (`TIME`, flights under 2 s for screen shares).
+
+| Element | Factory | Reference |
+|---|---|---|
+| Stars with glints | `starfield()` | ref 7 |
+| Fiber with light pulses | `fiber({ points })` | ref 4 |
+| Glass sphere on a thread, thin-film shell | `glassSphere({ radius })` | The Art of Waiting |
+| Particle streams | `streams()` | ref 6 |
+| Wafer dies, chaos → order | `waferDies()` → `update(t, order)` | ref 3 |
+| Light-streak floor | `streakPlane()` | ref 5 |
+| Path: helix → timeline | `helix()` → `update(t, spool)` | your path |
+| Type waveform → tunnel | `glyphTunnel()` → `update(t, twist)` | refs 1 + 2 |
+| Spectral soap film | `filmMaterial()` | the intro |
+
+Specimen: `space/index.html` (needs a local server: `python3 -m http.server`). Each slide's 3D scene is built from these factories, so the world stays consistent.
+
 ## 7b. Colour rules (decided 1 Dec)
 
 **Palette:** neutrals cream `#F3EEE4`, light blue `#DDE8F5`, ink `#0A0D14` (type and space). Accents: yellow `#FFC93C`, violet `#6E4BFF`, red `#F2333C`.
