@@ -1,0 +1,295 @@
+<title>Deck draft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: an interview deck, advanced draft, confident not loud
+   IDEA one beam of light through dark space, with a calm light room in the middle for the work
+   PICTURE the 16:9 slide itself, full width, live
+   COLOUR ink space, cream + light blue rooms; yellow = light, violet = their world, red = remember this
+   TYPE Mona Sans wide for headlines + Inter Tight for text
+   LAYOUT slide on top, controls + speaker notes below; on a phone the same, turned sideways is best */
+@font-face{font-family:"Mona Sans";src:url("fonts/MonaSans-Wide.woff2") format("woff2");font-weight:500 900;font-stretch:125%}
+@font-face{font-family:"Inter Tight";src:url("fonts/InterTight.woff2") format("woff2");font-weight:400 700}
+:root{color-scheme:light dark;--bg:light-dark(#ECEEF2,#05070C);--ink:light-dark(#0A0D14,#E9ECF2);--muted:light-dark(#5B6170,#9AA1AE);--card:light-dark(#fff,#121622);
+  --INK:#0A0D14;--CREAM:#F3EEE4;--BLUE:#DDE8F5;--Y:#FFC93C;--V:#6E4BFF;--R:#F2333C;--head:"Mona Sans","Inter Tight",system-ui,sans-serif;--text:"Inter Tight",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--text);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:clamp(14px,2.5vw,32px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+h1{font:800 clamp(22px,3vw,30px)/1.1 var(--head);font-stretch:125%;margin:0;letter-spacing:-.01em}
+.top p{margin:0;color:var(--muted);font-size:14px}
+.viewport{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+#bgc{position:absolute;inset:0;width:1600px;height:900px}
+.s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;font-family:var(--text);color:var(--INK)}
+.s.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.s.dark{color:#F3F5F8}
+.s.cream{background:var(--CREAM)}.s.blue{background:var(--BLUE)}
+.s > *{position:absolute}
+.chip{left:70px;top:56px;background:var(--INK);color:#fff;border-radius:99px;padding:9px 18px;font:800 15px/1 var(--head);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase}
+.s.dark .chip{background:#fff;color:var(--INK)}
+.h{left:70px;top:120px;width:1100px;font:800 64px/1 var(--head);font-stretch:125%;letter-spacing:-.015em;margin:0}
+.h .dim{opacity:.5}
+.sub{left:70px;top:270px;width:900px;font:400 26px/1.35 var(--text);color:rgba(10,13,20,.7);margin:0}
+.s.dark .sub{color:rgba(243,245,248,.72)}
+.hl{background:var(--Y);color:var(--INK);border-radius:99px;padding:10px 20px;font:700 20px/1 var(--text)}
+.img{border-radius:16px;object-fit:cover;background:#ccc;box-shadow:0 2px 3px rgba(0,0,0,.06),0 14px 30px rgba(10,13,20,.12)}
+.cap{font:400 17px var(--text);color:rgba(10,13,20,.6)}
+.s.dark .cap{color:rgba(243,245,248,.6)}
+.card{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 2px 3px rgba(0,0,0,.05),0 12px 26px rgba(10,13,20,.08)}
+.card b{display:block;font:800 26px/1.1 var(--head);font-stretch:125%}
+.card p{margin:10px 0 0;font:400 21px/1.35 var(--text);color:rgba(10,13,20,.72)}
+.lesson{border-left:14px solid var(--R)}
+.panel{left:70px;bottom:70px;max-width:1100px;background:rgba(5,7,12,.72);border-radius:22px;padding:26px 34px;font:800 46px/1.12 var(--head);font-stretch:125%;letter-spacing:-.01em;color:#fff}
+.panel em{font-style:normal;color:var(--Y)}
+.aud{left:70px;top:250px;width:520px;display:grid;gap:14px}
+.aud div{border-radius:16px;padding:18px 22px;background:rgba(255,255,255,.08);transition:background .4s,color .4s}
+.aud div b{display:block;font:800 22px var(--head);font-stretch:125%}
+.aud div span{font:400 19px/1.3 var(--text);opacity:.75}
+.aud div.on{background:#fff;color:var(--INK)}
+.bar{display:flex;gap:10px}
+.bar i{width:126px;height:80px;border-radius:12px;background:rgba(10,13,20,.16)}
+.bar i.y{background:var(--Y)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{border:2px solid var(--INK);border-radius:99px;padding:7px 14px;font:700 16px var(--text)}
+.slot{border:3px dashed rgba(255,255,255,.4);border-radius:18px;display:grid;place-items:center;text-align:center;font:400 22px/1.4 var(--text);color:rgba(255,255,255,.7)}
+/* controls */
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:600 15px var(--text);border:0;border-radius:99px;padding:10px 16px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+button.main{background:var(--Y);color:#0A0D14}
+.count{font-weight:700;font-variant-numeric:tabular-nums}
+.notes{margin-top:12px;background:var(--card);border-radius:14px;padding:16px 18px}
+.notes b{display:block;margin-bottom:4px}
+.notes p{margin:0;white-space:pre-line;color:var(--ink);max-width:75ch}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:12px}
+.strip button{font:500 12.5px var(--text);padding:8px;border-radius:10px;text-align:left;min-height:40px}
+.strip button.on{outline:2px solid var(--Y)}
+.foot{color:var(--muted);font-size:13px;margin-top:12px}
+</style>
+
+<div class="wrap">
+  <div class="top"><h1>Deck draft</h1><p>Advanced draft with copy and real projects. Tap the slide's right side for next, left for back.</p></div>
+  <div class="viewport" id="vp"><div class="stage" id="stage">
+    <canvas id="bgc" width="1600" height="900"></canvas>
+
+    <section class="s" data-scene="bubbles" data-name="Title" data-notes="Thanks for having me. I'm Ariel. I design, animate and write, mostly for companies whose products are hard to explain. I'll take about twelve minutes: where I come from, a few projects, then how I'd approach the role. Stop me any time.">
+      <h2 class="h" style="top:300px;font-size:150px;width:1300px">Ariel Paz</h2>
+      <p class="sub" style="top:480px;font:700 40px/1.2 var(--head);font-stretch:125%;color:var(--INK)">Making complex things clear.</p>
+      <p class="cap" style="left:70px;top:820px">Marketing Lead, Content &amp; Brand · interview · 16 Dec 2026</p>
+    </section>
+
+    <section class="s dark" data-scene="film" data-name="Thin film" data-notes="These colours aren't painted. A soap bubble is a film about as thin as a wavelength of light. Light bounces off its front and back, and the two reflections interfere. That's where every colour comes from.">
+      <div class="panel">A bubble’s colours are light interfering<br>in a film about as thin as a wavelength.</div>
+    </section>
+
+    <section class="s dark" data-scene="filmcalm" data-name="Simple to see" data-notes="Complex physics, but you can see it at a glance. That's the job I like most: taking something genuinely complex and making it simple to see, without making it wrong.">
+      <div class="panel">Complex physics.<br><em>Simple to see.</em></div>
+    </section>
+
+    <section class="s dark" data-scene="point" data-name="One point" data-notes="And whatever I make, a launch film, a sales deck, a datasheet, it ends up as light on a screen. So let me start with how I got here.">
+      <div class="panel" style="bottom:auto;top:620px;background:none;padding:0">Everything I make ends up as this:<br><em>light on a screen.</em></div>
+    </section>
+
+    <section class="s dark" data-scene="helix" data-name="My path" data-notes="Visual communication at Bezalel, with a semester at HSLU in Lucerne. Five years at Lightricks, where I went from leading six designers to heading product creative. Four years at AI21 Labs as senior marketing designer and video lead. And for the last year and a bit, freelance: Notch, Elementor, Island, Noma and others.">
+      <div class="chip">My path</div>
+      <h2 class="h" style="color:#fff">Twelve years of<br><span class="dim">making things clear.</span></h2>
+    </section>
+
+    <section class="s cream" data-name="Lightricks" data-notes="At Lightricks I grew from leading six designers to heading product creative, thirteen people across motion, graphic design and 3D. The part I'm proudest of isn't one piece. It's the motion standards we set for the whole company, so many teams shipping at once still felt like one product, in apps used by millions.">
+      <div class="chip">Leading at scale</div>
+      <h2 class="h">Six designers.<br><span class="dim">Then thirteen.</span></h2>
+      <p class="sub" style="top:290px;width:640px">Design Team Lead → Head of Product Creative<br>Lightricks · 2017–2022</p>
+      <span class="hl" style="left:70px;top:420px">Set company-wide motion standards</span>
+      <p class="sub" style="top:490px;width:600px;font-size:22px">Motion, graphic and 3D, for apps used by millions.</p>
+      <div class="slot" style="left:780px;top:120px;width:750px;height:700px;border-color:rgba(10,13,20,.25);color:rgba(10,13,20,.55)">Lightricks work<br>2–3 pieces to add</div>
+    </section>
+
+    <section class="s blue" data-name="Maestro" data-notes="At AI21 Labs, the Maestro launch. Adva Cohen created the visual language; I built the motion system and took it everywhere: website explainers, the launch film, the sales deck, booth concepts for HumanX that were designed but not built. The lesson: sales came in late. We made beautiful things, then learned what they needed in the room. Next time, I start there.">
+      <div class="chip">Making deep tech clear</div>
+      <h2 class="h">One visual language.<br><span class="dim">Every surface.</span></h2>
+      <img class="img" src="m/maestro-hero.jpg" style="left:70px;top:290px;width:520px;height:520px" alt="">
+      <img class="img" src="m/maestro-deck.jpg" style="left:620px;top:290px;width:440px;height:248px" alt="">
+      <img class="img" src="m/maestro-booth.jpg" style="left:1090px;top:290px;width:440px;height:248px" alt="">
+      <img class="img" src="m/maestro-orb.jpg" style="left:620px;top:562px;width:440px;height:248px" alt="">
+      <div class="card lesson" style="left:1090px;top:562px;width:440px;height:248px"><b>The lesson</b><p>Sales joined late. Next time, I start with what sales needs.</p></div>
+      <p class="cap" style="left:70px;top:836px">AI21 Maestro launch · visual language by Adva Cohen · motion system, films, deck and booth concepts by me</p>
+    </section>
+
+    <section class="s cream" data-name="Brands from zero" data-notes="Two brands from nothing. The Jamba hackathon: an internal AI21 event, end to end, brand, swag, social, landing page and a participant kit so every team could present in one format. And Ardent, a science startup: the brand, then the sales kit, the AR-1 datasheet and the sales deck. That's the closest thing in my portfolio to a deep-tech product with a technical buyer.">
+      <div class="chip">Brands from zero</div>
+      <h2 class="h">Two brands,<br><span class="dim">from nothing.</span></h2>
+      <p class="cap" style="left:70px;top:270px;font-weight:700;color:var(--INK)">Jamba hackathon · AI21</p>
+      <img class="img" src="m/jamba-onepager.jpg" style="left:70px;top:305px;width:300px;height:420px" alt="">
+      <img class="img" src="m/jamba-tee.jpg" style="left:390px;top:305px;width:330px;height:200px" alt="">
+      <img class="img" src="m/jamba-badges.jpg" style="left:390px;top:525px;width:330px;height:200px" alt="">
+      <p class="cap" style="left:820px;top:270px;font-weight:700;color:var(--INK)">Ardent · science startup</p>
+      <img class="img" src="m/ardent-datasheet.jpg" style="left:820px;top:305px;width:300px;height:420px" alt="">
+      <img class="img" src="m/ardent-deck.jpg" style="left:1140px;top:305px;width:390px;height:220px" alt="">
+      <img class="img" src="m/ardent-deck2.jpg" style="left:1140px;top:545px;width:390px;height:180px" alt="">
+      <span class="hl" style="left:820px;top:760px">The sales kit: datasheet + deck</span>
+    </section>
+
+    <section class="s dark" data-scene="craft" data-name="Craft" data-notes="A few years of work, inside one word.">
+      <div class="chip">Craft</div>
+    </section>
+
+    <section class="s dark" data-scene="stars" data-name="Notch" data-notes="My favourite, so I'll keep it short. For Notch I art-directed the Adam product explainer. The rule: build the brand moments from the real product UI, not stock visuals. That film led to a retainer, and on that retainer I created the Notch orb, the agent's visual identity.">
+      <div class="chip">Craft</div>
+      <h2 class="h" style="color:#fff;width:600px;font-size:56px">Brand moments,<br>built from<br><span class="dim">the real UI.</span></h2>
+      <p class="sub" style="top:340px;width:560px;font-size:22px">Notch · art direction of the “Adam” product explainer</p>
+      <img class="img" src="m/notch-adam.jpg" style="left:700px;top:120px;width:830px;height:467px" alt="">
+      <img class="img" src="m/notch-orb.jpg" style="left:70px;top:520px;width:420px;height:262px" alt="">
+      <p class="sub" style="left:520px;top:640px;width:500px;font-size:22px">That film led to a retainer, and to the Notch orb.</p>
+    </section>
+
+    <section class="s blue" data-name="Systems" data-notes="The compliment I like most is when a team keeps shipping without me. YAAP is a video podcast I co-created at AI21: identity, studio, and Descript templates, so the team produced episodes on their own, about twenty of them. For Wordtune I did all the motion for many of its animations. In both, the real output was the system behind the videos.">
+      <div class="chip">Systems</div>
+      <h2 class="h">Systems that ship<br><span class="dim">without me.</span></h2>
+      <img class="img" src="m/yaap.jpg" style="left:70px;top:300px;width:640px;height:360px" alt="">
+      <img class="img" src="m/yaap-ana.jpg" style="left:730px;top:300px;width:200px;height:172px" alt="">
+      <img class="img" src="m/yaap-dagan.jpg" style="left:730px;top:488px;width:200px;height:172px" alt="">
+      <p class="cap" style="left:70px;top:680px;width:860px"><b style="color:var(--INK)">YAAP video podcast</b> · identity, studio, Descript templates · about 20 episodes</p>
+      <img class="img" src="m/wordtune.jpg" style="left:980px;top:300px;width:550px;height:360px" alt="">
+      <p class="cap" style="left:980px;top:680px;width:550px"><b style="color:var(--INK)">Wordtune</b> · all the motion for many of its animations</p>
+      <span class="hl" style="left:70px;top:760px">Templates, so teams ship on their own</span>
+    </section>
+
+    <section class="s cream" data-name="How I work" data-notes="How I work, in three steps. Brief: start from what sales and customers need to hear. System: one visual language, with rules for type, colour and motion. Templates: so the team keeps shipping. AI is in the pipeline now, Weavy, Kling, Veo, Runway, Claude Code. My rule: AI does the first seventy percent. I do the thirty percent that makes it good.">
+      <div class="chip">How I work</div>
+      <h2 class="h">Brief → system → templates.</h2>
+      <div class="card" style="left:70px;top:230px;width:450px"><b>Brief</b><p>Start from what sales and customers need to hear.</p></div>
+      <div class="card" style="left:575px;top:230px;width:450px"><b>System</b><p>One visual language: type, colour, motion rules.</p></div>
+      <div class="card" style="left:1080px;top:230px;width:450px"><b>Templates</b><p>So the team keeps shipping without me.</p></div>
+      <div class="bar" style="left:70px;top:480px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i></div>
+      <p class="sub" style="top:590px;width:1400px;font:800 40px/1.15 var(--head);font-stretch:125%;color:var(--INK)">AI does the first 70%. I do the 30% that makes it good.</p>
+      <div class="tools" style="left:70px;top:740px;width:1460px"><span>After Effects</span><span>Figma</span><span>Adobe CC</span><span>Lottie</span><span>Rive</span><span>Descript</span><span>Weavy</span><span>Kling</span><span>Veo</span><span>Runway</span><span>Claude Code</span></div>
+    </section>
+
+    <section class="s dark" data-scene="wafer" data-name="From the outside" data-notes="From the outside, the point I took from Frédéric's piece in PIC Magazine: the bottleneck isn't the physics, it's trust in manufacturing. Correct me if I've got that wrong. If it's right, marketing's job isn't to shout louder; it's to make trust visible, and trust means something different to each audience. Every piece of content should answer one of these four questions.">
+      <div class="chip">From the outside</div>
+      <h2 class="h" style="color:#fff;font-size:50px;width:640px">It isn’t the physics.<br><span class="dim">It’s trust.</span></h2>
+      <div class="aud" id="aud">
+        <div><b>Chip designers</b><span>My design comes back working, on schedule.</span></div>
+        <div><b>Module makers</b><span>It scales past the lab.</span></div>
+        <div><b>Investors</b><span>TFLN is ready for volume.</span></div>
+        <div><b>Partners</b><span>An open-access foundry, close to home.</span></div>
+      </div>
+      <p class="cap" style="left:70px;top:840px">My read of F. Loizeau, “Making terabit optics”, PIC Magazine · paraphrased, open to correction</p>
+    </section>
+
+    <section class="s blue" data-name="First 90 days" data-notes="If I joined, here's how I'd approach the first ninety days. Listen first: sales calls, customers, the engineers. Then foundations: a sales deck, a datasheet template, website quick wins, a brand brief, and the plan for OFC, which opens on the seventh of March, so it can't wait for month three. Then rhythm. On the brand: I'd write the positioning, bring in a specialist studio for the core identity, and own the rollout. The logo stays; the system around it grows.">
+      <div class="chip">First 90 days</div>
+      <h2 class="h">Start from what<br><span class="dim">sales needs.</span></h2>
+      <svg style="left:60px;top:300px;width:900px;height:520px" viewBox="0 0 900 520">
+        <g><polygon points="40,430 640,430 820,350 220,350" fill="#F3EEE4" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,430 640,430 640,470 40,470" fill="#E9E2D4"/></g>
+        <g><polygon points="40,300 640,300 820,220 220,220" fill="#FFE9A8" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,300 640,300 640,340 40,340" fill="#F5DB8C"/></g>
+        <g><polygon points="40,170 640,170 820,90 220,90" fill="#FFC93C" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,170 640,170 640,210 40,210" fill="#E8B22A"/></g>
+      </svg>
+      <div class="card" style="left:900px;top:300px;width:630px;padding:18px 24px"><b style="font-size:22px">Rhythm · days 61–90</b><p style="font-size:19px">OFC, live · then a steady content rhythm</p></div>
+      <div class="card" style="left:900px;top:440px;width:630px;padding:18px 24px"><b style="font-size:22px">Foundations · days 31–60</b><p style="font-size:19px">Sales deck · datasheet template · website quick wins · brand brief · OFC plan</p></div>
+      <div class="card" style="left:900px;top:600px;width:630px;padding:18px 24px"><b style="font-size:22px">Listen · days 1–30</b><p style="font-size:19px">Sales calls · customers · learning the process from the engineers</p></div>
+      <span class="hl" style="left:900px;top:240px;background:var(--R);color:#fff">OFC opens 7 March</span>
+      <p class="cap" style="left:70px;top:840px">Brand: positioning (me) → core identity (specialist studio) → rollout (me)</p>
+    </section>
+
+    <section class="s dark" data-scene="mzi" data-name="A taste" data-notes="I didn't want to only talk about explaining hard things, so here's a small try: twenty seconds on how a TFLN modulator turns electricity into light. Please tell me what I got wrong; that's exactly the loop I'd want with the technical team.">
+      <div class="chip">A taste</div>
+      <h2 class="h" style="color:#fff;font-size:50px">How a modulator turns<br><span class="dim">electricity into light.</span></h2>
+      <div class="slot" style="left:70px;top:280px;width:860px;height:484px">~20 s explainer<br>After Effects, in progress</div>
+      <p class="cap" style="left:990px;top:720px;width:540px">A Mach–Zehnder modulator: light splits into two arms, the electric field shifts one arm’s phase, and recombining turns that into on and off.</p>
+    </section>
+
+    <section class="s dark" data-scene="tunnel" data-name="Close" data-notes="Thank you. I'd love to hear your questions.">
+      <h2 class="h" id="thanks" style="left:auto;right:120px;top:380px;width:auto;text-align:right;color:#fff;opacity:0;transition:opacity .6s">Thank you.<br><span class="dim">Questions?</span></h2>
+      <p class="cap" style="left:auto;right:120px;top:600px">threesteps.studio</p>
+    </section>
+  </div></div>
+
+  <div class="ctrl"><button id="prev">‹ Back</button><button class="main" id="next">Next ›</button><span class="count" id="count"></span></div>
+  <div class="notes"><b id="nname"></b><p id="ntext"></p></div>
+  <div class="strip" id="strip"></div>
+  <p class="foot">Draft copy and notes; all project images are your real work. The 3D moments are drawn live as stand-ins for the real three.js scenes.</p>
+</div>
+
+<script>
+{
+const vp = document.getElementById('vp'), stage = document.getElementById('stage'), cv = document.getElementById('bgc'), x = cv.getContext('2d');
+const slides = [...stage.querySelectorAll('.s')];
+const fitStage = () => { const s = vp.clientWidth / 1600; stage.style.transform = `scale(${s})`; };
+const ro = new ResizeObserver(fitStage); ro.observe(vp);
+let cur = 0, t0 = performance.now();
+const strip = document.getElementById('strip');
+strip.innerHTML = slides.map((s, k) => `<button data-k="${k}">${k + 1} · ${s.dataset.name}</button>`).join('');
+function show(k) {
+  cur = Math.max(0, Math.min(slides.length - 1, k)); t0 = performance.now();
+  slides.forEach((s, n) => s.classList.toggle('on', n === cur));
+  strip.querySelectorAll('button').forEach((b, n) => b.classList.toggle('on', n === cur));
+  document.getElementById('count').textContent = `${cur + 1} / ${slides.length}`;
+  document.getElementById('nname').textContent = 'Speaker notes · ' + slides[cur].dataset.name;
+  document.getElementById('ntext').textContent = slides[cur].dataset.notes || '';
+  const th = document.getElementById('thanks'); th.style.opacity = 0;
+}
+document.getElementById('prev').onclick = () => show(cur - 1);
+document.getElementById('next').onclick = () => show(cur + 1);
+strip.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(+b.dataset.k); });
+vp.addEventListener('click', (e) => { const r = vp.getBoundingClientRect(); show(cur + (e.clientX - r.left > r.width / 3 ? 1 : -1)); });
+addEventListener('keydown', (e) => { if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); show(cur + 1); } else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); } });
+
+// ---------- canvas scenes ----------
+const W = 1600, H = 900, INK = '#0A0D14', Y = '#FFC93C', V = '#6E4BFF';
+const cl = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const STARS = [...Array(260)].map(() => [rnd() * W, rnd() * H, rnd() * 1.8 + .3, .12 + rnd() * .5]);
+const dot = (X, Yy, r, c, a = 1) => { x.globalAlpha = a; x.fillStyle = c; x.beginPath(); x.arc(X, Yy, r, 0, 7); x.fill(); x.globalAlpha = 1; };
+const glow = (X, Yy, r, c) => { const g = x.createRadialGradient(X, Yy, 0, X, Yy, r); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(X - r, Yy - r, r * 2, r * 2); };
+const space = (t) => { x.fillStyle = INK; x.fillRect(0, 0, W, H); STARS.forEach(([X, Yy, r, o], i) => dot(X, Yy, r, '#fff', o * (.75 + .25 * Math.sin(t * 1.3 + i)))); };
+const IRI = ['#ff6ad5', '#ffd166', '#6ad1ff', '#a98bff', '#7df0c8'];
+function film(t, calm) { x.fillStyle = INK; x.fillRect(0, 0, W, H);
+  for (let k = 0; k < 20; k++) { x.strokeStyle = IRI[k % 5]; x.globalAlpha = .55; x.lineWidth = lerp(44, 26, calm); x.beginPath();
+    for (let X = -20; X <= W + 20; X += 16) { const Yb = 20 + k * 46 + Math.sin(X / 150 + t * 1.1 + k) * lerp(70, 5, calm) + Math.sin(X / 55 - t * 1.7 + k * 2) * lerp(20, 0, calm); X === -20 ? x.moveTo(X, Yb) : x.lineTo(X, Yb); } x.stroke(); }
+  x.globalAlpha = 1; const g = x.createRadialGradient(800, 450, 300, 800, 450, 1000); g.addColorStop(0, 'rgba(10,13,20,0)'); g.addColorStop(1, 'rgba(10,13,20,.85)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+const IMGS = ['maestro-hero', 'jamba', 'yaap', 'wordtune', 'elementor', 'island', 'notch-adam', 'ardent-deck'].map((n) => Object.assign(new Image(), { src: `m/${n}.jpg` }));
+const OC = Object.assign(document.createElement('canvas'), { width: W, height: H }), o = OC.getContext('2d');
+const NAMES = [['Bezalel', 'Visual Communication', '→ 2017'], ['HSLU Lucerne', 'Exchange semester', '2014–15'], ['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Notch, Elementor, Island…', '2025–']];
+const SCENES = {
+  bubbles(t) { x.fillStyle = '#DDE8F5'; x.fillRect(0, 0, W, H); [[1230, 300, 230, 0], [1420, 640, 90, 1], [930, 760, 46, 2]].forEach(([X, Yy, r, i]) => { const yy = Yy + Math.sin(t * .8 + i) * 16;
+    const g = x.createRadialGradient(X - r * .3, yy - r * .3, r * .1, X, yy, r); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,.08)'); x.fillStyle = g; x.beginPath(); x.arc(X, yy, r, 0, 7); x.fill();
+    const cg = x.createConicGradient(t * .4 + i, X, yy); IRI.concat(IRI[0]).forEach((c, k) => cg.addColorStop(k / 5, c)); x.strokeStyle = cg; x.lineWidth = r * .07; x.globalAlpha = .8; x.beginPath(); x.arc(X, yy, r * .96, 0, 7); x.stroke(); x.globalAlpha = 1; }); },
+  film(t) { film(t, 0); },
+  filmcalm(t, p) { film(t, ease(cl(p * 1.5))); },
+  point(t, p) { space(t); glow(800, 420, 90 + Math.sin(t * 2) * 8, 'rgba(255,201,60,.85)'); dot(800, 420, 9, '#fff'); },
+  helix(t, p) { space(t); const spool = ease(cl(p * 1.2)), N = 320;
+    for (let i = 0; i < N; i++) { const u = i / N, a = u * Math.PI * 9 + t * .6, k = cl((spool * 1.3 - u) * 3); dot(140 + u * 1320, 560 + Math.sin(a) * 150 * (1 - k), k > .95 ? 2.6 : 2.1, k > .95 ? Y : '#fff', k > .95 ? .9 : .4); }
+    NAMES.forEach(([n, r, yr], i) => { const u = (i + .5) / 5, a = u * Math.PI * 9 + t * .6, k = cl((spool * 1.3 - u) * 3), X = 140 + u * 1320, Yy = 560 + Math.sin(a) * 150 * (1 - k);
+      glow(X, Yy, 36, 'rgba(255,201,60,.55)'); dot(X, Yy, 8, '#fff'); x.globalAlpha = cl(k * 1.4); x.fillStyle = '#fff'; x.textAlign = 'center';
+      x.font = '800 24px "Mona Sans", sans-serif'; x.fillText(n, X, Yy + 52); x.font = '400 16px "Inter Tight", sans-serif'; x.fillStyle = 'rgba(255,255,255,.65)'; x.fillText(r, X, Yy + 80); x.fillStyle = Y; x.fillText(yr, X, Yy - 30); x.globalAlpha = 1; x.textAlign = 'left'; }); },
+  craft(t, p) { space(t); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H); o.font = '900 340px "Mona Sans", sans-serif'; o.textAlign = 'center'; o.fillStyle = '#fff'; o.fillText('CRAFT.', 800, 580);
+    o.globalCompositeOperation = 'source-atop'; const k = Math.floor(t / 1.1) % IMGS.length, im = IMGS[k];
+    if (im.complete && im.naturalWidth) { const s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * (1.05 + (t % 1.1) * .05); o.drawImage(im, (W - im.naturalWidth * s) / 2, (H - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); }
+    x.drawImage(OC, 0, 0); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 2; x.font = '900 340px "Mona Sans", sans-serif'; x.textAlign = 'center'; x.strokeText('CRAFT.', 800, 580); x.textAlign = 'left'; },
+  stars(t) { space(t); },
+  wafer(t) { space(t); const cx = 1110, cy = 470, R = 340; glow(cx, cy, R + 120, 'rgba(110,75,255,.25)'); dot(cx, cy, R, '#151927'); x.strokeStyle = V; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
+    x.save(); x.beginPath(); x.arc(cx, cy, R - 4, 0, 7); x.clip(); x.strokeStyle = 'rgba(170,160,255,.22)'; x.lineWidth = 2; for (let i = -8; i <= 8; i++) { x.beginPath(); x.moveTo(cx + i * 46, cy - R); x.lineTo(cx + i * 46, cy + R); x.stroke(); x.beginPath(); x.moveTo(cx - R, cy + i * 46); x.lineTo(cx + R, cy + i * 46); x.stroke(); } x.restore();
+    const D = [[1000, 360], [1250, 420], [1040, 600], [1270, 640]], per = 2.6, k = Math.floor(t / per) % 4, f = (t % per) / per, a = D[(k + 3) % 4], b = D[k], q = ease(cl(f * 2.5)), lx = lerp(a[0], b[0], q), ly = lerp(a[1], b[1], q);
+    x.fillStyle = 'rgba(110,75,255,.75)'; x.fillRect(b[0] - 23, b[1] - 23, 46, 46); dot(lx, ly, 120, 'rgba(255,255,255,.07)'); x.strokeStyle = '#fff'; x.lineWidth = 4; x.beginPath(); x.arc(lx, ly, 120, 0, 7); x.stroke();
+    x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.arc(lx, ly, 92, 3.6, 4.4); x.stroke();
+    document.querySelectorAll('#aud div').forEach((d, n) => d.classList.toggle('on', n === k)); },
+  mzi(t) { space(t); const on = Math.sin(t * 7) > 0, X0 = 1040, w = 460, m = 470, L = (pts, c, wd) => { x.strokeStyle = c; x.lineWidth = wd; x.lineJoin = 'round'; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
+    x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 2; x.strokeRect(X0 - 20, m - 150, w + 40, 300);
+    const top = [[X0, m], [X0 + w * .18, m], [X0 + w * .3, m - 70], [X0 + w * .7, m - 70], [X0 + w * .82, m], [X0 + w, m]], bot = [[X0 + w * .18, m], [X0 + w * .3, m + 70], [X0 + w * .7, m + 70], [X0 + w * .82, m]];
+    L([[X0 - 140, m], [X0, m]], Y, 8); L(top.slice(0, 4), Y, 8); L(bot, Y, 8); L(top.slice(3), on ? Y : 'rgba(255,201,60,.35)', 8);
+    x.fillStyle = on ? V : 'rgba(110,75,255,.35)'; x.fillRect(X0 + w * .33, m - 108, w * .34, 22); x.fillRect(X0 + w * .33, m - 54, w * .34, 22);
+    if (on) { L([[X0 + w, m], [X0 + w + 120, m]], Y, 8); glow(X0 + w + 120, m, 40, 'rgba(255,201,60,.7)'); } },
+  tunnel(t) { space(t); const T = t % 7, tw = ease(cl((T - 1.5) / 2)), pt = T > 3.6;
+    for (let i = 0; i < 64; i++) for (let j = -13; j <= 13; j++) { const u = i / 64, amp = (260 * Math.abs(Math.sin(u * Math.PI * 2.2)) * Math.sin(u * Math.PI) + 16) / 13, X = 120 + u * 1000, Yb = 450 + j * amp;
+      const ang = Math.atan2(Yb - 450, X - 620) + tw * 5, rad = Math.hypot(X - 620, Yb - 450) * (1 - tw * .985); dot(620 + Math.cos(ang) * rad, 450 + Math.sin(ang) * rad * .8, 2, '#fff', .2 + .6 * (1 - Math.abs(j) / 13)); }
+    if (pt) { glow(620, 450, 70, 'rgba(255,201,60,.85)'); dot(620, 450, 9, '#fff'); }
+    document.getElementById('thanks').style.opacity = pt ? 1 : 0; },
+};
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(n) { requestAnimationFrame(frame); const s = slides[cur], sc = s.dataset.scene; if (!sc) { x.clearRect(0, 0, W, H); return; }
+  const t = still ? 4 : (n - t0) / 1000; x.save(); SCENES[sc](t, cl(t / 3)); x.restore(); }
+document.fonts.load('800 40px "Mona Sans"').finally(() => { show(0); requestAnimationFrame(frame); });
+}
+</script>
