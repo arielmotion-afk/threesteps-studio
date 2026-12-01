@@ -170,7 +170,8 @@ What I did, in one line.
 - **1 Dec:** **path = the helix that unspools into a timeline** (`drafts/pass2.html`).
 - **1 Dec:** keeps from the fiber sheet: B chaos → order (wafer), C light paths (transitions), D signal → tunnel (close).
 - **1 Dec:** light project slides in the middle (cream / light blue); colour rules in 7b.
-- **1 Dec:** transitions = three moves: bloom (dark → light), light path (between light slides), shrink (light → dark).
+- **1 Dec:** transitions = three moves: bloom (dark → light), light path (between light slides), shrink (light → dark). *Placeholder: circle back.*
+- **1 Dec:** slide 10 = **B · the layer stack**, as a placeholder; circle back.
 - **1 Dec:** slide 10 is light and not a calendar (options in `drafts/pass2.html`).
 
 ## 7b. Colour rules (decided 1 Dec)
