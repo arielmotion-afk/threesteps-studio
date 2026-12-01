@@ -25,12 +25,12 @@ h1 { font: 800 30px/1.1 system-ui; margin: 0; } header p { color: #6B7280; max-w
 <body>
 <header>
   <h1>Balance: dark space, light middle</h1>
-  <p>The 3D space carries the opening and their part; your projects sit in a light, calm middle so the work reads clearly. One pop of colour per slide, never more. Wireframes only.</p>
+  <p>The 3D space carries the opening and their part; your projects sit in a light, calm middle so the work reads clearly. One accent per slide: yellow is the light, violet is their world, red is “remember this”. Wireframes only.</p>
 </header>
 
 <section class="c"><h2>Deck rhythm</h2>
   <div class="strip" id="strip"></div>
-  <div class="legend"><span>■ dark = 3D space</span><span>□ light = your work</span><span>● = that slide’s one pop of colour</span></div>
+  <div class="legend"><span>■ dark = 3D space</span><span>□ light = your work</span><span>● = that slide’s one accent</span></div>
 </section>
 
 <section class="c"><h2>Palette</h2>
@@ -48,14 +48,14 @@ h1 { font: 800 30px/1.1 system-ui; margin: 0; } header p { color: #6B7280; max-w
 </section>
 
 <script>
-const INK = '#0B0F1A', NIGHT = '#04050A', BLUE = '#DCE9F7', CREAM = '#F4EEE3', ICE = '#E4E9F1';
-const POP = { mint: '#35F2BE', coral: '#FF6B4A', cobalt: '#2F4BFF', sun: '#FFC93C' };
+const INK = '#0A0D14', NIGHT = '#0A0D14', BLUE = '#DDE8F5', CREAM = '#F3EEE4', ICE = '#DDE8F5';
+const POP = { yellow: '#FFC93C', violet: '#6E4BFF', red: '#F2333C' };
 // deck rhythm: [label, bg, light?, pop]
-const DECK = [['1 title', ICE, 1, 'mint'], ['2 path', NIGHT, 0, 'mint'], ['3 Lightricks', CREAM, 1, 'coral'], ['4 Maestro', BLUE, 1, 'cobalt'], ['5 brands', CREAM, 1, 'sun'],
-  ['6 Notch', NIGHT, 0, 'coral'], ['7 systems', BLUE, 1, 'mint'], ['8 how I work', CREAM, 1, 'coral'], ['9 trust', NIGHT, 0, 'mint'], ['10 90 days', NIGHT, 0, 'sun'], ['11 a taste', NIGHT, 0, 'mint'], ['12 close', NIGHT, 0, 'mint']];
+const DECK = [['1 title', ICE, 1, 'yellow'], ['2 path', NIGHT, 0, 'yellow'], ['3 Lightricks', CREAM, 1, 'yellow'], ['4 Maestro', BLUE, 1, 'red'], ['5 brands', CREAM, 1, 'yellow'],
+  ['6 Notch', NIGHT, 0, 'yellow'], ['7 systems', BLUE, 1, 'yellow'], ['8 how I work', CREAM, 1, 'yellow'], ['9 trust', NIGHT, 0, 'violet'], ['10 90 days', NIGHT, 0, 'red'], ['11 a taste', NIGHT, 0, 'violet'], ['12 close', NIGHT, 0, 'yellow']];
 document.getElementById('strip').innerHTML = DECK.map(([t, bg, l, p]) => `<div class="${l ? 'l' : ''}" style="background:${bg}">${t}<i style="background:${POP[p]}"></i></div>`).join('');
-const PAL = [['Cream', CREAM, 'light slides'], ['Light blue', BLUE, 'light slides'], ['Ice', ICE, 'title, as now'], ['Ink', INK, 'type on light'], ['Night', NIGHT, '3D space'],
-  ['Mint', POP.mint, 'the light itself'], ['Coral', POP.coral, 'pop'], ['Cobalt', POP.cobalt, 'pop'], ['Sun', POP.sun, 'pop']];
+const PAL = [['Cream', CREAM, 'light slides'], ['Light blue', BLUE, 'light slides + title'], ['Ink', INK, 'type + 3D space'],
+  ['Yellow', POP.yellow, 'the light · highlighter on light slides'], ['Violet', POP.violet, 'their world · slides 9–11'], ['Red', POP.red, 'remember this · 2–3 times max']];
 document.getElementById('pal').innerHTML = PAL.map(([n, c, u]) => `<div><span style="background:${c}"></span><b>${n} · ${c}</b><small>${u}</small></div>`).join('');
 
 const W = 1600, H = 900;
@@ -64,17 +64,17 @@ const hatch = (id, x, y, w, h, c) => `<defs><pattern id="${id}" width="16" heigh
 const play = (x, y) => `<polygon points="${x - 22},${y - 30} ${x - 22},${y + 30} ${x + 30},${y}" fill="rgba(11,15,26,.55)"/>`;
 const chip = (x, y, w, c, on) => `<rect x="${x}" y="${y}" width="${w}" height="40" rx="20" fill="${c}"/>` + bar(x + 18, y + 15, w - 36, 10, on);
 const slides = [
-  ['s1', CREAM, POP.coral, '<b>Cream · coral pop</b> · the role is the pop', (id) =>
-    chip(90, 70, 170, INK, '#fff') + bar(90, 160, 640, 46, INK) + bar(90, 230, 420, 22, 'rgba(11,15,26,.45)') + `<rect x="90" y="280" width="150" height="40" rx="20" fill="${POP.coral}"/>` + bar(108, 295, 114, 10, INK)
+  ['s1', CREAM, POP.yellow, '<b>Cream · yellow highlighter</b> · the role, ink type on yellow', (id) =>
+    chip(90, 70, 170, INK, '#fff') + bar(90, 160, 640, 46, INK) + bar(90, 230, 420, 22, 'rgba(11,15,26,.45)') + `<rect x="90" y="276" width="230" height="48" rx="24" fill="${POP.yellow}"/>` + bar(112, 294, 186, 12, INK)
     + hatch(id + 'h', 90, 350, 1420, 480, '#E9E1D3') + play(800, 590)],
-  ['s2', BLUE, POP.cobalt, '<b>Light blue · cobalt pop</b> · media left, the lesson as a card', (id) =>
+  ['s2', BLUE, POP.red, '<b>Light blue · red edge</b> · media left, the lesson as a card (a “remember this” moment)', (id) =>
     chip(90, 70, 170, INK, '#fff') + hatch(id + 'h', 90, 150, 960, 680, '#CBDDF1') + play(570, 490)
     + bar(1110, 170, 400, 40, INK) + bar(1110, 230, 320, 20, 'rgba(11,15,26,.45)') + bar(1110, 266, 280, 20, 'rgba(11,15,26,.45)')
-    + `<rect x="1110" y="560" width="400" height="200" rx="18" fill="#fff"/><rect x="1110" y="560" width="10" height="200" rx="5" fill="${POP.cobalt}"/>` + bar(1145, 600, 240, 14, POP.cobalt) + bar(1145, 640, 320, 14, 'rgba(11,15,26,.35)') + bar(1145, 672, 280, 14, 'rgba(11,15,26,.35)')],
-  ['s3', CREAM, POP.sun, '<b>Cream · sun pop</b> · two projects side by side, one highlight', (id) =>
+    + `<rect x="1110" y="560" width="400" height="200" rx="18" fill="#fff"/><rect x="1110" y="560" width="14" height="200" rx="7" fill="${POP.red}"/>` + bar(1145, 600, 240, 16, INK) + bar(1145, 640, 320, 14, 'rgba(11,15,26,.35)') + bar(1145, 672, 280, 14, 'rgba(11,15,26,.35)')],
+  ['s3', CREAM, POP.yellow, '<b>Cream · yellow highlighter</b> · two projects side by side, one highlight', (id) =>
     chip(90, 70, 170, INK, '#fff') + bar(90, 160, 520, 46, INK)
     + hatch(id + 'h1', 90, 260, 690, 470, '#E9E1D3') + hatch(id + 'h2', 820, 260, 690, 470, '#E9E1D3') + play(435, 495) + play(1165, 495)
-    + bar(90, 760, 320, 18, 'rgba(11,15,26,.45)') + bar(820, 760, 320, 18, 'rgba(11,15,26,.45)') + `<rect x="820" y="800" width="230" height="40" rx="20" fill="${POP.sun}"/>` + bar(838, 815, 194, 10, INK)],
+    + bar(90, 760, 320, 18, 'rgba(11,15,26,.45)') + bar(820, 760, 320, 18, 'rgba(11,15,26,.45)') + `<rect x="820" y="800" width="230" height="40" rx="20" fill="${POP.yellow}"/>` + bar(838, 815, 194, 10, INK)],
 ];
 document.getElementById('slides').innerHTML = slides.map(([id, bg, p, cap, draw]) => `<figure style="margin:0"><svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${bg}"/>${draw(id)}</svg><figcaption>${cap}</figcaption></figure>`).join('');
 
@@ -82,7 +82,7 @@ let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 const stars = (op = 1) => { let s = ''; for (let i = 0; i < 180; i++) s += `<circle cx="${rnd() * W}" cy="${rnd() * H}" r="${rnd() * 1.8 + .3}" fill="#fff" opacity="${(.15 + rnd() * .5) * op}"/>`; return s; };
 const bloom = (r, c) => `<defs><radialGradient id="bl${r}"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><circle cx="800" cy="450" r="${r}" fill="url(#bl${r})"/>`;
 document.getElementById('bridge').innerHTML = [
-  [`<rect width="${W}" height="${H}" fill="${NIGHT}"/>${stars()}<circle cx="800" cy="450" r="6" fill="#fff"/>${bloom(40, '#fff')}`, '<b>1</b> · the camera flies at one star'],
+  [`<rect width="${W}" height="${H}" fill="${NIGHT}"/>${stars()}<circle cx="800" cy="450" r="6" fill="#fff"/>${bloom(40, '#FFC93C')}`, '<b>1</b> · the camera flies at one star'],
   [`<rect width="${W}" height="${H}" fill="${NIGHT}"/>${stars(.5)}${bloom(700, CREAM)}`, '<b>2</b> · it blooms…'],
   [`<rect width="${W}" height="${H}" fill="${CREAM}"/>` + chip(90, 70, 170, INK, '#fff') + bar(90, 160, 640, 46, INK) + `<rect x="90" y="350" width="1420" height="480" rx="18" fill="#E9E1D3"/>`, '<b>3</b> · …into the first light slide'],
 ].map(([s, c]) => `<figure style="margin:0"><svg viewBox="0 0 ${W} ${H}">${s}</svg><figcaption>${c}</figcaption></figure>`).join('');

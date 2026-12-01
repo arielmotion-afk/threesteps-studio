@@ -14,13 +14,13 @@ h1 { font: 800 30px/1.1 system-ui; margin: 0; } header p { color: #6B7280; max-w
 .f svg { width: 100%; height: auto; display: block; border-radius: 8px; }
 .f figcaption { font-size: 13px; color: #6B7280; margin-top: 5px; } .f figcaption b { color: #11141B; font-weight: 600; }
 .flow { margin-top: 18px; background: #11141B; color: #fff; border-radius: 16px; padding: 18px; }
-.flow ol { margin: 8px 0 0; padding-left: 20px; } .flow li { margin: 4px 0; } .flow em { color: #35F2BE; font-style: normal; }
+.flow ol { margin: 8px 0 0; padding-left: 20px; } .flow li { margin: 4px 0; } .flow em { color: #FFC93C; font-style: normal; }
 </style>
 </head>
 <body>
 <header>
   <h1>Light in the dark: drafts</h1>
-  <p>From your 7 references, The Art of Waiting and the fiber idea. Black space, light only as points and threads, one colour: the light itself. Wireframes only, no copy.</p>
+  <p>From your 7 references, The Art of Waiting and the fiber idea. Black space, light only as points and threads, yellow is the light, violet is their world (the wafer). Wireframes only, no copy.</p>
 </header>
 <div id="out"></div>
 <div class="flow"><b>How they could chain (one possible deck)</b>
@@ -32,13 +32,13 @@ h1 { font: 800 30px/1.1 system-ui; margin: 0; } header p { color: #6B7280; max-w
   <li>Close: <em>D · the tunnel</em> pulls everything back into one point.</li>
 </ol></div>
 <script>
-const W = 1600, H = 900, M = '#35F2BE';
+const W = 1600, H = 900, M = '#FFC93C', V = '#6E4BFF';
 let n = 0;
 const S = (body) => { const id = 's' + (n++); return `<svg viewBox="0 0 ${W} ${H}"><defs><filter id="${id}b"><feGaussianBlur stdDeviation="7"/></filter><radialGradient id="${id}g"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#04050A"/>${body(id)}</svg>`; };
 const L = (x1, y1, x2, y2, c = 'rgba(255,255,255,.35)', w = 1.5, ex = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${ex}/>`;
 const C = (x, y, r, f = 'none', s = 'rgba(255,255,255,.6)', w = 2, ex = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}" ${ex}/>`;
 const dot = (id, x, y, r = 4, c = '#fff') => C(x, y, r * 3, `url(#${id}g)`, 'none', 0, 'opacity=".5"') + C(x, y, r, c, 'none', 0);
-const glow = (id, x1, y1, x2, y2, w = 4) => L(x1, y1, x2, y2, M, w * 3, `filter="url(#${id}b)" opacity=".7"`) + L(x1, y1, x2, y2, '#eafff8', w);
+const glow = (id, x1, y1, x2, y2, w = 4) => L(x1, y1, x2, y2, M, w * 3, `filter="url(#${id}b)" opacity=".7"`) + L(x1, y1, x2, y2, '#fff6d6', w);
 const T = (x, y, s, z = 26, c = 'rgba(255,255,255,.7)') => `<text x="${x}" y="${y}" fill="${c}" font-size="${z}" font-family="monospace">${s}</text>`;
 const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 
@@ -48,7 +48,7 @@ function threads(id, lit, pulseY) {
   let s = '';
   XS.forEach((x, k) => { const y = 520 + (k % 2) * 90, r = 120 - k * 6;
     s += L(x, 0, x, y - r, 'rgba(255,255,255,.28)', 1.2);
-    s += C(x, y, r, k < lit ? 'rgba(53,242,190,.10)' : 'rgba(255,255,255,.03)', k < lit ? M : 'rgba(255,255,255,.45)', 2);
+    s += C(x, y, r, k < lit ? 'rgba(255,201,60,.10)' : 'rgba(255,255,255,.03)', k < lit ? M : 'rgba(255,255,255,.45)', 2);
     s += `<path d="M ${x - r * .6} ${y - r * .45} A ${r * .7} ${r * .7} 0 0 1 ${x - r * .05} ${y - r * .75}" stroke="rgba(255,255,255,.5)" stroke-width="5" fill="none"/>`;
     if (k < lit) s += `<rect x="${x - r * .55}" y="${y - r * .3}" width="${r * 1.1}" height="${r * .62}" fill="rgba(255,255,255,.18)" rx="6"/>` + T(x - r * .5, y + r + 40, ['Bezalel', 'Lucerne', 'Lightricks', 'AI21', 'Freelance'][k], 20);
   });
@@ -63,9 +63,9 @@ function particles(id, order) {
     const fx = rnd() * W, fy = rnd() * H, dx = (fx - fy * .4) % W;
     const x = order === 0 ? (dx < 0 ? dx + W : dx) : order === 1 ? fx + (gx - fx) * .7 : gx, y = order === 0 ? fy : order === 1 ? fy + (gy - fy) * .7 : gy;
     if (order === 2 && Math.hypot(cx - 800, cy - 450) > 250) continue;
-    s += C(x, y, order === 2 ? 3.5 : 2.5, order === 0 ? '#8fc7ff' : '#fff', 'none', 0, `opacity="${.4 + rnd() * .6}"`);
+    s += C(x, y, order === 2 ? 3.5 : 2.5, order === 0 ? '#8fc7ff' : order === 2 ? V : '#fff', 'none', 0, `opacity="${.4 + rnd() * .6}"`);
   }
-  if (order === 2) s += C(800, 450, 268, 'none', 'rgba(255,255,255,.5)', 2) + T(560, 790, 'every die = a project', 22);
+  if (order === 2) s += C(800, 450, 268, 'none', V, 4) + T(560, 790, 'every die = a project', 22);
   return s;
 }
 // C · light paths over a dark plane (ref 5)
