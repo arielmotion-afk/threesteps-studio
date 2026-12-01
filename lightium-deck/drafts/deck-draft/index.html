@@ -67,16 +67,23 @@ button.main{background:var(--Y);color:#0A0D14}
 .strip button.on{outline:2px solid var(--Y)}
 .foot{color:var(--muted);font-size:13px;margin-top:12px}
 #glc{position:absolute;inset:0;width:1600px;height:900px;opacity:0;transition:opacity .45s}
+#trc{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none;z-index:9}
+.s [data-step]{opacity:0;translate:0 22px;transition:opacity .5s ease,translate .7s cubic-bezier(.2,0,0,1)}
+.s [data-step].in{opacity:1;translate:0 0}
+.s.on [data-step]{animation:none}
+.layers g[data-step]{translate:0 -70px}
+.layers g[data-step].in{translate:0 0}
+.steps{font:600 13px var(--text);color:var(--muted)}
 .s.cream::after,.s.blue::after{content:"Ariel Paz";position:absolute;right:70px;bottom:36px;font:600 16px var(--text);color:rgba(10,13,20,.45)}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes drop{0%{opacity:0;transform:translateY(-160px)}70%{transform:translateY(8px)}100%{opacity:1;transform:none}}
 .s.on .img,.s.on .card,.s.on .hl{animation:rise .7s cubic-bezier(.2,0,0,1) both}
 .s.on .img:nth-of-type(2),.s.on .card:nth-of-type(2){animation-delay:.08s}.s.on .img:nth-of-type(3),.s.on .card:nth-of-type(3){animation-delay:.16s}
 .s.on .img:nth-of-type(4),.s.on .card:nth-of-type(4){animation-delay:.24s}.s.on .img:nth-of-type(5){animation-delay:.32s}.s.on .img:nth-of-type(6){animation-delay:.4s}
-.s.on .bar i{animation:drop .6s cubic-bezier(.3,0,0,1) both}
-.s.on .bar i:nth-child(1){animation-delay:.3s}.s.on .bar i:nth-child(2){animation-delay:.38s}.s.on .bar i:nth-child(3){animation-delay:.46s}.s.on .bar i:nth-child(4){animation-delay:.54s}.s.on .bar i:nth-child(5){animation-delay:.62s}.s.on .bar i:nth-child(6){animation-delay:.7s}.s.on .bar i:nth-child(7){animation-delay:.78s}
-.s.on .bar i.y:nth-child(8){animation-delay:1.4s}.s.on .bar i.y:nth-child(9){animation-delay:1.7s}.s.on .bar i.y:nth-child(10){animation-delay:2s}
-.s.on .layers g{animation:drop .8s cubic-bezier(.3,0,0,1) both}.s.on .layers g:nth-child(1){animation-delay:.2s}.s.on .layers g:nth-child(2){animation-delay:.6s}.s.on .layers g:nth-child(3){animation-delay:1s}
+.s.on .bar.in i{animation:drop .6s cubic-bezier(.3,0,0,1) both}
+.s.on .bar.in i:nth-child(1){animation-delay:.3s}.s.on .bar.in i:nth-child(2){animation-delay:.38s}.s.on .bar.in i:nth-child(3){animation-delay:.46s}.s.on .bar.in i:nth-child(4){animation-delay:.54s}.s.on .bar.in i:nth-child(5){animation-delay:.62s}.s.on .bar.in i:nth-child(6){animation-delay:.7s}.s.on .bar.in i:nth-child(7){animation-delay:.78s}
+.s.on .bar.in i.y:nth-child(8){animation-delay:1.4s}.s.on .bar.in i.y:nth-child(9){animation-delay:1.7s}.s.on .bar.in i.y:nth-child(10){animation-delay:2s}
+
 .std{left:780px;top:120px;width:750px;height:700px;background:#fff;border-radius:18px;box-shadow:0 2px 3px rgba(0,0,0,.05),0 12px 26px rgba(10,13,20,.08)}
 .std .lane{position:absolute;left:60px;right:200px;height:2px;background:rgba(10,13,20,.12)}
 .std .obj{position:absolute;left:0;top:-30px;width:60px;height:60px;background:var(--INK);animation:glide 2.4s cubic-bezier(.65,0,.35,1) infinite alternate}
@@ -89,7 +96,7 @@ button.main{background:var(--Y);color:#0A0D14}
 </style>
 
 <div class="wrap">
-  <div class="top"><h1>Deck draft</h1><p>Advanced draft with copy and real projects. Tap the slide's right side for next, left for back.</p></div>
+  <div class="top"><h1>Deck draft</h1><p>Advanced draft with copy and real projects. Tap the right side for the next build or slide, the left side to go back.</p></div>
   <div class="viewport" id="vp"><div class="stage" id="stage">
     <canvas id="bgc" width="1600" height="900"></canvas>
     <canvas id="glc" width="1600" height="900"></canvas>
@@ -110,7 +117,7 @@ button.main{background:var(--Y);color:#0A0D14}
       <div class="panel" style="bottom:auto;top:620px;background:none;padding:0">Everything I make ends up as this:<br><em>light on a screen.</em></div>
     </section>
 
-    <section class="s dark" data-scene="helix" data-name="My path" data-notes="Visual communication at Bezalel, with a semester at HSLU in Lucerne. Five years at Lightricks, where I went from leading six designers to heading product creative. Four years at AI21 Labs as senior marketing designer and video lead. And for the last year and a bit, freelance: Notch, Elementor, Island, Noma and others.">
+    <section class="s dark" data-scene="helix" data-steps="3" data-name="My path" data-notes="Visual communication at Bezalel, with a semester at HSLU in Lucerne. Five years at Lightricks, where I went from leading six designers to heading product creative. Four years at AI21 Labs as senior marketing designer and video lead. And for the last year and a bit, freelance: Notch, Elementor, Island, Noma and others.">
       <div class="chip">My path</div>
       <h2 class="h" style="color:#fff">Twelve years of<br><span class="dim">making things clear.</span></h2>
     </section>
@@ -119,9 +126,9 @@ button.main{background:var(--Y);color:#0A0D14}
       <div class="chip">Leading at scale</div>
       <h2 class="h">Six designers.<br><span class="dim">Then thirteen.</span></h2>
       <p class="sub" style="top:290px;width:640px">Design Team Lead → Head of Product Creative<br>Lightricks · 2017–2022</p>
-      <span class="hl" style="left:70px;top:420px">Set company-wide motion standards</span>
+      <span class="hl" data-step="1" style="left:70px;top:420px">Set company-wide motion standards</span>
       <p class="sub" style="top:490px;width:600px;font-size:22px">Motion, graphic and 3D, for apps used by millions.</p>
-      <div class="std">
+      <div class="std" data-step="2">
         <div class="note">One curve, every team.</div>
         <div class="lane" style="top:200px"><i class="obj c"></i></div>
         <div class="lane" style="top:340px"><i class="obj q"></i></div>
@@ -139,7 +146,7 @@ button.main{background:var(--Y);color:#0A0D14}
       <img class="img" src="m/maestro-deck.jpg" style="left:620px;top:290px;width:440px;height:248px" alt="">
       <img class="img" src="m/maestro-booth.jpg" style="left:1090px;top:290px;width:440px;height:248px" alt="">
       <img class="img" src="m/maestro-orb.jpg" style="left:620px;top:562px;width:440px;height:248px" alt="">
-      <div class="card lesson" style="left:1090px;top:562px;width:440px;height:248px"><b>The lesson</b><p>Sales joined late. Next time, I start with what sales needs.</p></div>
+      <div class="card lesson" data-step="1" style="left:1090px;top:562px;width:440px;height:248px"><b>The lesson</b><p>Sales joined late. Next time, I start with what sales needs.</p></div>
       <p class="cap" style="left:70px;top:836px">AI21 Maestro launch · visual language by Adva Cohen · motion system, films, deck and booth concepts by me</p>
     </section>
 
@@ -150,11 +157,11 @@ button.main{background:var(--Y);color:#0A0D14}
       <img class="img" src="m/jamba-onepager.jpg" style="left:70px;top:305px;width:300px;height:420px" alt="">
       <img class="img" src="m/jamba-tee.jpg" style="left:390px;top:305px;width:330px;height:200px" alt="">
       <img class="img" src="m/jamba-badges.jpg" style="left:390px;top:525px;width:330px;height:200px" alt="">
-      <p class="cap" style="left:820px;top:270px;font-weight:700;color:var(--INK)">Ardent · science startup</p>
-      <img class="img" src="m/ardent-datasheet.jpg" style="left:820px;top:305px;width:300px;height:420px" alt="">
-      <img class="img" src="m/ardent-deck.jpg" style="left:1140px;top:305px;width:390px;height:220px" alt="">
-      <img class="img" src="m/ardent-deck2.jpg" style="left:1140px;top:545px;width:390px;height:180px" alt="">
-      <span class="hl" style="left:820px;top:760px">The sales kit: datasheet + deck</span>
+      <p class="cap" data-step="1" style="left:820px;top:270px;font-weight:700;color:var(--INK)">Ardent · science startup</p>
+      <img class="img" data-step="1" src="m/ardent-datasheet.jpg" style="left:820px;top:305px;width:300px;height:420px" alt="">
+      <img class="img" data-step="1" src="m/ardent-deck.jpg" style="left:1140px;top:305px;width:390px;height:220px" alt="">
+      <img class="img" data-step="1" src="m/ardent-deck2.jpg" style="left:1140px;top:545px;width:390px;height:180px" alt="">
+      <span class="hl" data-step="2" style="left:820px;top:760px">The sales kit: datasheet + deck</span>
     </section>
 
     <section class="s dark" data-scene="craft" data-name="Craft" data-notes="A few years of work, inside one word.">
@@ -166,8 +173,8 @@ button.main{background:var(--Y);color:#0A0D14}
       <h2 class="h" style="color:#fff;width:600px;font-size:56px">Brand moments,<br>built from<br><span class="dim">the real UI.</span></h2>
       <p class="sub" style="top:340px;width:560px;font-size:22px">Notch · art direction of the “Adam” product explainer</p>
       <img class="img" src="m/notch-adam.jpg" style="left:700px;top:120px;width:830px;height:467px" alt="">
-      <img class="img" src="m/notch-orb.jpg" style="left:70px;top:520px;width:420px;height:262px" alt="">
-      <p class="sub" style="left:520px;top:640px;width:500px;font-size:22px">That film led to a retainer, and to the Notch orb.</p>
+      <img class="img" data-step="1" src="m/notch-orb.jpg" style="left:70px;top:520px;width:420px;height:262px" alt="">
+      <p class="sub" data-step="1" style="left:520px;top:640px;width:500px;font-size:22px">That film led to a retainer, and to the Notch orb.</p>
     </section>
 
     <section class="s blue" data-name="Systems" data-notes="The compliment I like most is when a team keeps shipping without me. YAAP is a video podcast I co-created at AI21: identity, studio, and Descript templates, so the team produced episodes on their own, about twenty of them. For Wordtune I did all the motion for many of its animations. In both, the real output was the system behind the videos.">
@@ -177,23 +184,23 @@ button.main{background:var(--Y);color:#0A0D14}
       <img class="img" src="m/yaap-ana.jpg" style="left:730px;top:300px;width:200px;height:172px" alt="">
       <img class="img" src="m/yaap-dagan.jpg" style="left:730px;top:488px;width:200px;height:172px" alt="">
       <p class="cap" style="left:70px;top:680px;width:860px"><b style="color:var(--INK)">YAAP video podcast</b> · identity, studio, Descript templates · about 20 episodes</p>
-      <img class="img" src="m/wordtune.jpg" style="left:980px;top:300px;width:550px;height:360px" alt="">
-      <p class="cap" style="left:980px;top:680px;width:550px"><b style="color:var(--INK)">Wordtune</b> · all the motion for many of its animations</p>
-      <span class="hl" style="left:70px;top:760px">Templates, so teams ship on their own</span>
+      <img class="img" data-step="1" src="m/wordtune.jpg" style="left:980px;top:300px;width:550px;height:360px" alt="">
+      <p class="cap" data-step="1" style="left:980px;top:680px;width:550px"><b style="color:var(--INK)">Wordtune</b> · all the motion for many of its animations</p>
+      <span class="hl" data-step="2" style="left:70px;top:760px">Templates, so teams ship on their own</span>
     </section>
 
     <section class="s cream" data-name="How I work" data-notes="How I work, in three steps. Brief: start from what sales and customers need to hear. System: one visual language, with rules for type, colour and motion. Templates: so the team keeps shipping. AI is in the pipeline now, Weavy, Kling, Veo, Runway, Claude Code. My rule: AI does the first seventy percent. I do the thirty percent that makes it good.">
       <div class="chip">How I work</div>
       <h2 class="h">Brief → system → templates.</h2>
       <div class="card" style="left:70px;top:230px;width:450px"><b>Brief</b><p>Start from what sales and customers need to hear.</p></div>
-      <div class="card" style="left:575px;top:230px;width:450px"><b>System</b><p>One visual language: type, colour, motion rules.</p></div>
-      <div class="card" style="left:1080px;top:230px;width:450px"><b>Templates</b><p>So the team keeps shipping without me.</p></div>
-      <div class="bar" style="left:70px;top:480px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i></div>
-      <p class="sub" style="top:590px;width:1400px;font:800 40px/1.15 var(--head);font-stretch:125%;color:var(--INK)">AI does the first 70%. I do the 30% that makes it good.</p>
-      <div class="tools" style="left:70px;top:740px;width:1460px"><span>After Effects</span><span>Figma</span><span>Adobe CC</span><span>Lottie</span><span>Rive</span><span>Descript</span><span>Weavy</span><span>Kling</span><span>Veo</span><span>Runway</span><span>Claude Code</span></div>
+      <div class="card" data-step="1" style="left:575px;top:230px;width:450px"><b>System</b><p>One visual language: type, colour, motion rules.</p></div>
+      <div class="card" data-step="2" style="left:1080px;top:230px;width:450px"><b>Templates</b><p>So the team keeps shipping without me.</p></div>
+      <div class="bar" data-step="3" style="left:70px;top:480px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i></div>
+      <p class="sub" data-step="3" style="top:590px;width:1400px;font:800 40px/1.15 var(--head);font-stretch:125%;color:var(--INK)">AI does the first 70%. I do the 30% that makes it good.</p>
+      <div class="tools" data-step="4" style="left:70px;top:740px;width:1460px"><span>After Effects</span><span>Figma</span><span>Adobe CC</span><span>Lottie</span><span>Rive</span><span>Descript</span><span>Weavy</span><span>Kling</span><span>Veo</span><span>Runway</span><span>Claude Code</span></div>
     </section>
 
-    <section class="s dark" data-scene="wafer" data-name="From the outside" data-notes="From the outside, the point I took from Frédéric's piece in PIC Magazine: the bottleneck isn't the physics, it's trust in manufacturing. Correct me if I've got that wrong. If it's right, marketing's job isn't to shout louder; it's to make trust visible, and trust means something different to each audience. Every piece of content should answer one of these four questions.">
+    <section class="s dark" data-scene="wafer" data-steps="4" data-name="From the outside" data-notes="From the outside, the point I took from Frédéric's piece in PIC Magazine: the bottleneck isn't the physics, it's trust in manufacturing. Correct me if I've got that wrong. If it's right, marketing's job isn't to shout louder; it's to make trust visible, and trust means something different to each audience. Every piece of content should answer one of these four questions.">
       <div class="chip">From the outside</div>
       <h2 class="h" style="color:#fff;font-size:50px;width:640px">It isn’t the physics.<br><span class="dim">It’s trust.</span></h2>
       <div class="aud" id="aud">
@@ -209,15 +216,15 @@ button.main{background:var(--Y);color:#0A0D14}
       <div class="chip">First 90 days</div>
       <h2 class="h">Start from what<br><span class="dim">sales needs.</span></h2>
       <svg class="layers" style="left:60px;top:300px;width:900px;height:520px" viewBox="0 0 900 520">
-        <g><polygon points="40,430 640,430 820,350 220,350" fill="#F3EEE4" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,430 640,430 640,470 40,470" fill="#E9E2D4"/></g>
-        <g><polygon points="40,300 640,300 820,220 220,220" fill="#FFE9A8" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,300 640,300 640,340 40,340" fill="#F5DB8C"/></g>
-        <g><polygon points="40,170 640,170 820,90 220,90" fill="#FFC93C" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,170 640,170 640,210 40,210" fill="#E8B22A"/></g>
+        <g data-step="1"><polygon points="40,430 640,430 820,350 220,350" fill="#F3EEE4" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,430 640,430 640,470 40,470" fill="#E9E2D4"/></g>
+        <g data-step="2"><polygon points="40,300 640,300 820,220 220,220" fill="#FFE9A8" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,300 640,300 640,340 40,340" fill="#F5DB8C"/></g>
+        <g data-step="3"><polygon points="40,170 640,170 820,90 220,90" fill="#FFC93C" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,170 640,170 640,210 40,210" fill="#E8B22A"/></g>
       </svg>
-      <div class="card" style="left:900px;top:300px;width:630px;padding:18px 24px"><b style="font-size:22px">Rhythm · days 61–90</b><p style="font-size:19px">OFC, live · then a steady content rhythm</p></div>
-      <div class="card" style="left:900px;top:440px;width:630px;padding:18px 24px"><b style="font-size:22px">Foundations · days 31–60</b><p style="font-size:19px">Sales deck · datasheet template · website quick wins · brand brief · OFC plan</p></div>
-      <div class="card" style="left:900px;top:600px;width:630px;padding:18px 24px"><b style="font-size:22px">Listen · days 1–30</b><p style="font-size:19px">Sales calls · customers · learning the process from the engineers</p></div>
-      <span class="hl" style="left:900px;top:240px;background:var(--R);color:#fff">OFC opens 7 March</span>
-      <p class="cap" style="left:70px;top:840px">Brand: positioning (me) → core identity (specialist studio) → rollout (me)</p>
+      <div class="card" data-step="3" style="left:900px;top:300px;width:630px;padding:18px 24px"><b style="font-size:22px">Rhythm · days 61–90</b><p style="font-size:19px">OFC, live · then a steady content rhythm</p></div>
+      <div class="card" data-step="2" style="left:900px;top:440px;width:630px;padding:18px 24px"><b style="font-size:22px">Foundations · days 31–60</b><p style="font-size:19px">Sales deck · datasheet template · website quick wins · brand brief · OFC plan</p></div>
+      <div class="card" data-step="1" style="left:900px;top:600px;width:630px;padding:18px 24px"><b style="font-size:22px">Listen · days 1–30</b><p style="font-size:19px">Sales calls · customers · learning the process from the engineers</p></div>
+      <span class="hl" data-step="4" style="left:900px;top:240px;background:var(--R);color:#fff">OFC opens 7 March</span>
+      <p class="cap" data-step="5" style="left:70px;top:840px">Brand: positioning (me) → core identity (specialist studio) → rollout (me)</p>
     </section>
 
     <section class="s dark" data-scene="mzi" data-name="A taste" data-notes="I didn't want to only talk about explaining hard things, so here's a small try: twenty seconds on how a TFLN modulator turns electricity into light. Please tell me what I got wrong; that's exactly the loop I'd want with the technical team.">
@@ -231,9 +238,10 @@ button.main{background:var(--Y);color:#0A0D14}
       <h2 class="h" id="thanks" style="left:auto;right:120px;top:380px;width:auto;text-align:right;color:#fff;opacity:0;transition:opacity .6s">Thank you.<br><span class="dim">Questions?</span></h2>
       <p class="cap" style="left:auto;right:120px;top:600px">threesteps.studio</p>
     </section>
+    <canvas id="trc" width="1600" height="900"></canvas>
   </div></div>
 
-  <div class="ctrl"><button id="prev">‹ Back</button><button class="main" id="next">Next ›</button><span class="count" id="count"></span></div>
+  <div class="ctrl"><button id="prev">‹ Back</button><button class="main" id="next">Next ›</button><span class="count" id="count"></span><span class="steps" id="stepn"></span></div>
   <div class="notes"><b id="nname"></b><p id="ntext"></p></div>
   <div class="strip" id="strip"></div>
   <p class="foot">References woven in: glints (ref 7), the fiber and hanging spheres (ref 4 + The Art of Waiting), particle streams (ref 6), chaos → order (ref 3), light-streak grid (ref 5), type waveform and tunnel (refs 1–2). Draft copy and notes; all project images are your real work. The 3D moments are drawn live as stand-ins for the real three.js scenes.</p>
@@ -245,23 +253,34 @@ const vp = document.getElementById('vp'), stage = document.getElementById('stage
 const slides = [...stage.querySelectorAll('.s')];
 const fitStage = () => { const s = vp.clientWidth / 1600; stage.style.transform = `scale(${s})`; };
 const ro = new ResizeObserver(fitStage); ro.observe(vp);
-let cur = 0, t0 = performance.now();
+let cur = 0, t0 = performance.now(), step = 0, stepT = performance.now(), spool = 0, tr = null;
+const maxStep = (el) => Math.max(+(el.dataset.steps || 0), ...[...el.querySelectorAll('[data-step]')].map((e) => +e.dataset.step), 0);
+const kind = (el) => el.classList.contains('dark') ? 'dark' : 'light';
+const bgOf = (el) => el.classList.contains('cream') ? '#F3EEE4' : '#DDE8F5';
+function setStep(k) { step = k; stepT = performance.now(); slides[cur].querySelectorAll('[data-step]').forEach((e) => e.classList.toggle('in', +e.dataset.step <= k));
+  const m = maxStep(slides[cur]); document.getElementById('stepn').textContent = m ? `· build ${k} / ${m}` : ''; }
 const strip = document.getElementById('strip');
 strip.innerHTML = slides.map((s, k) => `<button data-k="${k}">${k + 1} · ${s.dataset.name}</button>`).join('');
-function show(k) {
-  cur = Math.max(0, Math.min(slides.length - 1, k)); t0 = performance.now();
+function show(k, atEnd) {
+  const from = slides[cur]; k = Math.max(0, Math.min(slides.length - 1, k));
+  if (k !== cur) { const to = slides[k], a = kind(from), b = kind(to);
+    tr = { t: performance.now(), type: from.dataset.scene === 'bubbles' && k === cur + 1 ? 'into' : a === 'dark' && b === 'light' ? 'bloom' : a === 'light' && b === 'dark' ? 'shrink' : a === 'light' ? 'streak' : null, fromC: bgOf(from), toC: bgOf(to) }; }
+  cur = k; t0 = performance.now(); spool = 0;
   slides.forEach((s, n) => s.classList.toggle('on', n === cur));
   strip.querySelectorAll('button').forEach((b, n) => b.classList.toggle('on', n === cur));
   document.getElementById('count').textContent = `${cur + 1} / ${slides.length}`;
   document.getElementById('nname').textContent = 'Speaker notes · ' + slides[cur].dataset.name;
   document.getElementById('ntext').textContent = slides[cur].dataset.notes || '';
   const th = document.getElementById('thanks'); th.style.opacity = 0;
+  setStep(atEnd ? maxStep(slides[cur]) : 0);
 }
-document.getElementById('prev').onclick = () => show(cur - 1);
-document.getElementById('next').onclick = () => show(cur + 1);
+const next = () => step < maxStep(slides[cur]) ? setStep(step + 1) : show(cur + 1);
+const prev = () => step > 0 ? setStep(step - 1) : show(cur - 1, true);
+document.getElementById('prev').onclick = prev;
+document.getElementById('next').onclick = next;
 strip.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(+b.dataset.k); });
-vp.addEventListener('click', (e) => { const r = vp.getBoundingClientRect(); show(cur + (e.clientX - r.left > r.width / 3 ? 1 : -1)); });
-addEventListener('keydown', (e) => { if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); show(cur + 1); } else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); } });
+vp.addEventListener('click', (e) => { const r = vp.getBoundingClientRect(); (e.clientX - r.left > r.width / 3 ? next : prev)(); });
+addEventListener('keydown', (e) => { if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); } else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); } });
 
 // ---------- canvas scenes ----------
 const W = 1600, H = 900, INK = '#0A0D14', Y = '#FFC93C', V = '#6E4BFF';
@@ -304,7 +323,7 @@ const SCENES = {
     x.strokeStyle = 'rgba(255,201,60,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(800, 0); x.lineTo(800, 420); x.stroke();   // the fiber
     for (let k = 0; k < 4; k++) { const yy = (t * 260 + k * 105) % 420; glow(800, yy, 16, 'rgba(255,201,60,.7)'); dot(800, yy, 3, '#fff'); }   // ref 4: light dripping down
     glow(800, 420, 90 + Math.sin(t * 2) * 8, 'rgba(255,201,60,.85)'); dot(800, 420, 9, '#fff'); },
-  helix(t, p) { space(t); const spool = ease(cl(p * 1.1)), N = 360, base = 560;
+  helix(t, p) { space(t); spool += (step / 3 - spool) * .05; const N = 360, base = 560;
     const P = (u) => { const a = u * Math.PI * 9 + t * .6, k = cl((spool * 1.3 - u) * 3); return [140 + u * 1320, base + Math.sin(a) * 150 * (1 - k), Math.cos(a) * (1 - k), k]; };
     let lastS = null; x.lineCap = 'round';
     for (let i = 0; i < N; i++) { const [X, Yy, z, k] = P(i / N); if (k > .97) { if (lastS) { x.strokeStyle = 'rgba(255,201,60,.9)'; x.lineWidth = 4; x.beginPath(); x.moveTo(...lastS); x.lineTo(X, Yy); x.stroke(); } lastS = [X, Yy]; }
@@ -320,12 +339,12 @@ const SCENES = {
     if (im.complete && im.naturalWidth) { const s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * (1.05 + (t % 1.1) * .05); o.drawImage(im, (W - im.naturalWidth * s) / 2, (H - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); }
     x.drawImage(OC, 0, 0); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 2; x.font = '900 340px "Mona Sans", sans-serif'; x.textAlign = 'center'; x.strokeText('CRAFT.', 800, 580); x.textAlign = 'left'; },
   stars(t) { space(t); },
-  wafer(t) { space(t); const cx = 1110, cy = 470, R = 340, per = 2.6, k = Math.floor(t / per) % 4, f = (t % per) / per;
-    const D = [[1000, 360], [1250, 420], [1040, 600], [1270, 640]], a = D[(k + 3) % 4], b = D[k], q = ease(cl(f * 2.5)), lx = lerp(a[0], b[0], q), ly = lerp(a[1], b[1], q);
+  wafer(t) { space(t); const cx = 1110, cy = 470, R = 340, k = step - 1, f = cl((performance.now() - stepT) / 900);
+    const D = [[1460, 170], [1000, 360], [1250, 420], [1040, 600], [1270, 640]], a = D[Math.max(0, step - 1)], b = D[step], q = ease(f), lx = lerp(a[0], b[0], q), ly = lerp(a[1], b[1], q);
     const grid = () => { x.save(); if (t > 1.8) { x.beginPath(); x.arc(cx, cy, R - 4, 0, 7); x.clip(); } x.fillStyle = `rgba(21,25,39,${cl((t - .8) / 1)})`; x.beginPath(); x.arc(cx, cy, R - 4, 0, 7); x.fill();
       const e = ease(cl(t / 1.8)); for (let i = -8; i <= 7; i++) for (let j = -8; j <= 7; j++) { const hx = Math.sin(i * 12.9 + j * 78.2) * 43758.5, hy = Math.sin(i * 39.3 + j * 11.1) * 24634.6, X = cx + i * 46 + (hx - Math.floor(hx) - .5) * 1100 * (1 - e), Yy = cy + j * 46 + (hy - Math.floor(hy) - .5) * 800 * (1 - e); seed = (i + 20) * 97 + (j + 20) * 13; x.fillStyle = `rgba(${150 + rnd() * 60},${140 + rnd() * 50},255,${.08 + rnd() * .1})`; x.fillRect(X + 3, Yy + 3, 40, 40); }
       const sh = x.createConicGradient(t * .15, cx, cy); ['rgba(255,106,213,.10)', 'rgba(106,209,255,.12)', 'rgba(255,209,102,.10)', 'rgba(169,139,255,.14)', 'rgba(255,106,213,.10)'].forEach((c, n) => sh.addColorStop(n / 4, c)); x.fillStyle = sh; x.fillRect(cx - R, cy - R, R * 2, R * 2);
-      x.fillStyle = 'rgba(110,75,255,.85)'; x.fillRect(b[0] - 23, b[1] - 23, 46, 46); x.restore(); };
+      if (step > 0) { x.fillStyle = 'rgba(110,75,255,.85)'; x.fillRect(b[0] - 23, b[1] - 23, 46, 46); } x.restore(); };
     glow(cx, cy, R + 140, 'rgba(110,75,255,.28)'); grid();
     x.strokeStyle = V; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, R, Math.PI / 2 + .04, Math.PI / 2 - .04 + Math.PI * 2); x.stroke();
     x.fillStyle = INK; x.beginPath(); x.moveTo(cx - 12, cy + R + 4); x.lineTo(cx, cy + R - 14); x.lineTo(cx + 12, cy + R + 4); x.fill();   // the notch
@@ -385,8 +404,16 @@ if (gl) {
   const uT = gl.getUniformLocation(pr, 'uT'), uC = gl.getUniformLocation(pr, 'uCalm');
   if (gl.getProgramParameter(pr, gl.LINK_STATUS)) glDraw = (t, calm) => { gl.viewport(0, 0, 1600, 900); gl.uniform1f(uT, t); gl.uniform1f(uC, calm); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
 }
+const tc = document.getElementById('trc'), tx = tc.getContext('2d');
+function drawTr(n) { tx.clearRect(0, 0, 1600, 900); if (!tr || !tr.type) return; const p = cl((n - tr.t) / (tr.type === 'streak' ? 700 : 950)); if (p >= 1) { tr = null; return; } const e = ease(p);
+  const disc = (X, Yy, r, c) => { tx.fillStyle = c; tx.beginPath(); tx.arc(X, Yy, Math.max(0, r), 0, 7); tx.fill(); };
+  const g = (X, Yy, r, c) => { const gr = tx.createRadialGradient(X, Yy, 0, X, Yy, r); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); tx.fillStyle = gr; tx.fillRect(X - r, Yy - r, r * 2, r * 2); };
+  if (tr.type === 'bloom') { tx.globalAlpha = 1 - cl((p - .7) / .3); g(800, 450, lerp(40, 1500, e), 'rgba(255,201,60,.9)'); disc(800, 450, lerp(6, 1900, e), tr.toC); tx.globalAlpha = 1; }
+  if (tr.type === 'shrink') { disc(800, 450, lerp(1900, 0, e), tr.fromC); if (p > .5) g(800, 450, 90 * (1 - p) * 2, 'rgba(255,201,60,.95)'); }
+  if (tr.type === 'into') { tx.fillStyle = '#0A0D14'; tx.beginPath(); tx.arc(lerp(1010, 800, e), lerp(330, 450, e), lerp(215, 1900, Math.pow(p, 1.6)), 0, 7); tx.globalAlpha = 1 - cl((p - .75) / .25); tx.fill(); tx.globalAlpha = 1; }
+  if (tr.type === 'streak') { tx.strokeStyle = '#FFC93C'; tx.lineCap = 'round'; tx.lineWidth = 22; tx.globalAlpha = 1 - cl((p - .6) / .4); tx.beginPath(); tx.moveTo(lerp(-300, 1300, e), 780); tx.lineTo(lerp(100, 1900, e), lerp(780, 160, e)); tx.stroke(); tx.globalAlpha = 1; } }
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function frame(n) { requestAnimationFrame(frame); const s = slides[cur], sc = s.dataset.scene;
+function frame(n) { requestAnimationFrame(frame); drawTr(n); const s = slides[cur], sc = s.dataset.scene;
   const useGL = glDraw && (sc === 'film' || sc === 'filmcalm'); glc.style.opacity = useGL ? 1 : 0;
   if (useGL) { const t = (n - t0) / 1000; glDraw(t + 3, sc === 'filmcalm' ? ease(cl(t / 2.5)) : 0); }
   if (!sc) { x.clearRect(0, 0, W, H); return; }
