@@ -25,7 +25,7 @@ Shared dinners. Castles. And the sheep. They were our neighbours.
 I liked it enough to come back and visit. That's 2016, and some alpacas.
 Then Lightricks, then four years at AI21 Labs, and freelance for the last year and a bit.
 *(point at the empty frame)*
-And this one is still empty. I'd like to take it in Zürich.
+And this frame is still empty. I'd love the next one to be taken in Zürich.
 
 ---
 
@@ -107,7 +107,7 @@ A chip designer wants to know their design comes back working, on a date they ca
 A module maker wants to know this scales past a lab.
 Investors want to know TFLN is ready for volume, and that you're the team to do it.
 And European partners want an open-access TFLN foundry close to home.
-Every piece of content I make should answer one of these four questions. If it doesn't, it waits.
+If I were doing this job, every piece of content would answer one of these four questions. If it doesn't, it waits.
 
 > **[JOKE SLOT · Ariel to fill in. Materials-engineering joke, ~10 seconds.]**
 
@@ -115,13 +115,13 @@ Every piece of content I make should answer one of these four questions. If it d
 
 ## 10 · First 90 days  (1:30)
 
-So, the first ninety days. On a real calendar, because dates change plans.
+If you hired me, this is how I'd spend the first ninety days. On a real calendar, because dates change plans.
 *(if day 1 isn't 4 January, change DAY1 in the deck's script and this updates itself)*
 **[click]** The first month is listening. Sitting in on sales calls. Talking to customers. Learning the process from the engineers, so I never say something they'd wince at.
 **[click]** The second month is foundations. A sales deck. A datasheet template. Quick wins on the website. A brand brief. And the OFC plan.
 **[click]** The third month is rhythm.
-**[click]** And here's why the OFC plan can't wait: OFC opens on the 7th of March. If I start in early January, that's day sixty-three. *(exhibition is 9–11 March)*
-**[click]** On the brand: I'd write the positioning myself. For the core identity, I'd bring in a specialist studio. And then I own the rollout, everywhere it shows up.
+**[click]** And here's why the OFC plan can't wait: OFC opens on the 7th of March. If I started in early January, that would be day sixty-three. *(exhibition is 9–11 March)*
+**[click]** On the brand: I'd write the positioning myself. For the core identity, I'd bring in a specialist studio. And then I'd own the rollout, everywhere it shows up.
 The logo stays. The system around it is what grows.
 
 ---

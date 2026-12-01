@@ -46,7 +46,7 @@ The rule: **fun at the start, once in the middle, and at the end. The work in be
 | **2 · My work** | 3 Lightricks · 4 Maestro · 5 Jamba + Ardent · 6 Notch · 7 YAAP + Wordtune · 8 How I work | **Clean screening room** (2D), one fun beat at 6 | The projects have to be easy to understand. No metaphors in the way: the work, big, with one line of context. |
 | **3 · Lightium** | 9 from the outside · 10 first 90 days · 11 a taste · 12 close | **3D heroes** | Lightium in its own language: light, wafers, optics. |
 
-**The beam is the thread.** It switches on at the end of slide 2, when it reaches the blank Lightium print. It "goes dark" while your work plays (act 2 is about the work, not the effects), and it comes back on at slide 9 when the talk turns to Lightium. On the close, it's the line that connects everything.
+**The beam is the thread.** It switches on at the end of slide 2, when it reaches the last, still-blank print. It "goes dark" while your work plays (act 2 is about the work, not the effects), and it comes back on at slide 9 when the talk turns to Lightium. On the close, it's the line that connects everything.
 
 ---
 
@@ -55,9 +55,9 @@ The rule: **fun at the start, once in the middle, and at the end. The work in be
 Chosen because each one carries an idea that's hard to say in words, and together they bookend the talk.
 
 ### Hero 1 · Slide 2 · The darkroom (opening)
-A darkroom table with a row of developing trays. Each tray holds a blank print of photographic paper. On each click the beam sweeps over the next print and it **develops**, the image rising out of the white the way a real print does. In order: **Bezalel · HSLU Lucerne · Lightricks · AI21 Labs · Freelance**. The last tray stays blank, labelled **Lightium**, until the beam reaches it and it starts to develop… then cut.
+A darkroom table with a row of developing trays. Each tray holds a blank print of photographic paper. On each click the beam sweeps over the next print and it **develops**, the image rising out of the white the way a real print does. In order: **Bezalel · HSLU Lucerne · Lightricks · AI21 Labs · Freelance**. The last tray holds a blank sheet with no label. The beam reaches it and it stays white: the next print isn't made yet. No assumptions, just an open question.
 - **Why it's a hero:** it's personal (a visual-communication degree, a life in images) and it's about light (photo paper is light-sensitive, like their whole business). It turns a CV timeline into one simple, satisfying motion.
-- **Clicks:** 1 Bezalel + HSLU develop · 2 the career prints develop · 3 the beam reaches the blank Lightium print → it begins to develop, and the beam stays on for the rest of the deck.
+- **Clicks:** 1 Bezalel + HSLU develop · 2 the career prints develop · 3 the beam reaches the blank sheet; it stays white, and the beam carries on into the rest of the deck.
 - **Build:** procedural: trays, table and prints are simple shapes. The "develop" is a small shader (a curve from white paper to the photo, with a slight warm tint early on). The prints use your real photos and work stills. **Lighting:** warm and dim but not deep red, so it reads clearly over a video call.
 
 ### Hero 2 · Slide 9 · The wafer and the lens (middle pivot)
@@ -81,6 +81,19 @@ A lab bench. Your After Effects explainer plays on a monitor. Next to it, a smal
 **The fun beat in the middle:** slide 6's "CRAFT." reel inside the letters, which flies through the T into the Notch film. It's already built and works in 2D. Keep it.
 
 ---
+
+## 3b. Transitions: 3D between slides, flat when it matters
+
+Every move between slides is a 3D moment, but **whenever a project is on screen, the slide is flat and still**, so the work reads clearly. The motion lives in the 1–1.5 s between slides, never on top of the work.
+
+Three options (wireframes in `drafts/hero-wireframes.html`):
+- **A · Screens along the beam.** Act 2's project slides are screens standing along the beam in the same world. Transition: the camera pulls out of the current screen, glides along the beam and pushes into the next one, which then becomes the flat slide. Most continuous; the 4 heroes and the projects feel like one place.
+- **B · The slide carousel.** Each slide is a physical slide in a projector carousel (a light-based object again). Transition: the slide lifts out, the carousel turns, the next one drops in and the projection fills the screen. Playful, nostalgic, a single repeating gesture.
+- **C · The lens wipe.** The glass bubble from slide 1 rolls across the screen; through the lens you see the next slide, refracted, and behind it the new slide stays. Cheapest (one shader), the most "you", and works between any two slides, 2D or 3D.
+
+Recommendation: **A for acts 1 and 3** (it's the world), and **C inside act 2** (fast between projects, keeps the bubble motif). B is the fun alternative if A feels like too much travel.
+
+Over a screen share, keep every transition under 1.5 s with big, simple motion: no fine detail mid-move.
 
 ## 4. Act 2: the screening room (how the projects are shown)
 

@@ -8,7 +8,7 @@ Split: slides 1–8 = my story (~8 min) · slides 9–11 = Lightium (~5 min) · 
 | # | Slide | Light/dark | On screen | Media | Time |
 |---|-------|-----------|-----------|-------|------|
 | 1 | Title | Light · bubbles | ARIEL PAZ · Marketing Lead, Content & Brand · pills: Lightium, 16 Dec 2026 | Live bubble scene | 0:30 |
-| 2 | My path | Light | "Lucerne, 2014. Zürich, next?" · timeline Bezalel → Lightium | Lucerne photos, 2016 alpacas, empty Zürich frame | 1:00 |
+| 2 | My path | Light | "Lucerne, 2014. Zürich, next?" · timeline Bezalel → today: this interview | Lucerne photos, 2016 alpacas, an empty frame | 1:00 |
 | 3 | Leading at scale | Dark | "Six designers. Then thirteen." · Lightricks roles · Motion / Graphic / 3D | **Placeholder: Lightricks visuals** | 1:00 |
 | 4 | Making deep tech clear | Dark | "One visual language. Every surface." · lesson card: start from what sales needs | Maestro launch film, web explainer, sales deck, booth render | 1:30 |
 | 5 | Brands from zero | Light | Jamba hackathon + Ardent ("closest to what Lightium needs") | One-pager, tee, landing loop · AR-1 datasheet, sales deck | 1:30 |

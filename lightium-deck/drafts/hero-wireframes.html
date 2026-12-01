@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero wireframes</title>
+<style>
+@font-face { font-family: "Mona Sans"; src: url("../fonts/MonaSans-Wide.woff2") format("woff2"); font-weight: 500 900; font-stretch: 125%; }
+@font-face { font-family: "Inter Tight"; src: url("../fonts/InterTight.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/Bricolage.woff2") format("woff2"); font-weight: 400 500; }
+:root { --bg: #EEF0F3; --ink: #11141B; --muted: #6B7280; --line: #C9CED6; --beam: #35F2BE; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.45 "Inter Tight", system-ui, sans-serif; padding: 48px 40px 80px; }
+header { max-width: 1500px; margin: 0 auto 40px; }
+h1 { font: 800 44px/1 "Mona Sans", sans-serif; font-stretch: 125%; letter-spacing: -.01em; }
+header p { margin-top: 12px; max-width: 760px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; font: 14px "Bricolage Grotesque", sans-serif; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 22px; height: 6px; border-radius: 3px; background: var(--beam); box-shadow: 0 0 8px var(--beam); }
+.legend i.w { background: none; border: 1.5px solid var(--ink); height: 12px; box-shadow: none; }
+.legend i.h { background: repeating-linear-gradient(45deg, #9aa1ad 0 2px, transparent 2px 6px); height: 12px; box-shadow: none; }
+section.hero { max-width: 1500px; margin: 0 auto 56px; }
+section.hero > h2 { font: 800 28px "Mona Sans", sans-serif; font-stretch: 125%; display: flex; gap: 14px; align-items: baseline; }
+section.hero > h2 small { font: 400 16px "Bricolage Grotesque", sans-serif; color: var(--muted); }
+.opt { margin-top: 22px; background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 30px rgba(0,0,0,.05); }
+.opt h3 { font: 800 18px "Mona Sans", sans-serif; font-stretch: 125%; }
+.opt h3 b { display: inline-block; background: var(--ink); color: #fff; border-radius: 99px; padding: 3px 11px; margin-right: 10px; font-size: 14px; }
+.opt > p { margin-top: 6px; color: var(--muted); max-width: 900px; }
+.frames { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+figure svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+figcaption { margin-top: 8px; font: 14px/1.4 "Bricolage Grotesque", sans-serif; color: var(--muted); }
+figcaption b { color: var(--ink); font-weight: 500; }
+.verdict { margin-top: 14px; font: 14px "Bricolage Grotesque", sans-serif; display: flex; gap: 20px; flex-wrap: wrap; }
+.verdict span::before { content: "+ "; color: #0a9f74; font-weight: 700; }
+.verdict span.c::before { content: "− "; color: #c2412d; }
+@media (max-width: 900px) { .frames { grid-template-columns: 1fr; } body { padding: 24px 16px 60px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hero slides · wireframe drafts</h1>
+  <p>Transitions first (three options), then two options per hero, three key frames each (before, mid-build, end). Thin lines are structure, hatching is where your real images or films go, the green line is the beam. Colours are only hints of each scene's light. Headlines are placeholders.</p>
+  <div class="legend"><span><i></i>the beam</span><span><i class="w"></i>object / structure</span><span><i class="h"></i>your real image or film</span></div>
+</header>
+
+<div id="out"></div>
+
+<script>
+// ---------- tiny SVG kit ----------
+const W = 1920, H = 1080, BEAM = '#35F2BE';
+let uid = 0;
+const svg = (bg, body, light = 'rgba(255,255,255,.06)') => { const id = 'g' + (uid++);
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="${id}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <pattern id="${id}h" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#8a919c"/><rect width="7" height="18" fill="#a9afb8"/></pattern>
+    <radialGradient id="${id}l" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
+  </defs>
+  <rect width="${W}" height="${H}" fill="${bg}"/><rect width="${W}" height="${H}" fill="url(#${id}l)"/>
+  ${body(id)}</svg>`; };
+const ln = (pts, c = '#fff', w = 3, extra = '') => `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const poly = (pts, fill = 'none', c = '#fff', w = 3, extra = '') => `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="${fill}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${extra}/>`;
+const rect = (x, y, w, h, fill = 'none', c = '#fff', sw = 3, r = 0, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${c}" stroke-width="${sw}" ${extra}/>`;
+const circ = (x, y, r, fill = 'none', c = '#fff', w = 3, extra = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+const txt = (x, y, s, size = 36, c = '#fff', o = {}) => `<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-family="${o.f || 'Inter Tight'}" font-weight="${o.w || 500}" ${o.wide ? 'font-stretch="125%"' : ''} text-anchor="${o.a || 'start'}" ${o.extra || ''}>${s}</text>`;
+const head = (s, c = '#fff', y = 205) => txt(120, y, s, 72, c, { f: 'Mona Sans', w: 800, wide: 1 });
+const chip = (s, dark = true) => rect(120, 60, 34 + s.length * 15.5, 52, dark ? '#fff' : '#11141B', 'none', 0, 26) + txt(144, 95, s.toUpperCase(), 22, dark ? '#11141B' : '#fff', { f: 'Mona Sans', w: 800, wide: 1, extra: 'letter-spacing="2"' });
+const beam = (id, pts, w = 7) => ln(pts, BEAM, w * 3, `opacity=".55" filter="url(#${id}b)"`) + ln(pts, BEAM, w) + ln(pts, '#eafff8', w * .35);
+const cone = (id, pts) => poly(pts, BEAM, 'none', 0, `opacity=".16" filter="url(#${id}b)"`) + poly(pts, BEAM, 'none', 0, 'opacity=".12"');
+const hatch = (id, x, y, w, h, r = 0) => rect(x, y, w, h, `url(#${id}h)`, 'none', 0, r);
+const note = (x, y, s, c = 'rgba(255,255,255,.6)') => txt(x, y, s, 24, c, { f: 'Bricolage Grotesque', w: 400 });
+
+// ---------- HERO 1 · darkroom ----------
+const DARK = '#1B130E', WARM = 'rgba(255,170,90,.18)';
+// A: trays receding along a table (low, side-on camera)
+function trayRow(id, developed, lit) {
+  let s = poly([[0, 1080], [0, 760], [1920, 560], [1920, 1080]], '#2A1D15', 'rgba(255,255,255,.25)', 2);   // table top
+  const names = ['Bezalel', 'HSLU Lucerne', 'Lightricks', 'AI21 Labs', 'Freelance', '?'];
+  for (let i = 5; i >= 0; i--) {
+    const k = 1 - i * .13, cx = 300 + i * 290, cy = 830 - i * 50, w = 330 * k, h = 120 * k;
+    const tray = [[cx - w / 2, cy], [cx + w / 2, cy - 22 * k], [cx + w / 2 + 40 * k, cy + h - 22 * k], [cx - w / 2 + 40 * k, cy + h]];
+    s += poly(tray, 'rgba(255,255,255,.05)', 'rgba(255,255,255,.7)', 3);
+    const pw = w * .72, pp = [[cx - pw / 2 + 12 * k, cy + 14 * k], [cx + pw / 2 + 12 * k, cy - 4 * k], [cx + pw / 2 + 34 * k, cy + h - 34 * k], [cx - pw / 2 + 34 * k, cy + h - 16 * k]];
+    s += poly(pp, i < developed ? `url(#${id}h)` : '#F4EFE6', i === 5 ? BEAM : 'none', i === 5 ? 3 : 0);
+    s += txt(cx - w / 2, cy + h + 40 * k, names[i], 30 * k + 6, i === 5 ? BEAM : 'rgba(255,255,255,.75)', { f: 'Bricolage Grotesque', w: 400 });
+  }
+  if (lit !== undefined) {
+    const i = lit, k = 1 - i * .13, cx = 300 + i * 290, cy = 830 - i * 50;
+    s += cone(id, [[cx + 40, 0], [cx + 110, 0], [cx + 160 * k, cy + 90 * k], [cx - 120 * k, cy + 110 * k]]);
+  }
+  return s;
+}
+// B: top-down, prints laid out like a contact sheet
+function contact(id, developed, beamY, liftOff) {
+  let s = rect(180, 300, 1560, 700, 'rgba(255,255,255,.04)', 'rgba(255,255,255,.25)', 2, 6);
+  const names = ['Bezalel', 'HSLU Lucerne', 'Lightricks', 'AI21 Labs', 'Freelance', '?'];
+  names.forEach((n, i) => {
+    const x = 240 + (i % 3) * 500, y = 340 + Math.floor(i / 3) * 330;
+    s += rect(x, y, 440, 270, 'rgba(255,255,255,.06)', 'rgba(255,255,255,.65)', 3, 10);           // tray
+    if (i < developed) s += hatch(id, x + 40, y + 30, 360, 200, 4); else s += rect(x + 40, y + 30, 360, 200, '#F4EFE6', i === 5 ? BEAM : 'none', 3, 4);
+    s += txt(x + 40, y + 262, n, 26, i === 5 ? BEAM : 'rgba(255,255,255,.75)', { f: 'Bricolage Grotesque', w: 400 });
+  });
+  if (beamY) s += beam(id, [[0, beamY], [1920, beamY]], 6);
+  if (liftOff) s += beam(id, [[1440, 700], [1700, 300], [1920, 120]], 7);
+  return s;
+}
+
+// ---------- HERO 2 · wafer + lens ----------
+const CLEAN = '#1E1A0C', AMBER = 'rgba(255,196,60,.22)';
+function wafer(id, cx, cy, r, dies = 46) {
+  let s = `<clipPath id="${id}w"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>`;
+  s += circ(cx, cy, r, '#3A3426', 'rgba(255,255,255,.8)', 3);
+  let g = ''; for (let x = cx - r; x < cx + r; x += dies) g += ln([[x, cy - r], [x, cy + r]], 'rgba(255,230,160,.35)', 1.5); for (let y = cy - r; y < cy + r; y += dies) g += ln([[cx - r, y], [cx + r, y]], 'rgba(255,230,160,.35)', 1.5);
+  s += `<g clip-path="url(#${id}w)">${g}</g>` + rect(cx - 50, cy + r - 10, 100, 14, CLEAN, 'none', 0);   // flat/notch
+  return s;
+}
+const lens = (x, y, r) => circ(x, y, r, 'rgba(200,240,255,.10)', 'rgba(255,255,255,.95)', 4) + `<path d="M ${x - r * .55} ${y - r * .45} A ${r * .7} ${r * .7} 0 0 1 ${x + r * .1} ${y - r * .75}" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>`;
+const AUD = [['Chip designers', 'My design comes back working, on a date I can plan around.'], ['Module makers', 'This scales past a lab.'], ['Investors', 'TFLN is ready for volume.'], ['European partners', 'An open-access TFLN foundry, in Europe.']];
+function callout(x, y, lx, ly, k, on = true) {
+  return ln([[x, y], [lx, ly]], 'rgba(255,255,255,.5)', 2) + rect(lx, ly - 46, 470, 104, on ? '#fff' : 'rgba(255,255,255,.12)', 'none', 0, 16)
+    + txt(lx + 22, ly - 6, AUD[k][0], 28, on ? '#11141B' : 'rgba(255,255,255,.6)', { f: 'Mona Sans', w: 800, wide: 1 }) + txt(lx + 22, ly + 34, AUD[k][1].length > 34 ? AUD[k][1].slice(0, 33) + '…' : AUD[k][1], 22, on ? '#4B5563' : 'rgba(255,255,255,.45)');
+}
+
+// ---------- HERO 3 · calendar ----------
+const COBALT = '#1D35B8';
+function calendar(id, x, y, w, h, filled, pin, skew = 0, marker = 0) {
+  let s = `<g transform="translate(${x},${y}) rotate(${skew})">` + rect(0, 0, w, h, '#F5F6F8', 'none', 0, 6) + rect(0, 0, w, 120, '#F5F6F8', 'none', 0, 6) + rect(0, 110, w, 12, '#1A2030', 'none', 0)
+    + txt(36, 92, '2027', 84, '#11141B', { f: 'Mona Sans', w: 900, wide: 1 });
+  const cols = 17, rows = 7, cw = (w - 90) / cols, ch = (h - 190) / rows, cs = ['#8FD3FF', '#C9B6FF', '#7FF0CF'];
+  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+    const d = c * 7 + r - 3; const ph = d >= 0 && d < 90 ? Math.floor(d / 30) : -1;
+    s += rect(60 + c * cw + 3, 160 + r * ch + 3, cw - 6, ch - 6, ph >= 0 && ph < filled ? cs[ph] : 'none', 'rgba(17,20,27,.12)', 1, 4);
+  }
+  if (pin || marker) { const c = 9, r = 6, px = 60 + c * cw + cw / 2, py = 160 + r * ch + ch / 2;
+    if (marker) s += `<ellipse cx="${px + cw * .5}" cy="${py - ch * 2}" rx="${cw * 1.3}" ry="${ch * 3}" fill="none" stroke="#E0452E" stroke-width="6" stroke-dasharray="${marker > 1 ? 'none' : '600 2000'}" transform="rotate(-8 ${px} ${py})"/>`;
+    if (pin) s += circ(px, py - ch * 2, 14, '#E0452E', '#7a1d10', 3) + ln([[px, py - ch * 2], [w - 60, -60]], '#E0452E', 3) + rect(w - 340, -110, 330, 60, '#11141B', 'none', 0, 30) + txt(w - 315, -70, 'OFC · LA · DAY 63', 24, '#fff', { f: 'Mona Sans', w: 800, wide: 1 }); }
+  return s + '</g>';
+}
+
+// ---------- HERO 4 · modulator + pull-back ----------
+const LAB = '#0B1020';
+function mzi(id, x, y, w, pulse, big = false) {   // Mach–Zehnder: split into two arms, electrodes on one, recombine
+  const h = big ? 260 : 110, m = y, a = y - h / 2, b = y + h / 2;
+  let s = rect(x, y - h, w, h * 2, 'rgba(255,255,255,.06)', 'rgba(255,255,255,.6)', 3, 10);
+  const wg = [[x, m], [x + w * .18, m], [x + w * .3, a], [x + w * .7, a], [x + w * .82, m], [x + w, m]], wg2 = [[x + w * .18, m], [x + w * .3, b], [x + w * .7, b], [x + w * .82, m]];
+  s += ln(wg, 'rgba(255,255,255,.5)', big ? 26 : 12) + ln(wg2, 'rgba(255,255,255,.5)', big ? 26 : 12);
+  s += rect(x + w * .33, a - (big ? 70 : 34), w * .34, big ? 40 : 18, pulse ? '#FFD166' : 'rgba(255,209,102,.35)', 'none', 0, 4) + rect(x + w * .33, a + (big ? 30 : 16), w * .34, big ? 40 : 18, pulse ? '#FFD166' : 'rgba(255,209,102,.35)', 'none', 0, 4);
+  s += beam(id, wg, big ? 9 : 5) + beam(id, wg2, big ? 9 : 5);
+  return s;
+}
+function world(id) {   // pull-back: the four stations on one beam
+  let s = beam(id, [[60, 860], [420, 700], [820, 760], [1180, 560], [1560, 600], [1880, 380]], 6);
+  const st = [[420, 700, 'darkroom'], [820, 760, 'wafer'], [1180, 560, 'calendar'], [1560, 600, 'bench']];
+  st.forEach(([x, y, n]) => { s += rect(x - 90, y - 70, 180, 110, 'rgba(255,255,255,.06)', 'rgba(255,255,255,.7)', 3, 10) + note(x - 60, y + 90, n); });
+  return s;
+}
+
+// ---------- the sheet ----------
+const HEROES = [
+  { n: 'Hero 1', t: 'The darkroom', at: 'slide 2 · opening · my path', opts: [
+    { k: 'A', t: 'Trays in a row, camera low along the table', p: 'Feels like standing at the bench. The beam (as a safelight) moves tray to tray and each print develops. Long perspective = a path. The last tray is a blank sheet: an open question, not a claim.',
+      f: [
+        [svg(DARK, id => trayRow(id, 0) + head('My path.') + chip('02 · My path'), WARM), '<b>Click 0</b> · six blank prints in their trays'],
+        [svg(DARK, id => trayRow(id, 2, 1) + head('My path.') + chip('02 · My path'), WARM), '<b>Click 1</b> · Bezalel and HSLU develop under the light'],
+        [svg(DARK, id => trayRow(id, 5, 5) + head('My path, so far.') + chip('02 · My path'), WARM), '<b>Click 3</b> · the light reaches the last tray: a blank sheet, still white'],
+      ], pro: ['cinematic, reads as a path', 'prints big up front'], con: ['back prints small over a video call'] },
+    { k: 'B', t: 'Top-down, like a contact sheet', p: 'Camera straight down at six trays. The beam scans across like a scanner bar; prints develop row by row. On the last click, the beam lifts off the table and the camera follows it into the next scene.',
+      f: [
+        [svg(DARK, id => contact(id, 0) + head('My path.', '#fff', 200) + chip('02 · My path'), WARM), '<b>Click 0</b> · six trays, all blank'],
+        [svg(DARK, id => contact(id, 3, 640) + head('My path.', '#fff', 200) + chip('02 · My path'), WARM), '<b>Click 2</b> · the scan bar passes; three prints are up'],
+        [svg(DARK, id => contact(id, 5, 0, true) + head('My path, so far.', '#fff', 200) + chip('02 · My path'), WARM), '<b>Click 3</b> · the last sheet stays white; the beam lifts off into the next scene'],
+      ], pro: ['every print same size: clear on a call', 'easy to build'], con: ['flatter, less "3D"'] },
+  ]},
+  { n: 'Hero 2', t: 'The wafer and the lens', at: 'slide 9 · middle pivot · Lightium from the outside', opts: [
+    { k: 'A', t: 'Wafer front-on, lens hops die to die', p: 'The whole 200 mm wafer is visible. The bubble from slide 1 is the lens; it glides to a die, and a card for that audience pops out beside it. All four cards stay up.',
+      f: [
+        [svg(CLEAN, id => wafer(id, 1100, 600, 360) + lens(1250, 380, 110) + head('It’s trust in', '#fff', 190) + txt(120, 270, 'manufacturing.', 72, BEAM, { f: 'Mona Sans', w: 800, wide: 1 }) + chip('09 · From the outside'), AMBER), '<b>Click 0</b> · the wafer, the lens resting at the edge, the thesis'],
+        [svg(CLEAN, id => wafer(id, 1100, 600, 360) + lens(960, 520, 110) + callout(960, 520, 120, 520, 0) + head('It’s trust in', '#fff', 190) + txt(120, 270, 'manufacturing.', 72, BEAM, { f: 'Mona Sans', w: 800, wide: 1 }) + chip('09 · From the outside'), AMBER), '<b>Click 1</b> · lens on a die → chip designers'],
+        [svg(CLEAN, id => wafer(id, 1100, 600, 360) + lens(1220, 720, 110) + [[960, 520, 120, 520], [1240, 480, 1450, 300], [1000, 760, 120, 820], [1220, 720, 1450, 880]].map(([a, b, c, d], k) => callout(a, b, c, d, k, k === 3)).join('') + chip('09 · From the outside'), AMBER), '<b>Click 4</b> · all four audiences around the wafer'],
+      ], pro: ['one clear picture', 'the bubble callback'], con: ['busy by the last click'] },
+    { k: 'B', t: 'Macro: the lens fills half the screen', p: 'Camera close to the wafer. The lens takes up the left half and magnifies one die; the audience text sits inside the lens. On the right, the four audiences build as a list with the active one lit.',
+      f: [
+        [svg(CLEAN, id => wafer(id, 1500, 700, 700, 90) + lens(620, 560, 400) + txt(620, 545, 'trust in', 64, '#fff', { f: 'Mona Sans', w: 800, wide: 1, a: 'middle' }) + txt(620, 625, 'manufacturing.', 64, BEAM, { f: 'Mona Sans', w: 800, wide: 1, a: 'middle' }) + chip('09 · From the outside'), AMBER), '<b>Click 0</b> · the thesis, magnified'],
+        [svg(CLEAN, id => wafer(id, 1500, 700, 700, 90) + lens(620, 560, 400) + txt(620, 520, 'Chip designers', 52, '#fff', { f: 'Mona Sans', w: 800, wide: 1, a: 'middle' }) + txt(620, 590, 'My design comes back working,', 32, 'rgba(255,255,255,.8)', { a: 'middle' }) + txt(620, 632, 'on a date I can plan around.', 32, 'rgba(255,255,255,.8)', { a: 'middle' }) + AUD.map((a, k) => txt(1180, 300 + k * 70, a[0], 34, k === 0 ? BEAM : 'rgba(255,255,255,.35)', { f: 'Mona Sans', w: 800, wide: 1 })).join('') + chip('09 · From the outside'), AMBER), '<b>Click 1</b> · lens on a die: chip designers'],
+        [svg(CLEAN, id => wafer(id, 1500, 700, 700, 90) + lens(620, 560, 400) + txt(620, 545, 'European partners', 48, '#fff', { f: 'Mona Sans', w: 800, wide: 1, a: 'middle' }) + txt(620, 610, 'An open-access TFLN foundry, in Europe.', 28, 'rgba(255,255,255,.8)', { a: 'middle' }) + AUD.map((a, k) => txt(1180, 300 + k * 70, a[0], 34, k === 3 ? BEAM : '#fff', { f: 'Mona Sans', w: 800, wide: 1 })).join('') + chip('09 · From the outside'), AMBER), '<b>Click 4</b> · the last one; the list is complete'],
+      ], pro: ['huge, readable text', 'feels like looking through glass'], con: ['less of the wafer visible'] },
+  ]},
+  { n: 'Hero 3', t: 'The 2027 calendar', at: 'slide 10 · first 90 days', opts: [
+    { k: 'A', t: 'Hanging on a cobalt wall, front-on', p: 'The calendar we already have, as a paper object with a slight curl and one side light. Phases fill day by day; a red pin goes into OFC with a string to a tag.',
+      f: [
+        [svg(COBALT, id => calendar(id, 120, 300, 1680, 680, 0, false, -.4) + head('Start from what sales needs.', '#fff', 190) + chip('10 · First 90 days')), '<b>Click 0</b> · a blank 2027 on the wall'],
+        [svg(COBALT, id => calendar(id, 120, 300, 1680, 680, 2, false, -.4) + head('Start from what sales needs.', '#fff', 190) + chip('10 · First 90 days')), '<b>Click 2</b> · Listen and Foundations filled'],
+        [svg(COBALT, id => calendar(id, 120, 300, 1680, 680, 3, true, -.4) + head('Start from what sales needs.', '#fff', 190) + chip('10 · First 90 days')), '<b>Click 4</b> · the OFC pin: day 63'],
+      ], pro: ['already half built', 'very clear'], con: ['least "3D" of the four'] },
+    { k: 'B', t: 'On a desk, angled; a marker circles OFC', p: 'Camera looks down at the calendar on a desk at an angle. The phases fill, then a red marker stroke draws itself around OFC: a human gesture on a printed plan.',
+      f: [
+        [svg('#2B2622', id => `<g transform="translate(0,90) skewX(-14) scale(1,.86)">${calendar(id, 420, 340, 1500, 640, 0, false)}</g>` + head('Start from what sales needs.', '#fff', 190) + chip('10 · First 90 days'), 'rgba(255,230,200,.18)'), '<b>Click 0</b> · the calendar on the desk'],
+        [svg('#2B2622', id => `<g transform="translate(0,90) skewX(-14) scale(1,.86)">${calendar(id, 420, 340, 1500, 640, 3, false)}</g>` + head('Start from what sales needs.', '#fff', 190) + chip('10 · First 90 days'), 'rgba(255,230,200,.18)'), '<b>Click 3</b> · all three phases filled'],
+        [svg('#2B2622', id => `<g transform="translate(0,90) skewX(-14) scale(1,.86)">${calendar(id, 420, 340, 1500, 640, 3, false, 0, 2)}</g>` + rect(1440, 250, 360, 64, '#E0452E', 'none', 0, 32) + txt(1470, 294, 'OFC · LA · DAY 63', 26, '#fff', { f: 'Mona Sans', w: 800, wide: 1 }) + head('Start from what sales needs.', '#fff', 190) + chip('10 · First 90 days'), 'rgba(255,230,200,.18)'), '<b>Click 4</b> · a red marker circles OFC'],
+      ], pro: ['more depth and texture', 'the hand-drawn circle is memorable'], con: ['angle makes the dates smaller'] },
+  ]},
+  { n: 'Hero 4', t: 'The modulator, then the pull-back', at: 'slides 11–12 · ending', opts: [
+    { k: 'A', t: 'Lab bench: your explainer next to the real thing', p: 'A monitor plays your After Effects explainer (click → full screen). Next to it, a small Mach–Zehnder modulator: the beam splits into two arms, the electrodes pulse, the light blinks. Last click: the camera rises and shows the whole journey on one beam.',
+      f: [
+        [svg(LAB, id => ln([[0, 820], [1920, 820]], 'rgba(255,255,255,.35)', 3) + rect(160, 330, 860, 480, '#05070E', 'rgba(255,255,255,.7)', 4, 14) + hatch(id, 190, 360, 800, 420, 6) + poly([[560, 520], [560, 620], [650, 570]], '#fff', 'none') + note(190, 860, 'your explainer') + mzi(id, 1180, 640, 600, false) + head('A taste.', '#fff', 190) + chip('11 · A taste'), 'rgba(120,160,255,.14)'), '<b>Click 0</b> · the bench: the monitor and the chip'],
+        [svg(LAB, id => ln([[0, 820], [1920, 820]], 'rgba(255,255,255,.35)', 3) + rect(160, 330, 860, 480, '#05070E', 'rgba(255,255,255,.4)', 4, 14) + mzi(id, 1180, 640, 600, true) + note(1180, 860, 'electrodes pulse → the light blinks on/off') + head('A taste.', '#fff', 190) + chip('11 · A taste'), 'rgba(120,160,255,.14)'), '<b>Click 2</b> · after the film: the modulator pulses'],
+        [svg(LAB, id => world(id) + txt(960, 250, 'Thank you.', 96, '#fff', { f: 'Mona Sans', w: 800, wide: 1, a: 'middle' }) + txt(960, 340, 'Questions?', 64, 'rgba(255,255,255,.55)', { f: 'Mona Sans', w: 800, wide: 1, a: 'middle' }), 'rgba(120,160,255,.14)'), '<b>Click 3</b> · pull back: the whole talk on one beam'],
+      ], pro: ['shows their tech accurately', 'your film is the centrepiece'], con: ['two ideas on one bench'] },
+    { k: 'B', t: 'Inside the chip', p: 'After your explainer plays full screen, the camera flies into the modulator itself: we ride the light as it splits into two arms and passes between the electrodes. The pulses make it blink. Then the camera pulls back out through the chip to the whole world.',
+      f: [
+        [svg(LAB, id => rect(0, 0, W, H, '#05070E', 'none', 0) + hatch(id, 120, 160, 1680, 760, 18) + poly([[880, 450], [880, 630], [1040, 540]], '#fff', 'none') + note(120, 980, 'your explainer, full screen') + chip('11 · A taste'), 'rgba(0,0,0,0)'), '<b>Click 1</b> · your explainer plays full screen'],
+        [svg(LAB, id => mzi(id, -200, 560, 2320, true, true) + note(820, 340, 'electrodes: + / −', '#FFD166') + head('Inside a TFLN modulator.', '#fff', 190) + chip('11 · A taste'), 'rgba(120,160,255,.14)'), '<b>Click 2</b> · inside the chip: the light splits, the electrodes pulse'],
+        [svg(LAB, id => world(id) + txt(960, 250, 'Thank you.', 96, '#fff', { f: 'Mona Sans', w: 800, wide: 1, a: 'middle' }) + txt(960, 340, 'Questions?', 64, 'rgba(255,255,255,.55)', { f: 'Mona Sans', w: 800, wide: 1, a: 'middle' }), 'rgba(120,160,255,.14)'), '<b>Click 3</b> · out through the chip, up to the whole journey'],
+      ], pro: ['the most spectacular', 'teaches the tech in one shot'], con: ['competes with your own explainer'] },
+  ]},
+];
+// ---------- TRANSITIONS ----------
+const PROJ = '#14171F';
+function projSlide(id, n, title, did) {   // a "proper" flat project slide, drawn at 1920×1080
+  return rect(0, 0, W, H, PROJ, 'none', 0) + chip(n) + txt(120, 205, title, 52, '#fff', { f: 'Mona Sans', w: 800, wide: 1 }) + txt(120, 262, did, 30, 'rgba(255,255,255,.6)')
+    + hatch(id, 120, 310, 1680, 680, 16) + poly([[900, 590], [900, 710], [1000, 650]], '#fff', 'none');
+}
+const place = (inner, a, b, c, d, e, f) => `<g transform="matrix(${a} ${b} ${c} ${d} ${e} ${f})">${inner}</g>`;
+function corridor(id) {   // pulled out: the slides are screens standing along the beam
+  let s = beam(id, [[960, 1080], [960, 560]], 8) + ln([[0, 1080], [860, 560]], 'rgba(255,255,255,.18)', 2) + ln([[1920, 1080], [1060, 560]], 'rgba(255,255,255,.18)', 2);
+  s += place(projSlide(id, '04 · Maestro', 'One visual language.', 'Motion system, films, deck, booth'), .32, -.06, 0, .42, 120, 330);
+  s += place(projSlide(id, '05 · Brands from zero', 'Jamba + Ardent', 'Identity, kits, datasheet, deck'), .2, .04, 0, .26, 1130, 440);
+  s += place(projSlide(id, '06 · Craft', 'Notch', 'Art direction'), .1, 0, 0, .13, 1490, 470);
+  return s + note(700, 1030, 'the camera glides along the beam to the next screen', 'rgba(255,255,255,.7)');
+}
+function carousel(id, lift) {
+  let s = `<ellipse cx="960" cy="880" rx="520" ry="120" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.6)" stroke-width="3"/>`;
+  for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, x = 960 + Math.cos(a) * 470, y = 880 + Math.sin(a) * 100; s += rect(x - 14, y - 40, 28, 50, 'rgba(255,255,255,.25)', 'rgba(255,255,255,.5)', 2, 3); }
+  s += place(projSlide(id, '04 · Maestro', 'One visual language.', 'Motion system, films, deck, booth'), .28, -.03 * lift, .02 * lift, .34, 690, 120 - lift * 40);
+  return s + cone(id, [[930, 760], [990, 760], [1500, 0], [400, 0]]) + note(120, 1030, 'the slide lifts out, the carousel turns, the next one drops in', 'rgba(255,255,255,.7)');
+}
+function lensWipe(id) {
+  let s = `<clipPath id="${id}L"><rect x="0" y="0" width="960" height="1080"/></clipPath><clipPath id="${id}R"><rect x="960" y="0" width="960" height="1080"/></clipPath>`;
+  s += `<g clip-path="url(#${id}R)">${projSlide(id, '04 · Maestro', 'One visual language.', 'Motion system, films, deck, booth')}</g>`;
+  s += `<g clip-path="url(#${id}L)">${projSlide(id, '05 · Brands from zero', 'Jamba + Ardent', 'Identity, kits, datasheet, deck')}</g>`;
+  return s + lens(960, 560, 330) + note(120, 1050, 'the bubble rolls across; the next slide is behind it', 'rgba(255,255,255,.75)');
+}
+HEROES.unshift({ n: 'Transitions', t: '3D between slides, flat for the work', at: 'how every slide change could feel', opts: [
+  { k: 'A', t: 'Screens along the beam', p: 'The project slides are screens standing along the beam in the same world as the heroes. The camera pulls out of one, glides, pushes into the next. When it arrives, the screen is just the flat slide: nothing moves on top of the work.',
+    f: [[svg(PROJ, id => projSlide(id, '04 · Maestro', 'One visual language.', 'Motion system, films, deck, booth')), '<b>On a project</b> · flat, proper slide'],
+        [svg('#0B0E16', id => corridor(id), 'rgba(120,160,255,.10)'), '<b>Transition (~1.3 s)</b> · pull out, glide along the beam'],
+        [svg(PROJ, id => projSlide(id, '05 · Brands from zero', 'Jamba + Ardent', 'Identity, kits, datasheet, deck')), '<b>Arrive</b> · the next screen becomes the slide']],
+    pro: ['one continuous world', 'the projects stay clean'], con: ['most to build', 'lots of travel over a call'] },
+  { k: 'B', t: 'The slide carousel', p: 'Each slide is a physical slide in a projector carousel, another light object. The current slide lifts out, the carousel clicks round, the next one drops in and its projection fills the screen. One repeating, slightly nostalgic gesture.',
+    f: [[svg(PROJ, id => projSlide(id, '04 · Maestro', 'One visual language.', 'Motion system, films, deck, booth')), '<b>On a project</b> · the projection, flat'],
+        [svg('#0E0B08', id => carousel(id, 1), 'rgba(255,200,140,.12)'), '<b>Transition (~1.2 s)</b> · slide lifts, carousel turns'],
+        [svg(PROJ, id => projSlide(id, '05 · Brands from zero', 'Jamba + Ardent', 'Identity, kits, datasheet, deck')), '<b>Arrive</b> · next slide projected']],
+    pro: ['playful, memorable', 'same gesture every time'], con: ['could feel retro', 'less tied to the heroes'] },
+  { k: 'C', t: 'The lens wipe', p: 'The glass bubble from slide 1 rolls across the screen. Through it you see the next slide, refracted; behind it, the new slide stays. One shader, works between any two slides (flat or 3D), and keeps your bubble as the thread.',
+    f: [[svg(PROJ, id => projSlide(id, '04 · Maestro', 'One visual language.', 'Motion system, films, deck, booth')), '<b>On a project</b> · flat slide'],
+        [svg(PROJ, id => lensWipe(id)), '<b>Transition (~0.9 s)</b> · the bubble rolls across'],
+        [svg(PROJ, id => projSlide(id, '05 · Brands from zero', 'Jamba + Ardent', 'Identity, kits, datasheet, deck')), '<b>Arrive</b> · next slide']],
+    pro: ['cheapest', 'most "you"', 'quick between projects'], con: ['less spatial than A'] },
+]});
+document.getElementById('out').innerHTML = HEROES.map((h) => `<section class="hero"><h2>${h.n} · ${h.t} <small>${h.at}</small></h2>${h.opts.map((o) => `
+  <div class="opt"><h3><b>${o.k}</b>${o.t}</h3><p>${o.p}</p>
+    <div class="frames">${o.f.map(([s, c]) => `<figure>${s}<figcaption>${c}</figcaption></figure>`).join('')}</div>
+    <div class="verdict">${o.pro.map((x) => `<span>${x}</span>`).join('')}${o.con.map((x) => `<span class="c">${x}</span>`).join('')}</div>
+  </div>`).join('')}</section>`).join('');
+</script>
+</body>
+</html>
