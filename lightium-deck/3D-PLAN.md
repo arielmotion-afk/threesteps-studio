@@ -171,7 +171,7 @@ What I did, in one line.
 - **1 Dec:** keeps from the fiber sheet: B chaos → order (wafer), C light paths (transitions), D signal → tunnel (close).
 - **1 Dec:** light project slides in the middle (cream / light blue); colour rules in 7b.
 - **1 Dec:** transitions = three moves: bloom (dark → light), light path (between light slides), shrink (light → dark).
-- **Open:** slide 10 light or dark (storyboard recommends light).
+- **1 Dec:** slide 10 is light and not a calendar (options in `drafts/pass2.html`).
 
 ## 7b. Colour rules (decided 1 Dec)
 
