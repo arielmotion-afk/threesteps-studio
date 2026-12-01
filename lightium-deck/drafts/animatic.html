@@ -1,0 +1,129 @@
+<title>Deck animatic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday review tool, playful
+   IDEA a film animatic: the deck as moving sketches with its real transitions
+   PICTURE one 16:9 canvas, full width, playing the whole deck
+   COLOUR ink stage, the deck's own cream / light blue / yellow / violet / red
+   TYPE system sans
+   LAYOUT canvas on top, scene strip + controls below; same on phone (landscape helps) */
+:root{color-scheme:light dark;--bg:light-dark(#F3EEE4,#0A0D14);--ink:light-dark(#0A0D14,#F3EEE4);--muted:light-dark(#5B6170,#A3A9B6);--card:light-dark(#fff,#141824)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:clamp(16px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 14px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0A0D14;cursor:pointer}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.bar{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+button{font:600 15px system-ui;border:0;border-radius:99px;padding:10px 16px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+button.main{background:#FFC93C;color:#0A0D14}
+.now{font-weight:700}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin-top:12px}
+.strip button{font:500 12px system-ui;padding:8px 6px;border-radius:10px;min-height:40px;text-align:left}
+.strip button.on{outline:2px solid #FFC93C}
+</style>
+<div class="wrap">
+  <h1>Deck animatic</h1>
+  <p class="lead">The whole deck as moving sketches, with the planned transitions. Tap the picture to pause; tap a scene to jump.</p>
+  <div class="stage" id="stage"><canvas id="cv"></canvas></div>
+  <div class="bar"><button id="prev">‹ Scene</button><button class="main" id="play">Pause</button><button id="next">Scene ›</button><span class="now" id="now"></span></div>
+  <div class="strip" id="strip"></div>
+</div>
+<script>
+{
+const INK = '#0A0D14', CREAM = '#F3EEE4', BLUE = '#DDE8F5', Y = '#FFC93C', V = '#6E4BFF', R = '#F2333C';
+const cv = document.getElementById('cv'), x = cv.getContext('2d');
+let W = 1600, H = 900;
+const OC = Object.assign(document.createElement('canvas'), { width: 1600, height: 900 });   // layer for the word
+const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * d; cv.height = r.height * d; x.setTransform(cv.width / 1600, 0, 0, cv.height / 900, 0, 0); };
+const ro = new ResizeObserver(fit); ro.observe(cv);
+const ease = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, cl = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t;
+let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const STARS = (() => { seed = 7; return [...Array(220)].map(() => [rnd() * W, rnd() * H, rnd() * 1.8 + .3, .15 + rnd() * .5]); })();
+// ---------- drawing kit ----------
+const bg = (c) => { x.fillStyle = c; x.fillRect(0, 0, W, H); };
+const rr = (X, Y2, w, h, r, c) => { x.fillStyle = c; x.beginPath(); x.roundRect(X, Y2, w, h, r); x.fill(); };
+const dot = (X, Y2, r, c, a = 1) => { x.globalAlpha = a; x.fillStyle = c; x.beginPath(); x.arc(X, Y2, r, 0, 7); x.fill(); x.globalAlpha = 1; };
+const glow = (X, Y2, r, c) => { const g = x.createRadialGradient(X, Y2, 0, X, Y2, r); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(X - r, Y2 - r, r * 2, r * 2); };
+const space = (a = 1) => { bg(INK); STARS.forEach(([X, Y2, r, o]) => dot(X, Y2, r, '#fff', o * a)); };
+const chip = (n, dark) => { rr(70, 56, 150, 40, 20, dark ? '#fff' : INK); x.fillStyle = dark ? INK : '#fff'; x.font = '700 20px system-ui'; x.fillText(n, 92, 83); };
+const head = (w = 600) => { rr(70, 130, w, 46, 18, INK); rr(70, 196, w * .6, 18, 9, 'rgba(10,13,20,.4)'); };
+const media = (X, Y2, w, h, t, c = 'rgba(10,13,20,.10)') => { rr(X, Y2, w, h, 16, c); x.save(); x.beginPath(); x.roundRect(X, Y2, w, h, 16); x.clip(); x.strokeStyle = 'rgba(10,13,20,.07)'; x.lineWidth = 8;
+  for (let i = -20; i < 40; i++) { x.beginPath(); x.moveTo(X + i * 40 + (t * 60) % 40, Y2); x.lineTo(X + i * 40 - h + (t * 60) % 40, Y2 + h); x.stroke(); } x.restore();
+  x.fillStyle = 'rgba(10,13,20,.45)'; x.beginPath(); x.moveTo(X + w / 2 - 20, Y2 + h / 2 - 28); x.lineTo(X + w / 2 - 20, Y2 + h / 2 + 28); x.lineTo(X + w / 2 + 28, Y2 + h / 2); x.fill(); };
+const film = (t, calm) => { for (let k = 0; k < 18; k++) { const c = ['#ff6ad5', '#ffd166', '#6ad1ff', '#a98bff', '#7df0c8'][k % 5]; x.strokeStyle = c; x.globalAlpha = .55; x.lineWidth = lerp(46, 26, calm);
+  x.beginPath(); for (let X = -20; X <= W + 20; X += 20) { const Yb = 40 + k * 52 + Math.sin(X / 140 + t * 1.3 + k) * lerp(60, 6, calm) + Math.sin(X / 60 - t * 2 + k * 2) * lerp(18, 0, calm); X === -20 ? x.moveTo(X, Yb) : x.lineTo(X, Yb); } x.stroke(); } x.globalAlpha = 1; };
+// ---------- scenes: [label, seconds, draw(p, t)], p = 0..1 progress, t = seconds in scene ----------
+const lightSlide = (n, bgc, t, layout) => { bg(bgc); chip(n, false); head();
+  if (layout === 'full') { rr(70, 236, 220, 44, 22, Y); media(70, 310, 1460, 520, t); }
+  if (layout === 'lesson') { media(70, 250, 940, 580, t); rr(1060, 600, 470, 230, 16, '#fff'); rr(1060, 600, 16, 230, 8, R); rr(1100, 650, 300, 20, 10, INK); rr(1100, 700, 360, 14, 7, 'rgba(10,13,20,.35)'); }
+  if (layout === 'two') { media(70, 260, 710, 520, t); media(820, 260, 710, 520, t + .5); rr(820, 800, 240, 44, 22, Y); } };
+const bloom = (p, to) => { space(1 - p); const r = lerp(10, 1900, ease(p)); glow(800, 450, r * .6, Y); dot(800, 450, r, to, cl(p * 1.4)); };
+const shrink = (p, from) => { space(cl(p * 2)); const r = lerp(1900, 8, ease(p)); dot(800, 450, r, from); if (p > .7) dot(800, 450, 8, Y); };
+const streak = (p, from, to) => { const k = ease(p); bg(lerp(0, 1, k) > .5 ? to : from); x.strokeStyle = 'rgba(10,13,20,.10)'; x.lineWidth = 2;
+  for (let i = -10; i < 30; i++) { x.beginPath(); x.moveTo(i * 120 - 400, 0); x.lineTo(i * 120 + 300, H); x.stroke(); x.beginPath(); x.moveTo(i * 120 - 400, H); x.lineTo(i * 120 + 300, 0); x.stroke(); }
+  x.strokeStyle = Y; x.lineWidth = 16; x.lineCap = 'round'; x.beginPath(); x.moveTo(lerp(-200, 900, k), 650); x.lineTo(lerp(200, 1800, k), lerp(650, 250, k)); x.stroke(); };
+const SCENES = [
+  ['1 Title', 3.2, (p, t) => { bg(BLUE); rr(320, 360, 960, 130, 26, INK); rr(520, 520, 560, 50, 20, INK);
+    [[1150, 320, 170, Y], [420, 650, 80, V], [1300, 640, 45, R]].forEach(([X, Y2, r, c], i) => { const yy = Y2 + Math.sin(t * 1.2 + i) * 14; dot(X, yy, r, 'rgba(255,255,255,.35)'); x.strokeStyle = c; x.lineWidth = 6; x.beginPath(); x.arc(X, yy, r, 0, 7); x.stroke(); }); }],
+  ['Into the bubble', 1.6, (p, t) => { bg(BLUE); rr(320, 360, 960, 130, 26, INK); const r = lerp(170, 2200, ease(p)); x.save(); x.beginPath(); x.arc(lerp(1150, 800, p), lerp(320, 450, p), r, 0, 7); x.clip(); bg(INK); film(t, 0); x.restore(); }],
+  ['Thin film', 2.6, (p, t) => { bg(INK); film(t, ease(cl(p * 1.4))); }],
+  ['One point of light', 1.6, (p, t) => { bg(INK); x.globalAlpha = 1 - cl(p * 2); film(t, 1); x.globalAlpha = 1; space(cl(p * 2 - .4)); glow(800, 450, 60, 'rgba(255,201,60,.8)'); dot(800, 450, 7, '#fff'); }],
+  ['2 My path', 5, (p, t) => { space(); chip('2 Path', true); const turn = ease(cl(p / .35)), spool = ease(cl((p - .45) / .5)), N = 260;
+    for (let i = 0; i < N; i++) { const u = i / N, a = u * Math.PI * 9, k = cl((spool * 1.3 - u) * 3), xs = 180 + u * 1240, ys = 450 + Math.sin(a + t) * 150 * (1 - k), xe = 800 + Math.cos(a + t) * (40 + u * 300) * 1.3, ye = 450 + Math.sin(a + t) * (40 + u * 300);
+      dot(lerp(xe, xs, turn), lerp(ye, ys, turn), k > .95 ? 2.8 : 2.2, k > .95 ? Y : '#fff', k > .95 ? .95 : .45); }
+    for (let i = 0; i < 5; i++) { const u = (i + .5) / 5, a = u * Math.PI * 9, k = cl((spool * 1.3 - u) * 3), xs = 180 + u * 1240, ys = 450 + Math.sin(a + t) * 150 * (1 - k), xe = 800 + Math.cos(a + t) * (40 + u * 300) * 1.3, ye = 450 + Math.sin(a + t) * (40 + u * 300);
+      const X = lerp(xe, xs, turn), Y2 = lerp(ye, ys, turn); glow(X, Y2, 34, 'rgba(255,201,60,.55)'); dot(X, Y2, 7, '#fff'); if (k > .95) rr(X - 50, Y2 + 30, 100, 14, 7, 'rgba(255,255,255,.6)'); } }],
+  ['Bloom', 1.3, (p) => bloom(p, CREAM)],
+  ['3 Lightricks', 2.4, (p, t) => lightSlide('3', CREAM, t, 'full')],
+  ['Light path', 1, (p) => streak(p, CREAM, BLUE)],
+  ['4 Maestro', 2.4, (p, t) => lightSlide('4', BLUE, t, 'lesson')],
+  ['Light path', 1, (p) => streak(p, BLUE, CREAM)],
+  ['5 Brands', 2.4, (p, t) => lightSlide('5', CREAM, t, 'two')],
+  ['Shrink', 1.2, (p) => shrink(p, CREAM)],
+  ['6 Craft', 3, (p, t) => { space(); const o = OC.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H);
+    const sc = 1 + Math.pow(cl((p - .55) / .45), 3) * 40; o.translate(1050, 470); o.scale(sc, sc); o.translate(-1050, -470); o.font = '900 330px system-ui'; o.textAlign = 'center'; o.fillStyle = '#fff'; o.fillText('CRAFT.', 800, 570);
+    o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 13; i++) { o.fillStyle = [Y, '#ff8a65', '#6ad1ff', '#a98bff'][(i + Math.floor(t * 2)) % 4]; o.fillRect(i * 140 - (t * 200) % 140, 0, 140, H); }
+    x.drawImage(OC, 0, 0, W, H); chip('6 Craft', true); }],
+  ['Bloom', 1.3, (p) => bloom(p, BLUE)],
+  ['7 Systems', 2.4, (p, t) => lightSlide('7', BLUE, t, 'full')],
+  ['Light path', 1, (p) => streak(p, BLUE, CREAM)],
+  ['8 How I work', 3, (p, t) => { bg(CREAM); chip('8', false); head(); [0, 1, 2].forEach(i => rr(70 + i * 490, 260, 450, 280, 18, '#fff'));
+    for (let i = 0; i < 10; i++) { const d = i < 7 ? cl((p - i * .05) * 4) : cl((p - .6 - (i - 7) * .1) * 5); rr(70 + i * 146, lerp(-120, 600, ease(d)), 132, 90, 12, i < 7 ? 'rgba(10,13,20,.18)' : Y); } }],
+  ['Shrink', 1.2, (p) => shrink(p, CREAM)],
+  ['9 From the outside', 3.6, (p, t) => { space(); chip('9', true); dot(1020, 470, 350, 'rgba(110,75,255,.18)'); dot(1020, 470, 330, '#161A28'); x.strokeStyle = V; x.lineWidth = 6; x.beginPath(); x.arc(1020, 470, 330, 0, 7); x.stroke();
+    x.save(); x.beginPath(); x.arc(1020, 470, 328, 0, 7); x.clip(); x.strokeStyle = 'rgba(160,150,255,.25)'; x.lineWidth = 2; for (let i = 0; i < 14; i++) { x.strokeRect(690 + i * 50, 140, 50, 660); x.strokeRect(690, 140 + i * 50, 700, 50); } x.restore();
+    const D = [[900, 360], [1150, 420], [960, 600], [1180, 640]], k = Math.min(3, Math.floor(p * 4)), f = (p * 4) % 1, a = D[Math.max(0, k - 1)], b = D[k], q = ease(cl(f * 2)), lx = k ? lerp(a[0], b[0], q) : b[0], ly = k ? lerp(a[1], b[1], q) : b[1];
+    dot(lx, ly, 110, 'rgba(255,255,255,.08)'); x.strokeStyle = '#fff'; x.lineWidth = 4; x.beginPath(); x.arc(lx, ly, 110, 0, 7); x.stroke();
+    for (let i = 0; i <= k; i++) rr(70, 230 + i * 140, 430, 110, 14, i === k ? '#fff' : 'rgba(255,255,255,.12)'); }],
+  ['Bloom', 1.3, (p) => bloom(p, BLUE)],
+  ['10 First 90 days', 2.8, (p, t) => { bg(BLUE); chip('10', false); head(); [['#F3EEE4', 700], ['#FFE9A8', 590], [Y, 480]].forEach(([c, y0], i) => { const d = ease(cl((p - i * .22) * 3)); const yy = lerp(y0 - 400, y0, d); x.globalAlpha = d;
+    x.fillStyle = c; x.beginPath(); x.moveTo(260, yy); x.lineTo(960, yy); x.lineTo(1160, yy - 90); x.lineTo(460, yy - 90); x.fill(); x.globalAlpha = 1; }); if (p > .8) rr(1200, 300, 210, 46, 23, R); }],
+  ['Shrink', 1.2, (p) => shrink(p, BLUE)],
+  ['11 A taste', 3.4, (p, t) => { space(); chip('11', true); const pull = ease(cl((p - .35) / .3)); rr(lerp(70, 110, pull), lerp(130, 230, pull), lerp(1460, 720, pull), lerp(700, 405, pull), 16, 'rgba(255,255,255,.08)');
+    if (pull > .9) { const on = Math.sin(t * 10) > 0, m = 430, X0 = 1080, w = 340; x.strokeStyle = Y; x.lineWidth = 7; x.beginPath(); x.moveTo(X0 - 160, m); x.lineTo(X0 + w * .18, m); x.lineTo(X0 + w * .3, m - 60); x.lineTo(X0 + w * .7, m - 60); x.lineTo(X0 + w * .82, m); x.lineTo(X0 + w, m);
+      x.moveTo(X0 + w * .18, m); x.lineTo(X0 + w * .3, m + 60); x.lineTo(X0 + w * .7, m + 60); x.lineTo(X0 + w * .82, m); x.stroke(); rr(X0 + w * .33, m - 94, w * .34, 18, 4, on ? V : 'rgba(110,75,255,.35)'); rr(X0 + w * .33, m - 44, w * .34, 18, 4, on ? V : 'rgba(110,75,255,.35)');
+      if (on) { x.beginPath(); x.moveTo(X0 + w, m); x.lineTo(X0 + w + 160, m); x.stroke(); } } }],
+  ['12 Close', 4, (p, t) => { space(1 - p * .5); const tw = ease(cl((p - .3) / .5));
+    for (let i = 0; i < 64; i++) for (let j = -14; j <= 14; j++) { const u = i / 64, amp = (280 * Math.abs(Math.sin(u * Math.PI * 2.2)) * Math.sin(u * Math.PI) + 18) / 14, X = 150 + u * 1300, Yb = 450 + j * amp;
+      const ang = Math.atan2(Yb - 450, X - 800) + tw * 4, rad = Math.hypot(X - 800, Yb - 450) * (1 - tw * .97); dot(800 + Math.cos(ang) * rad, 450 + Math.sin(ang) * rad * .8, 2.2, '#fff', .25 + .6 * (1 - Math.abs(j) / 14)); }
+    if (p > .75) { glow(800, 450, 60, 'rgba(255,201,60,.8)'); dot(800, 450, 8, '#fff'); rr(980, 400, 420, 60, 18, 'rgba(255,255,255,.9)'); } }],
+];
+// ---------- player ----------
+let i = 0, t = 0, playing = true, last = performance.now();
+const strip = document.getElementById('strip'), now = document.getElementById('now');
+strip.innerHTML = SCENES.map((s, k) => `<button data-k="${k}">${s[0]}</button>`).join('');
+const go = (k) => { i = (k + SCENES.length) % SCENES.length; t = 0; strip.querySelectorAll('button').forEach((b, n) => b.classList.toggle('on', n === i)); now.textContent = SCENES[i][0]; };
+strip.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.k); });
+document.getElementById('prev').onclick = () => go(i - 1); document.getElementById('next').onclick = () => go(i + 1);
+const toggle = () => { playing = !playing; document.getElementById('play').textContent = playing ? 'Pause' : 'Play'; };
+document.getElementById('play').onclick = toggle; document.getElementById('stage').onclick = toggle;
+addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === ' ') { e.preventDefault(); toggle(); } });
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(n) { requestAnimationFrame(frame); const dt = Math.min(.05, (n - last) / 1000); last = n; if (playing) { t += dt; if (t > SCENES[i][1]) go(i + 1); }
+  const [, d, draw] = SCENES[i]; x.save(); draw(still ? 1 : cl(t / d), still ? d : t); x.restore(); }
+go(0); requestAnimationFrame(frame);
+}
+</script>
