@@ -26,7 +26,7 @@ export const TIME = { transition: 1.3, build: .8, flight: 1.8 };   // seconds; k
 export const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
 // ------------------------------------------------------------------ stage
-export async function createStage(canvas, { background = PALETTE.ink, fov = 40, bloom = { strength: .85, radius: .55, threshold: .12 } } = {}) {
+export async function createStage(canvas, { background = PALETTE.ink, fov = 40, bloom = { strength: .7, radius: .5, threshold: .2 } } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
   renderer.toneMapping = THREE.NeutralToneMapping;   // keeps hues true (the film colours, the yellow)
@@ -74,8 +74,9 @@ const NOISE_GLSL = /* glsl */`
   float fbm3(vec3 p){ float s = 0., a = .5; for (int k = 0; k < 4; k++){ s += a*n3(p); p = p*2.03 + 7.; a *= .5; } return s; }`;
 // round soft point sprite, sized in world units
 const POINT_VS = /* glsl */`
-  attribute float aSize; attribute float aPhase; uniform float uTime, uPx; varying float vA;
-  void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv;
+  attribute float aSize; attribute float aPhase; uniform float uTime, uPx, uSway; varying float vA;
+  void main(){ vec3 p = position; p.x += sin(p.y * .04 + uTime * .25) * uSway; p.y += sin(p.x * .03 + uTime * .2) * uSway * .6;   // a slow current
+    vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
     gl_PointSize = aSize * uPx * 300. / max(.1, -mv.z); vA = .55 + .45 * sin(uTime * 1.3 + aPhase); }`;
 const pxRatio = () => Math.min(devicePixelRatio || 1, 1.75);
 
@@ -86,10 +87,10 @@ export function starfield({ count = 3500, inner = 60, outer = 170, glints = 34, 
     for (let i = 0; i < n; i++) { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = inner + rnd() * (outer - inner), q = Math.sqrt(1 - u * u);
       pos.set([Math.cos(a) * q * r, u * r, Math.sin(a) * q * r], i * 3); size[i] = sizeA + rnd() * sizeB; ph[i] = rnd() * 6.28; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aSize', new THREE.BufferAttribute(size, 1)); g.setAttribute('aPhase', new THREE.BufferAttribute(ph, 1)); return g; };
-  const uniforms = { uTime: { value: 0 }, uPx: { value: pxRatio() } };
+  const uniforms = { uTime: { value: 0 }, uPx: { value: pxRatio() }, uSway: { value: 1.6 } };
   const dots = new THREE.Points(make(count, .12, .35), new THREE.ShaderMaterial({ uniforms, vertexShader: POINT_VS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     fragmentShader: `varying float vA; void main(){ vec2 c = gl_PointCoord - .5; float d = length(c); gl_FragColor = vec4(vec3(.92, .95, 1.), smoothstep(.5, .0, d) * vA * .9); }` }));
-  const flares = new THREE.Points(make(glints, 2.2, 2.4), new THREE.ShaderMaterial({ uniforms, vertexShader: POINT_VS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  const flares = new THREE.Points(make(glints, 1.1, 1.2), new THREE.ShaderMaterial({ uniforms, vertexShader: POINT_VS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     fragmentShader: `varying float vA; void main(){ vec2 c = (gl_PointCoord - .5) * 2.; float core = exp(-dot(c, c) * 60.);
       float cross = exp(-abs(c.x) * 4.) * exp(-abs(c.y) * 90.) + exp(-abs(c.y) * 3.) * exp(-abs(c.x) * 90.);
       gl_FragColor = vec4(vec3(.86, .92, 1.), (core + cross * .8) * vA); }` }));
@@ -212,7 +213,7 @@ export function helix({ count = 900, length = 12, radius = 1.5, turns = 4.5, cha
   const starTex = glowTexture('#FFC93C');
   for (let c = 0; c < chapters; c++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, color: '#fff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.scale.setScalar(.75); group.add(s); stars.push(s); }
   const at = (u, t, spool) => { const a = u * turns * Math.PI * 2 + t * .6, k = clamp01((spool * 1.3 - u) * 3); return [new THREE.Vector3(-length / 2 + u * length, Math.sin(a) * radius * (1 - k), Math.cos(a) * radius * (1 - k)), k]; };
-  return { object: group, stars, at, uniforms, fade: (a) => { uniforms.uAlpha.value = a; stars.forEach((s) => (s.material.opacity = a)); }, update: (t, spool) => { uniforms.uTime.value = t; uniforms.uSpool.value = spool; stars.forEach((s, c) => { const [p, k] = at((c + .5) / chapters, t, spool); s.position.copy(p); s.scale.setScalar(.6 + k * .35); }); } };
+  return { object: group, stars, at, uniforms, fade: (a) => { uniforms.uAlpha.value = a; stars.forEach((s) => (s.material.opacity = a)); }, update: (t, spool) => { uniforms.uTime.value = t; uniforms.uSpool.value = spool; stars.forEach((s, c) => { const [p, k] = at((c + .5) / chapters, t, spool); s.position.copy(p); s.scale.setScalar(.4 + k * .22); }); } };
 }
 
 // ------------------------------------------------------------------ the work as tiny type: waveform → tunnel (refs 1 + 2)
@@ -308,6 +309,48 @@ export function lightRay({ body = 56000, tail = 7000, span = 4.2, chord = 3.8, s
       void main(){ vec2 c = gl_PointCoord - .5; float d = length(c); gl_FragColor = vec4(vC, smoothstep(.5, .0, d) * vAl); }` }));
   const group = new THREE.Group(); group.add(pts);
   return { object: group, uniforms, update: (t) => { uniforms.uTime.value = t; } };
+}
+
+// ------------------------------------------------------------------ the underwater layer: space that moves like the deep sea
+// coral: branching forms of light that breathe (a slow inhale/exhale), sway in a current and pulse at their tips
+export function coral({ branches = 26, perBranch = 360, height = 3.2, spread = 1.6, tint = '#7FC8FF', tip = PALETTE.yellow, seed = 5 } = {}) {
+  const rnd = seeded(seed), n = branches * perBranch, pos = new Float32Array(n * 3), aH = new Float32Array(n), aBr = new Float32Array(n), aR = new Float32Array(n);
+  for (let b = 0; b < branches; b++) {
+    // each branch: a soft curve from the base, leaning outward, with one or two bends
+    const ang = rnd() * Math.PI * 2, lean = .25 + rnd() * .75, h = height * (.45 + rnd() * .55), bend = (rnd() - .5) * 1.2, ph = rnd();
+    for (let i = 0; i < perBranch; i++) { const k = b * perBranch + i, u = i / (perBranch - 1);
+      const r = spread * lean * Math.pow(u, 1.3) + Math.sin(u * 3.1 + bend * 3) * .18 * u, a = ang + bend * u;
+      pos.set([Math.cos(a) * r + (rnd() - .5) * .04, u * h, Math.sin(a) * r + (rnd() - .5) * .04], k * 3); aH[k] = u; aBr[k] = ph; aR[k] = rnd(); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aH', new THREE.BufferAttribute(aH, 1)); g.setAttribute('aBr', new THREE.BufferAttribute(aBr, 1)); g.setAttribute('aR', new THREE.BufferAttribute(aR, 1));
+  const uniforms = { uTime: { value: 0 }, uPx: { value: pxRatio() }, uBreath: { value: 1 }, uC: { value: col(tint) }, uTip: { value: col(tip) }, uH: { value: height } };
+  const pts = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */`attribute float aH, aBr, aR; uniform float uTime, uPx, uBreath, uH; varying float vT, vA;
+      void main(){ float br = .5 + .5 * sin(uTime * .55 + aBr * .6);                       // the breath: ~11 s in and out
+        vec3 p = position; float h = aH;
+        p.xz *= 1. + (br - .5) * .22 * uBreath * h;                                          // inhale: the branches open
+        p.y *= 1. + (br - .5) * .06 * uBreath;
+        p.x += sin(uTime * .45 + aBr * 6.28 + h * 1.6) * pow(h, 1.6) * .32;                  // the current
+        p.z += cos(uTime * .38 + aBr * 6.28 + h * 1.3) * pow(h, 1.6) * .22;
+        vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
+        float tip = smoothstep(.88, 1., h); vT = tip;
+        gl_PointSize = (.03 + tip * .09 + step(.992, aR) * .05) * uPx * 300. / max(.1, -mv.z);
+        vA = (.12 + .35 * h + tip * (.6 + .6 * br)) * (.8 + .2 * sin(uTime * 2. + aR * 30.)); }`,
+    fragmentShader: /* glsl */`uniform vec3 uC, uTip; varying float vT, vA; void main(){ vec2 c = gl_PointCoord - .5; gl_FragColor = vec4(mix(uC, uTip, vT), smoothstep(.5, 0., length(c)) * vA); }` }));
+  return { object: pts, uniforms, update: (t) => { uniforms.uTime.value = t; } };
+}
+// marine snow: slow, buoyant particles drifting up, wobbling as they go
+export function marineSnow({ count = 1400, box = [34, 20, 20], rise = .12, seed = 9 } = {}) {
+  const rnd = seeded(seed), pos = new Float32Array(count * 3), size = new Float32Array(count), ph = new Float32Array(count);
+  for (let i = 0; i < count; i++) { pos.set([(rnd() - .5) * box[0], (rnd() - .5) * box[1], (rnd() - .5) * box[2]], i * 3); size[i] = .035 + rnd() * rnd() * .12; ph[i] = rnd() * 6.28; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aSize', new THREE.BufferAttribute(size, 1)); g.setAttribute('aPhase', new THREE.BufferAttribute(ph, 1));
+  const uniforms = { uTime: { value: 0 }, uPx: { value: pxRatio() }, uBox: { value: new THREE.Vector3(...box) }, uRise: { value: rise } };
+  const pts = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float aSize, aPhase; uniform float uTime, uPx, uRise; uniform vec3 uBox; varying float vA;
+      void main(){ vec3 p = position; p.y += uTime * uRise * (.5 + fract(aPhase)); p.x += sin(uTime * .5 + aPhase * 3.) * .35; p.z += cos(uTime * .4 + aPhase * 2.) * .25;
+        p = mod(p + uBox * .5, uBox) - uBox * .5; vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
+        gl_PointSize = aSize * uPx * 300. / max(.1, -mv.z); vA = .35 + .25 * sin(uTime + aPhase); }`,
+    fragmentShader: `varying float vA; void main(){ vec2 c = gl_PointCoord - .5; gl_FragColor = vec4(vec3(.8, .9, 1.), smoothstep(.5, 0., length(c)) * vA); }` }));
+  return { object: pts, update: (t) => { uniforms.uTime.value = t; } };
 }
 
 // ------------------------------------------------------------------ helpers
