@@ -167,6 +167,14 @@ What I did, in one line.
 
 The scope is frozen at what's listed here. Anything new replaces something on this list or waits until after the 16th.
 
+**Working rules (agreed 1 Dec)**
+- **This week (1–7 Dec) is design only:** wireframes and style frames, not builds.
+- **Visual checks are low-res, one per round.**
+- **Copy is parked.** Any copy note this week gets logged below, not acted on; one copy session next week on a cheaper model handles all of it.
+
+**Copy notes parked for the copy session**
+- Make "I'd love the next one to be taken in Zürich" and "If you hired me…" more matter-of-fact; no groveling, no assuming the job.
+
 **Sessions (one focused session each, in this order)**
 
 | # | When | Session | Size | Done when |
