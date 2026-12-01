@@ -51,19 +51,21 @@ button.main{background:#FFC93C;color:#0A0D14}
 <script type="module">
 import * as THREE from 'three';
 import * as S from './space.js';
-const st = await S.createStage(document.getElementById('cv'), { bloom: { strength: .9, radius: .6, threshold: .1 } });
+const st = await S.createStage(document.getElementById('cv'), { bloom: { strength: .75, radius: .5, threshold: .2 } });
 const { scene, camera } = st;
 const V = (...a) => new THREE.Vector3(...a);
 
 // ------------------------------------------------ the world
 const stars = S.starfield(); scene.add(stars.object);
-const streams = S.streams({ count: 700 }); scene.add(streams.object);
+const snow = S.marineSnow(); scene.add(snow.object);
+const corals = [[-6, -5.8, -9, 1.0, '#7FC8FF', 5], [6.5, -6, -11, 1.2, '#9C8BFF', 8], [-1, -6.6, -18, 1.5, '#7FC8FF', 12]].map(([x, y, z, s, c, sd]) => { const k = S.coral({ tint: c, seed: sd }); k.object.position.set(x, y, z); k.object.scale.setScalar(s); scene.add(k.object); return k; });
 const pointGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: S.glowTexture('#FFC93C'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
 const pointCore = new THREE.Sprite(new THREE.SpriteMaterial({ map: S.glowTexture('#FFFFFF'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-pointGlow.scale.setScalar(1.6); pointCore.scale.setScalar(.35); scene.add(pointGlow, pointCore);
+pointGlow.scale.setScalar(.9); pointCore.scale.setScalar(.22); scene.add(pointGlow, pointCore);
 const ray = S.lightRay(); ray.uniforms.uForm.value = 0; scene.add(ray.object);
 const PATH = new THREE.CatmullRomCurve3([V(0, 0, 0), V(1.8, .5, 3.2), V(4.2, 1.2, 2.2), V(3.6, 1.6, -3), V(-1, 1.3, -9), V(-7, .8, -18), V(-13, .2, -30)]);
-const beam = S.fiber({ points: PATH.getPoints(80), pulses: 9, speed: .5, radius: .03 }); beam.reveal(0); scene.add(beam.object);
+const U_GLIDE = .28;
+const beam = S.fiber({ points: [...Array(81)].map((_, i) => PATH.getPointAt(U_GLIDE + (1 - U_GLIDE) * i / 80)), pulses: 7, speed: .5, radius: .018, glow: 3.5 }); beam.reveal(0); scene.add(beam.object);
 const H0 = V(-13, .2, -42);
 const helix = S.helix(); helix.object.position.copy(H0); helix.fade(0); scene.add(helix.object);
 const LABELS = [['Bezalel', 'Visual Communication', '→ 2017'], ['HSLU Lucerne', 'Exchange semester', '2014–15'], ['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Notch, Elementor, Island…', '2025–']];
@@ -72,7 +74,6 @@ const labs = LABELS.map(([n, r, y], i) => { const d = document.createElement('di
 
 // ------------------------------------------------ beats: [duration]; everything below is a pure function of (beat, time in beat)
 const DUR = [0, 2.8, 4.5, 4.2, 6.5];
-const U_GLIDE = .28;
 let beat = 0, bt = 0;
 const camFrom = V(), camTo = V(), lookFrom = V(), lookTo = V();
 const CAM0 = V(0, .6, 7.5), LOOK0 = V(0, 0, 0), CAM_H = H0.clone().add(V(0, .3, 13)), LOOK_H = H0.clone();
@@ -92,10 +93,10 @@ const tmp = V();
 st.renderer.setAnimationLoop(() => {
   const t = clock.getElapsedTime(), dt = Math.min(.05, t - last); last = t; bt += dt;
   const p = DUR[beat] ? S.clamp01(bt / DUR[beat]) : 1, E = S.EASE.inOut;
-  stars.update(t); streams.update(t); ray.update(t); beam.update(t);
+  stars.update(t); snow.update(t); corals.forEach((c) => c.update(t)); ray.update(t); beam.update(t);
   // the point of light (beats 0–1)
   const pt = beat === 0 ? 1 : beat === 1 ? 1 - S.clamp01(p * 1.6) : 0;
-  pointGlow.material.opacity = pt; pointCore.material.opacity = pt; pointGlow.scale.setScalar(1.6 + .2 * Math.sin(t * 2.5));
+  pointGlow.material.opacity = pt; pointCore.material.opacity = pt; pointGlow.scale.setScalar(.9 + .12 * Math.sin(t * 2.5));
   // the ray
   const form = beat === 0 ? 0 : beat === 1 ? E(p) : 1; ray.uniforms.uForm.value = form; ray.object.visible = form > 0 && beat < 4;
   if (beat <= 1) placeRay(0, .55);
@@ -103,8 +104,8 @@ st.renderer.setAnimationLoop(() => {
   if (beat === 3) placeRay(U_GLIDE + E(p) * (1 - U_GLIDE), .55);
   if (beat >= 2) ray.object.position.y += Math.sin(t * .8) * .08;
   // the beam it leaves behind
-  beam.reveal(beat < 3 ? 0 : beat === 3 ? U_GLIDE + E(p) * (1 - U_GLIDE) : 1);
-  beam.setOn(beat === 4 ? 1 - S.clamp01((p - .5) / .4) * .6 : 1);
+  beam.reveal(beat < 3 ? 0 : beat === 3 ? E(p) : 1);
+  beam.setOn(beat === 4 ? 1 - S.clamp01(p / .3) * .8 : 1);
   // camera: watch the ray, then follow the beam to the helix
   if (beat <= 2) { camera.position.copy(CAM0); camera.position.x += Math.sin(t * .15) * .3; camera.lookAt(LOOK0); }
   if (beat === 3) { camera.position.copy(CAM0); camera.lookAt(tmp.copy(LOOK0).lerp(V(-4, 1, -14), E(p))); }

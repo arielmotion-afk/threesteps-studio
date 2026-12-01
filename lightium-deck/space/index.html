@@ -47,6 +47,10 @@ const V3 = (...a) => new THREE.Vector3(...a);
 const DEMOS = [
   { id: 'ray', name: 'Ray of light', ref: 'the manta reference · the hero', desc: 'A manta ray made of about 60,000 points of light: wings beating with a travelling wave, glowing leading edges, yellow speckles, and a long tail that sheds light. A ray of light, for a company that works in light; its tail is the beam that threads the deck.',
     build() { const r = S.lightRay(); return { objs: [r.object], cam: [V3(1.2, 7.5, 7.2), V3(0, -.4, -1.4)], update(t) { r.update(t); r.object.rotation.y = .5 + Math.sin(t * .12) * .25; } }; } },
+  { id: 'coral', name: 'Coral', ref: 'deep sea × space', desc: 'Branching forms of light that breathe: a slow inhale and exhale every eleven seconds or so, branches swaying in a current, tips glowing on the breath. With marine snow drifting up past them.',
+    build() { const a = S.coral({ seed: 5 }), b = S.coral({ seed: 8, tint: '#9C8BFF', height: 2.4 }), c = S.coral({ seed: 12, height: 2 }), sn = S.marineSnow({ count: 900 });
+      a.object.position.set(-1.2, -2.4, 0); b.object.position.set(2.2, -2.4, -1.5); c.object.position.set(-3.6, -2.4, -2.5);
+      return { objs: [a.object, b.object, c.object, sn.object], cam: [V3(0, .4, 8.5), V3(0, -.2, -1)], update(t) { [a, b, c, sn].forEach((k) => k.update(t)); } }; } },
   { id: 'stars', name: 'Stars', ref: 'ref 7 · glints', desc: 'Space: thousands of soft stars, a few glinting with cross flares. The ground everything else stands on.',
     build() { return { objs: [], cam: [V3(0, 0, 10), V3(0, 0, 0)], update() {} }; } },
   { id: 'fiber', name: 'Fiber', ref: 'ref 4 · light dripping down a thread', desc: 'A glass fiber with pulses of light running along it, ending in one point of light. The beam that threads the deck.',
@@ -101,5 +105,5 @@ stage.renderer.setAnimationLoop(() => { const t = clock.getElapsedTime(), dt = t
   stars.update(t); if (cur) { if (!cur.b.ownCamera) { camera.position.copy(cur.b.cam[0]); camera.position.x += Math.sin(t * .15) * .25; camera.lookAt(cur.b.cam[1]); } cur.b.update(t, v); }
   stage.render(); });
 window.__space = { pick };
-pick(location.hash.slice(1) || 'ray');
+pick(location.hash.slice(1) || 'coral');
 </script>

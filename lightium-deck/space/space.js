@@ -313,7 +313,7 @@ export function lightRay({ body = 56000, tail = 7000, span = 4.2, chord = 3.8, s
 
 // ------------------------------------------------------------------ the underwater layer: space that moves like the deep sea
 // coral: branching forms of light that breathe (a slow inhale/exhale), sway in a current and pulse at their tips
-export function coral({ branches = 26, perBranch = 360, height = 3.2, spread = 1.6, tint = '#7FC8FF', tip = PALETTE.yellow, seed = 5 } = {}) {
+export function coral({ branches = 26, perBranch = 360, height = 3.2, spread = 1.6, tint = '#7FC8FF', tip = '#CFEFFF', seed = 5 } = {}) {
   const rnd = seeded(seed), n = branches * perBranch, pos = new Float32Array(n * 3), aH = new Float32Array(n), aBr = new Float32Array(n), aR = new Float32Array(n);
   for (let b = 0; b < branches; b++) {
     // each branch: a soft curve from the base, leaning outward, with one or two bends
