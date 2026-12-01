@@ -66,18 +66,37 @@ button.main{background:var(--Y);color:#0A0D14}
 .strip button{font:500 12.5px var(--text);padding:8px;border-radius:10px;text-align:left;min-height:40px}
 .strip button.on{outline:2px solid var(--Y)}
 .foot{color:var(--muted);font-size:13px;margin-top:12px}
+#glc{position:absolute;inset:0;width:1600px;height:900px;opacity:0;transition:opacity .45s}
+.s.cream::after,.s.blue::after{content:"Ariel Paz";position:absolute;right:70px;bottom:36px;font:600 16px var(--text);color:rgba(10,13,20,.45)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes drop{0%{opacity:0;transform:translateY(-160px)}70%{transform:translateY(8px)}100%{opacity:1;transform:none}}
+.s.on .img,.s.on .card,.s.on .hl{animation:rise .7s cubic-bezier(.2,0,0,1) both}
+.s.on .img:nth-of-type(2),.s.on .card:nth-of-type(2){animation-delay:.08s}.s.on .img:nth-of-type(3),.s.on .card:nth-of-type(3){animation-delay:.16s}
+.s.on .img:nth-of-type(4),.s.on .card:nth-of-type(4){animation-delay:.24s}.s.on .img:nth-of-type(5){animation-delay:.32s}.s.on .img:nth-of-type(6){animation-delay:.4s}
+.s.on .bar i{animation:drop .6s cubic-bezier(.3,0,0,1) both}
+.s.on .bar i:nth-child(1){animation-delay:.3s}.s.on .bar i:nth-child(2){animation-delay:.38s}.s.on .bar i:nth-child(3){animation-delay:.46s}.s.on .bar i:nth-child(4){animation-delay:.54s}.s.on .bar i:nth-child(5){animation-delay:.62s}.s.on .bar i:nth-child(6){animation-delay:.7s}.s.on .bar i:nth-child(7){animation-delay:.78s}
+.s.on .bar i.y:nth-child(8){animation-delay:1.4s}.s.on .bar i.y:nth-child(9){animation-delay:1.7s}.s.on .bar i.y:nth-child(10){animation-delay:2s}
+.s.on .layers g{animation:drop .8s cubic-bezier(.3,0,0,1) both}.s.on .layers g:nth-child(1){animation-delay:.2s}.s.on .layers g:nth-child(2){animation-delay:.6s}.s.on .layers g:nth-child(3){animation-delay:1s}
+.std{left:780px;top:120px;width:750px;height:700px;background:#fff;border-radius:18px;box-shadow:0 2px 3px rgba(0,0,0,.05),0 12px 26px rgba(10,13,20,.08)}
+.std .lane{position:absolute;left:60px;right:200px;height:2px;background:rgba(10,13,20,.12)}
+.std .obj{position:absolute;left:0;top:-30px;width:60px;height:60px;background:var(--INK);animation:glide 2.4s cubic-bezier(.65,0,.35,1) infinite alternate}
+.std .obj.c{border-radius:50%}.std .obj.r{border-radius:50%;background:none;border:10px solid var(--INK);box-sizing:border-box}.std .obj.q{border-radius:12px}
+@keyframes glide{to{transform:translateX(430px)}}
+.std .curve{position:absolute;right:50px;width:120px;height:80px}
+.std .tag{position:absolute;left:60px;bottom:60px}
+.std .note{position:absolute;left:60px;top:50px;font:700 26px var(--head);font-stretch:125%}
+.std .todo{position:absolute;right:40px;bottom:30px;font:400 15px var(--text);color:rgba(10,13,20,.45)}
 </style>
 
 <div class="wrap">
   <div class="top"><h1>Deck draft</h1><p>Advanced draft with copy and real projects. Tap the slide's right side for next, left for back.</p></div>
   <div class="viewport" id="vp"><div class="stage" id="stage">
     <canvas id="bgc" width="1600" height="900"></canvas>
+    <canvas id="glc" width="1600" height="900"></canvas>
 
     <section class="s" data-scene="bubbles" data-name="Title" data-notes="Thanks for having me. I'm Ariel. I design, animate and write, mostly for companies whose products are hard to explain. I'll take about twelve minutes: where I come from, a few projects, then how I'd approach the role. Stop me any time.">
-      <h2 class="h" style="top:300px;font-size:150px;width:1300px">Ariel Paz</h2>
-      <p class="sub" style="top:480px;font:700 40px/1.2 var(--head);font-stretch:125%;color:var(--INK)">Making complex things clear.</p>
-      <p class="cap" style="left:70px;top:820px">Marketing Lead, Content &amp; Brand · interview · 16 Dec 2026</p>
-    </section>
+      <h2 style="clip-path:inset(50%)">Ariel Paz · Making complex things clear.</h2>
+        </section>
 
     <section class="s dark" data-scene="film" data-name="Thin film" data-notes="These colours aren't painted. A soap bubble is a film about as thin as a wavelength of light. Light bounces off its front and back, and the two reflections interfere. That's where every colour comes from.">
       <div class="panel">A bubble’s colours are light interfering<br>in a film about as thin as a wavelength.</div>
@@ -102,7 +121,15 @@ button.main{background:var(--Y);color:#0A0D14}
       <p class="sub" style="top:290px;width:640px">Design Team Lead → Head of Product Creative<br>Lightricks · 2017–2022</p>
       <span class="hl" style="left:70px;top:420px">Set company-wide motion standards</span>
       <p class="sub" style="top:490px;width:600px;font-size:22px">Motion, graphic and 3D, for apps used by millions.</p>
-      <div class="slot" style="left:780px;top:120px;width:750px;height:700px;border-color:rgba(10,13,20,.25);color:rgba(10,13,20,.55)">Lightricks work<br>2–3 pieces to add</div>
+      <div class="std">
+        <div class="note">One curve, every team.</div>
+        <div class="lane" style="top:200px"><i class="obj c"></i></div>
+        <div class="lane" style="top:340px"><i class="obj q"></i></div>
+        <div class="lane" style="top:480px"><i class="obj r"></i></div>
+        <svg class="curve" style="top:300px" viewBox="0 0 120 80"><path d="M4,76 C60,76 60,4 116,4" fill="none" stroke="#0A0D14" stroke-width="6" stroke-linecap="round"/></svg>
+        <span class="hl tag">The shared motion standard</span>
+        <span class="todo">+ 2–3 Lightricks pieces to add</span>
+      </div>
     </section>
 
     <section class="s blue" data-name="Maestro" data-notes="At AI21 Labs, the Maestro launch. Adva Cohen created the visual language; I built the motion system and took it everywhere: website explainers, the launch film, the sales deck, booth concepts for HumanX that were designed but not built. The lesson: sales came in late. We made beautiful things, then learned what they needed in the room. Next time, I start there.">
@@ -181,7 +208,7 @@ button.main{background:var(--Y);color:#0A0D14}
     <section class="s blue" data-name="First 90 days" data-notes="If I joined, here's how I'd approach the first ninety days. Listen first: sales calls, customers, the engineers. Then foundations: a sales deck, a datasheet template, website quick wins, a brand brief, and the plan for OFC, which opens on the seventh of March, so it can't wait for month three. Then rhythm. On the brand: I'd write the positioning, bring in a specialist studio for the core identity, and own the rollout. The logo stays; the system around it grows.">
       <div class="chip">First 90 days</div>
       <h2 class="h">Start from what<br><span class="dim">sales needs.</span></h2>
-      <svg style="left:60px;top:300px;width:900px;height:520px" viewBox="0 0 900 520">
+      <svg class="layers" style="left:60px;top:300px;width:900px;height:520px" viewBox="0 0 900 520">
         <g><polygon points="40,430 640,430 820,350 220,350" fill="#F3EEE4" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,430 640,430 640,470 40,470" fill="#E9E2D4"/></g>
         <g><polygon points="40,300 640,300 820,220 220,220" fill="#FFE9A8" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,300 640,300 640,340 40,340" fill="#F5DB8C"/></g>
         <g><polygon points="40,170 640,170 820,90 220,90" fill="#FFC93C" stroke="rgba(10,13,20,.25)" stroke-width="2"/><polygon points="40,170 640,170 640,210 40,210" fill="#E8B22A"/></g>
@@ -209,7 +236,7 @@ button.main{background:var(--Y);color:#0A0D14}
   <div class="ctrl"><button id="prev">‹ Back</button><button class="main" id="next">Next ›</button><span class="count" id="count"></span></div>
   <div class="notes"><b id="nname"></b><p id="ntext"></p></div>
   <div class="strip" id="strip"></div>
-  <p class="foot">Draft copy and notes; all project images are your real work. The 3D moments are drawn live as stand-ins for the real three.js scenes.</p>
+  <p class="foot">References woven in: glints (ref 7), the fiber and hanging spheres (ref 4 + The Art of Waiting), particle streams (ref 6), chaos → order (ref 3), light-streak grid (ref 5), type waveform and tunnel (refs 1–2). Draft copy and notes; all project images are your real work. The 3D moments are drawn live as stand-ins for the real three.js scenes.</p>
 </div>
 
 <script>
@@ -243,52 +270,126 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 const STARS = [...Array(260)].map(() => [rnd() * W, rnd() * H, rnd() * 1.8 + .3, .12 + rnd() * .5]);
 const dot = (X, Yy, r, c, a = 1) => { x.globalAlpha = a; x.fillStyle = c; x.beginPath(); x.arc(X, Yy, r, 0, 7); x.fill(); x.globalAlpha = 1; };
 const glow = (X, Yy, r, c) => { const g = x.createRadialGradient(X, Yy, 0, X, Yy, r); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(X - r, Yy - r, r * 2, r * 2); };
-const space = (t) => { x.fillStyle = INK; x.fillRect(0, 0, W, H); STARS.forEach(([X, Yy, r, o], i) => dot(X, Yy, r, '#fff', o * (.75 + .25 * Math.sin(t * 1.3 + i)))); };
+const space = (t) => { x.fillStyle = INK; x.fillRect(0, 0, W, H); STARS.forEach(([X, Yy, r, o], i) => { const tw = .75 + .25 * Math.sin(t * 1.3 + i); dot(X, Yy, r, '#fff', o * tw);
+  if (i % 29 === 0) { const L = 6 + 10 * (.5 + .5 * Math.sin(t * 1.7 + i)); x.strokeStyle = `rgba(220,235,255,${.35 * tw})`; x.lineWidth = 1.2; x.beginPath(); x.moveTo(X - L, Yy); x.lineTo(X + L, Yy); x.moveTo(X, Yy - L * 1.4); x.lineTo(X, Yy + L * 1.4); x.stroke(); glow(X, Yy, 8, 'rgba(200,225,255,.5)'); } }); };
 const IRI = ['#ff6ad5', '#ffd166', '#6ad1ff', '#a98bff', '#7df0c8'];
 function film(t, calm) { x.fillStyle = INK; x.fillRect(0, 0, W, H);
   for (let k = 0; k < 20; k++) { x.strokeStyle = IRI[k % 5]; x.globalAlpha = .55; x.lineWidth = lerp(44, 26, calm); x.beginPath();
     for (let X = -20; X <= W + 20; X += 16) { const Yb = 20 + k * 46 + Math.sin(X / 150 + t * 1.1 + k) * lerp(70, 5, calm) + Math.sin(X / 55 - t * 1.7 + k * 2) * lerp(20, 0, calm); X === -20 ? x.moveTo(X, Yb) : x.lineTo(X, Yb); } x.stroke(); }
   x.globalAlpha = 1; const g = x.createRadialGradient(800, 450, 300, 800, 450, 1000); g.addColorStop(0, 'rgba(10,13,20,0)'); g.addColorStop(1, 'rgba(10,13,20,.85)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+const GLYPHS = 'MAESTROJAMBAARDENTNOTCHYAAPWORDTUNEELEMENTORISLANDLIGHTRICKS'.split('');
 const IMGS = ['maestro-hero', 'jamba', 'yaap', 'wordtune', 'elementor', 'island', 'notch-adam', 'ardent-deck'].map((n) => Object.assign(new Image(), { src: `m/${n}.jpg` }));
 const OC = Object.assign(document.createElement('canvas'), { width: W, height: H }), o = OC.getContext('2d');
 const NAMES = [['Bezalel', 'Visual Communication', '→ 2017'], ['HSLU Lucerne', 'Exchange semester', '2014–15'], ['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Notch, Elementor, Island…', '2025–']];
 const SCENES = {
-  bubbles(t) { x.fillStyle = '#DDE8F5'; x.fillRect(0, 0, W, H); [[1230, 300, 230, 0], [1420, 640, 90, 1], [930, 760, 46, 2]].forEach(([X, Yy, r, i]) => { const yy = Yy + Math.sin(t * .8 + i) * 16;
-    const g = x.createRadialGradient(X - r * .3, yy - r * .3, r * .1, X, yy, r); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,.08)'); x.fillStyle = g; x.beginPath(); x.arc(X, yy, r, 0, 7); x.fill();
-    const cg = x.createConicGradient(t * .4 + i, X, yy); IRI.concat(IRI[0]).forEach((c, k) => cg.addColorStop(k / 5, c)); x.strokeStyle = cg; x.lineWidth = r * .07; x.globalAlpha = .8; x.beginPath(); x.arc(X, yy, r * .96, 0, 7); x.stroke(); x.globalAlpha = 1; }); },
+  bubbles(t) {
+    const nm = () => { x.fillStyle = '#DDE8F5'; x.fillRect(0, 0, W, H); x.fillStyle = INK; x.font = '900 200px "Mona Sans", sans-serif'; x.fillText('Ariel Paz', 64, 470);
+      x.font = '800 46px "Mona Sans", sans-serif'; x.fillText('Making complex things clear.', 72, 570); };
+    nm();
+    [[1010, 330, 215, 0, 1.28], [1380, 660, 92, 1, 1.12], [470, 740, 48, 2, 1.06]].forEach(([X, Yy, r, i, mag]) => { const bx = X + Math.sin(t * .5 + i) * 22, by = Yy + Math.sin(t * .8 + i) * 16;
+      x.save(); x.beginPath(); x.arc(bx, by, r, 0, 7); x.clip(); x.translate(bx, by); x.scale(mag, mag); x.translate(-bx, -by); nm(); x.restore();   // the lens
+      const g = x.createRadialGradient(bx - r * .35, by - r * .4, r * .05, bx, by, r); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(.6, 'rgba(255,255,255,.06)'); g.addColorStop(1, 'rgba(255,255,255,.22)');
+      x.fillStyle = g; x.beginPath(); x.arc(bx, by, r, 0, 7); x.fill();
+      const cg = x.createConicGradient(t * .35 + i, bx, by); IRI.concat(IRI[0]).forEach((c, k) => cg.addColorStop(k / 5, c)); x.strokeStyle = cg; x.lineWidth = Math.max(3, r * .06); x.globalAlpha = .85; x.beginPath(); x.arc(bx, by, r * .97, 0, 7); x.stroke();
+      x.globalAlpha = .9; x.strokeStyle = '#fff'; x.lineWidth = Math.max(2, r * .05); x.lineCap = 'round'; x.beginPath(); x.arc(bx, by, r * .78, 3.75, 4.45); x.stroke(); x.globalAlpha = 1; });
+    x.fillStyle = 'rgba(10,13,20,.55)'; x.font = '400 20px "Inter Tight", sans-serif'; x.fillText('Marketing Lead, Content & Brand · interview · 16 Dec 2026', 72, 840); },
   film(t) { film(t, 0); },
   filmcalm(t, p) { film(t, ease(cl(p * 1.5))); },
-  point(t, p) { space(t); glow(800, 420, 90 + Math.sin(t * 2) * 8, 'rgba(255,201,60,.85)'); dot(800, 420, 9, '#fff'); },
-  helix(t, p) { space(t); const spool = ease(cl(p * 1.2)), N = 320;
-    for (let i = 0; i < N; i++) { const u = i / N, a = u * Math.PI * 9 + t * .6, k = cl((spool * 1.3 - u) * 3); dot(140 + u * 1320, 560 + Math.sin(a) * 150 * (1 - k), k > .95 ? 2.6 : 2.1, k > .95 ? Y : '#fff', k > .95 ? .9 : .4); }
-    NAMES.forEach(([n, r, yr], i) => { const u = (i + .5) / 5, a = u * Math.PI * 9 + t * .6, k = cl((spool * 1.3 - u) * 3), X = 140 + u * 1320, Yy = 560 + Math.sin(a) * 150 * (1 - k);
-      glow(X, Yy, 36, 'rgba(255,201,60,.55)'); dot(X, Yy, 8, '#fff'); x.globalAlpha = cl(k * 1.4); x.fillStyle = '#fff'; x.textAlign = 'center';
-      x.font = '800 24px "Mona Sans", sans-serif'; x.fillText(n, X, Yy + 52); x.font = '400 16px "Inter Tight", sans-serif'; x.fillStyle = 'rgba(255,255,255,.65)'; x.fillText(r, X, Yy + 80); x.fillStyle = Y; x.fillText(yr, X, Yy - 30); x.globalAlpha = 1; x.textAlign = 'left'; }); },
+  point(t, p) { space(t);
+    for (let i = 0; i < 150; i++) { const X = ((i * 97 + t * 55) % 1750) - 80, Yy = ((i * 53 + t * 32 + i * i * .7) % 980) - 40; dot(X, Yy, 1.2 + (i % 3) * .7, '#8fc7ff', .18 + (i % 5) * .07); }   // ref 6
+    [[300, 330, 46], [520, 500, 30], [1100, 560, 38], [1300, 300, 54], [1460, 470, 26]].forEach(([X, Yy, r], i) => { const sw = Math.sin(t * .6 + i) * 6;   // Art of Waiting
+      x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(X, 0); x.lineTo(X + sw, Yy - r); x.stroke();
+      const g = x.createRadialGradient(X + sw - r * .35, Yy - r * .4, 1, X + sw, Yy, r); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,.03)'); x.fillStyle = g; x.beginPath(); x.arc(X + sw, Yy, r, 0, 7); x.fill();
+      x.strokeStyle = 'rgba(255,255,255,.45)'; x.lineWidth = 1.5; x.stroke(); });
+    x.strokeStyle = 'rgba(255,201,60,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(800, 0); x.lineTo(800, 420); x.stroke();   // the fiber
+    for (let k = 0; k < 4; k++) { const yy = (t * 260 + k * 105) % 420; glow(800, yy, 16, 'rgba(255,201,60,.7)'); dot(800, yy, 3, '#fff'); }   // ref 4: light dripping down
+    glow(800, 420, 90 + Math.sin(t * 2) * 8, 'rgba(255,201,60,.85)'); dot(800, 420, 9, '#fff'); },
+  helix(t, p) { space(t); const spool = ease(cl(p * 1.1)), N = 360, base = 560;
+    const P = (u) => { const a = u * Math.PI * 9 + t * .6, k = cl((spool * 1.3 - u) * 3); return [140 + u * 1320, base + Math.sin(a) * 150 * (1 - k), Math.cos(a) * (1 - k), k]; };
+    let lastS = null; x.lineCap = 'round';
+    for (let i = 0; i < N; i++) { const [X, Yy, z, k] = P(i / N); if (k > .97) { if (lastS) { x.strokeStyle = 'rgba(255,201,60,.9)'; x.lineWidth = 4; x.beginPath(); x.moveTo(...lastS); x.lineTo(X, Yy); x.stroke(); } lastS = [X, Yy]; }
+      else dot(X, Yy, 1.4 + (z + 1) * 1.1, '#fff', .18 + (z + 1) * .3); }
+    glow(lastS ? lastS[0] : 140, base, 40, 'rgba(255,201,60,.6)');
+    NAMES.forEach(([n, r, yr], i) => { const u = (i + .5) / 5, [X, Yy, z, k] = P(u), up = i % 2 === 1;
+      glow(X, Yy, 40, 'rgba(255,201,60,.55)'); dot(X, Yy, 8 + (z + 1) * 1.5, '#fff'); x.globalAlpha = cl(k * 1.4); x.textAlign = 'center';
+      const ly = up ? Yy - 84 : Yy + 56; x.fillStyle = Y; x.font = '700 17px "Inter Tight", sans-serif'; x.fillText(yr, X, up ? Yy - 112 : Yy + 34 + 66 + 26);
+      x.fillStyle = '#fff'; x.font = '800 24px "Mona Sans", sans-serif'; x.fillText(n, X, ly); x.font = '400 16px "Inter Tight", sans-serif'; x.fillStyle = 'rgba(255,255,255,.66)'; x.fillText(r, X, ly + 26);
+      x.globalAlpha = 1; x.textAlign = 'left'; }); },
   craft(t, p) { space(t); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H); o.font = '900 340px "Mona Sans", sans-serif'; o.textAlign = 'center'; o.fillStyle = '#fff'; o.fillText('CRAFT.', 800, 580);
     o.globalCompositeOperation = 'source-atop'; const k = Math.floor(t / 1.1) % IMGS.length, im = IMGS[k];
     if (im.complete && im.naturalWidth) { const s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * (1.05 + (t % 1.1) * .05); o.drawImage(im, (W - im.naturalWidth * s) / 2, (H - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); }
     x.drawImage(OC, 0, 0); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 2; x.font = '900 340px "Mona Sans", sans-serif'; x.textAlign = 'center'; x.strokeText('CRAFT.', 800, 580); x.textAlign = 'left'; },
   stars(t) { space(t); },
-  wafer(t) { space(t); const cx = 1110, cy = 470, R = 340; glow(cx, cy, R + 120, 'rgba(110,75,255,.25)'); dot(cx, cy, R, '#151927'); x.strokeStyle = V; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
-    x.save(); x.beginPath(); x.arc(cx, cy, R - 4, 0, 7); x.clip(); x.strokeStyle = 'rgba(170,160,255,.22)'; x.lineWidth = 2; for (let i = -8; i <= 8; i++) { x.beginPath(); x.moveTo(cx + i * 46, cy - R); x.lineTo(cx + i * 46, cy + R); x.stroke(); x.beginPath(); x.moveTo(cx - R, cy + i * 46); x.lineTo(cx + R, cy + i * 46); x.stroke(); } x.restore();
-    const D = [[1000, 360], [1250, 420], [1040, 600], [1270, 640]], per = 2.6, k = Math.floor(t / per) % 4, f = (t % per) / per, a = D[(k + 3) % 4], b = D[k], q = ease(cl(f * 2.5)), lx = lerp(a[0], b[0], q), ly = lerp(a[1], b[1], q);
-    x.fillStyle = 'rgba(110,75,255,.75)'; x.fillRect(b[0] - 23, b[1] - 23, 46, 46); dot(lx, ly, 120, 'rgba(255,255,255,.07)'); x.strokeStyle = '#fff'; x.lineWidth = 4; x.beginPath(); x.arc(lx, ly, 120, 0, 7); x.stroke();
-    x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.arc(lx, ly, 92, 3.6, 4.4); x.stroke();
+  wafer(t) { space(t); const cx = 1110, cy = 470, R = 340, per = 2.6, k = Math.floor(t / per) % 4, f = (t % per) / per;
+    const D = [[1000, 360], [1250, 420], [1040, 600], [1270, 640]], a = D[(k + 3) % 4], b = D[k], q = ease(cl(f * 2.5)), lx = lerp(a[0], b[0], q), ly = lerp(a[1], b[1], q);
+    const grid = () => { x.save(); if (t > 1.8) { x.beginPath(); x.arc(cx, cy, R - 4, 0, 7); x.clip(); } x.fillStyle = `rgba(21,25,39,${cl((t - .8) / 1)})`; x.beginPath(); x.arc(cx, cy, R - 4, 0, 7); x.fill();
+      const e = ease(cl(t / 1.8)); for (let i = -8; i <= 7; i++) for (let j = -8; j <= 7; j++) { const hx = Math.sin(i * 12.9 + j * 78.2) * 43758.5, hy = Math.sin(i * 39.3 + j * 11.1) * 24634.6, X = cx + i * 46 + (hx - Math.floor(hx) - .5) * 1100 * (1 - e), Yy = cy + j * 46 + (hy - Math.floor(hy) - .5) * 800 * (1 - e); seed = (i + 20) * 97 + (j + 20) * 13; x.fillStyle = `rgba(${150 + rnd() * 60},${140 + rnd() * 50},255,${.08 + rnd() * .1})`; x.fillRect(X + 3, Yy + 3, 40, 40); }
+      const sh = x.createConicGradient(t * .15, cx, cy); ['rgba(255,106,213,.10)', 'rgba(106,209,255,.12)', 'rgba(255,209,102,.10)', 'rgba(169,139,255,.14)', 'rgba(255,106,213,.10)'].forEach((c, n) => sh.addColorStop(n / 4, c)); x.fillStyle = sh; x.fillRect(cx - R, cy - R, R * 2, R * 2);
+      x.fillStyle = 'rgba(110,75,255,.85)'; x.fillRect(b[0] - 23, b[1] - 23, 46, 46); x.restore(); };
+    glow(cx, cy, R + 140, 'rgba(110,75,255,.28)'); grid();
+    x.strokeStyle = V; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, R, Math.PI / 2 + .04, Math.PI / 2 - .04 + Math.PI * 2); x.stroke();
+    x.fillStyle = INK; x.beginPath(); x.moveTo(cx - 12, cy + R + 4); x.lineTo(cx, cy + R - 14); x.lineTo(cx + 12, cy + R + 4); x.fill();   // the notch
+    x.save(); x.beginPath(); x.arc(lx, ly, 120, 0, 7); x.clip(); x.translate(lx, ly); x.scale(1.9, 1.9); x.translate(-lx, -ly); grid(); x.restore();   // the lens magnifies
+    const g = x.createRadialGradient(lx - 40, ly - 50, 10, lx, ly, 120); g.addColorStop(0, 'rgba(255,255,255,.28)'); g.addColorStop(1, 'rgba(255,255,255,.04)'); x.fillStyle = g; x.beginPath(); x.arc(lx, ly, 120, 0, 7); x.fill();
+    x.strokeStyle = '#fff'; x.lineWidth = 4; x.beginPath(); x.arc(lx, ly, 120, 0, 7); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.arc(lx, ly, 94, 3.6, 4.4); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.5)'; x.font = '400 15px "Inter Tight", sans-serif'; x.textAlign = 'center'; x.fillText('200 mm wafer', cx, cy + R + 44); x.textAlign = 'left';
     document.querySelectorAll('#aud div').forEach((d, n) => d.classList.toggle('on', n === k)); },
-  mzi(t) { space(t); const on = Math.sin(t * 7) > 0, X0 = 1040, w = 460, m = 470, L = (pts, c, wd) => { x.strokeStyle = c; x.lineWidth = wd; x.lineJoin = 'round'; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
-    x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 2; x.strokeRect(X0 - 20, m - 150, w + 40, 300);
-    const top = [[X0, m], [X0 + w * .18, m], [X0 + w * .3, m - 70], [X0 + w * .7, m - 70], [X0 + w * .82, m], [X0 + w, m]], bot = [[X0 + w * .18, m], [X0 + w * .3, m + 70], [X0 + w * .7, m + 70], [X0 + w * .82, m]];
-    L([[X0 - 140, m], [X0, m]], Y, 8); L(top.slice(0, 4), Y, 8); L(bot, Y, 8); L(top.slice(3), on ? Y : 'rgba(255,201,60,.35)', 8);
-    x.fillStyle = on ? V : 'rgba(110,75,255,.35)'; x.fillRect(X0 + w * .33, m - 108, w * .34, 22); x.fillRect(X0 + w * .33, m - 54, w * .34, 22);
-    if (on) { L([[X0 + w, m], [X0 + w + 120, m]], Y, 8); glow(X0 + w + 120, m, 40, 'rgba(255,201,60,.7)'); } },
-  tunnel(t) { space(t); const T = t % 7, tw = ease(cl((T - 1.5) / 2)), pt = T > 3.6;
+  mzi(t) { space(t);
+    x.save(); x.globalAlpha = .9; for (let i = -14; i <= 14; i++) { const bx = 800 + i * 140; x.strokeStyle = 'rgba(255,255,255,.13)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(800 + i * 18, 300); x.lineTo(bx * 1.6 - 480, 900); x.stroke(); }
+    for (let j = 0; j < 9; j++) { const yy = 300 + Math.pow(j / 8, 2) * 600; x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy); x.stroke(); }
+    for (let k = 0; k < 7; k++) { const i = (k * 5) % 29 - 14, u = ((t * .4 + k / 7) % 1), x1 = lerp(800 + i * 18, (800 + i * 140) * 1.6 - 480, u), y1 = lerp(300, 900, u), x2 = lerp(800 + i * 18, (800 + i * 140) * 1.6 - 480, Math.max(0, u - .12)), y2 = lerp(300, 900, Math.max(0, u - .12));
+      const gr = x.createLinearGradient(x2, y2, x1, y1); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(235,240,255,.95)'); x.strokeStyle = gr; x.lineWidth = 5; x.beginPath(); x.moveTo(x2, y2); x.lineTo(x1, y1); x.stroke(); }
+    x.restore();
+    const on = Math.sin(t * 2.4) > 0, X0 = 1040, w = 460, m = 470;
+    const top = [[X0 - 140, m], [X0, m], [X0 + w * .18, m], [X0 + w * .3, m - 70], [X0 + w * .7, m - 70], [X0 + w * .82, m], [X0 + w, m], [X0 + w + 130, m]];
+    const bot = [[X0 - 140, m], [X0, m], [X0 + w * .18, m], [X0 + w * .3, m + 70], [X0 + w * .7, m + 70], [X0 + w * .82, m], [X0 + w, m], [X0 + w + 130, m]];
+    const L = (pts, c, wd, from = 0, to = pts.length - 1) => { x.strokeStyle = c; x.lineWidth = wd; x.lineJoin = 'round'; x.lineCap = 'round'; x.beginPath(); for (let i = from; i <= to; i++) i === from ? x.moveTo(...pts[i]) : x.lineTo(...pts[i]); x.stroke(); };
+    const at = (pts, u) => { const seg = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); tot += l; }
+      let d = u * tot; for (let i = 0; i < seg.length; i++) { if (d <= seg[i]) { const r = d / seg[i]; return [lerp(pts[i][0], pts[i + 1][0], r), lerp(pts[i][1], pts[i + 1][1], r)]; } d -= seg[i]; } return pts[pts.length - 1]; };
+    x.fillStyle = 'rgba(255,255,255,.04)'; x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 2; x.beginPath(); x.roundRect(X0 - 20, m - 160, w + 40, 320, 14); x.fill(); x.stroke();
+    L(top, 'rgba(255,201,60,.35)', 10, 0, 5); L(bot, 'rgba(255,201,60,.35)', 10, 1, 5); L(top, on ? 'rgba(255,201,60,.35)' : 'rgba(255,201,60,.08)', 10, 5, 7);
+    x.fillStyle = on ? V : 'rgba(110,75,255,.35)'; x.fillRect(X0 + w * .33, m - 114, w * .34, 22); x.fillRect(X0 + w * .33, m - 48, w * .34, 22);
+    for (let i = 0; i < 9; i++) { const u = ((t * .35 + i / 9) % 1); [top, bot].forEach((pts) => { const [px, py] = at(pts, u); const out = px > X0 + w * .82; if (!out || on) { glow(px, py, 18, 'rgba(255,201,60,.7)'); dot(px, py, 4, '#fff'); } }); }
+    if (on) glow(X0 + w + 130, m, 50, 'rgba(255,201,60,.8)');
+    x.font = '400 16px "Inter Tight", sans-serif'; x.fillStyle = 'rgba(255,255,255,.6)'; x.textAlign = 'center';
+    x.fillText('light in', X0 - 90, m - 22); x.fillText('electrodes', X0 + w * .5, m - 128); x.fillText(on ? 'light out: on' : 'light out: off', X0 + w + 80, m - 22); x.textAlign = 'left'; },
+  tunnel(t) { space(t); const T = t % 7, tw = ease(cl((T - 1.5) / 2)), pt = T > 3.6; x.font = '600 13px ui-monospace, monospace'; x.textAlign = 'center';
     for (let i = 0; i < 64; i++) for (let j = -13; j <= 13; j++) { const u = i / 64, amp = (260 * Math.abs(Math.sin(u * Math.PI * 2.2)) * Math.sin(u * Math.PI) + 16) / 13, X = 120 + u * 1000, Yb = 450 + j * amp;
-      const ang = Math.atan2(Yb - 450, X - 620) + tw * 5, rad = Math.hypot(X - 620, Yb - 450) * (1 - tw * .985); dot(620 + Math.cos(ang) * rad, 450 + Math.sin(ang) * rad * .8, 2, '#fff', .2 + .6 * (1 - Math.abs(j) / 13)); }
-    if (pt) { glow(620, 450, 70, 'rgba(255,201,60,.85)'); dot(620, 450, 9, '#fff'); }
+      const ang = Math.atan2(Yb - 450, X - 620) + tw * 5, rad = Math.hypot(X - 620, Yb - 450) * (1 - tw * .985); x.globalAlpha = .25 + .65 * (1 - Math.abs(j) / 13); x.fillStyle = '#fff';
+      x.fillText(GLYPHS[(i * 27 + j + 13) % GLYPHS.length], 620 + Math.cos(ang) * rad, 450 + Math.sin(ang) * rad * .8); } x.globalAlpha = 1;
+    x.textAlign = 'left'; if (pt) { glow(620, 450, 70, 'rgba(255,201,60,.85)'); dot(620, 450, 9, '#fff'); }
     document.getElementById('thanks').style.opacity = pt ? 1 : 0; },
 };
+const glc = document.getElementById('glc'), gl = glc.getContext('webgl', { premultipliedAlpha: false });
+let glDraw = null;
+if (gl) {
+  const sh = (type, src) => { const o2 = gl.createShader(type); gl.shaderSource(o2, src); gl.compileShader(o2); return o2; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 v; uniform float uT, uCalm;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+    float fbm(vec2 p){ float s = 0., a = .5; for (int k = 0; k < 5; k++){ s += a*n(p); p = p*2.03 + 17.; a *= .5; } return s; }
+    float g(float x, float m, float s1, float s2){ float t = (x-m)/(x<m ? s1 : s2); return exp(-.5*t*t); }
+    vec3 cmf(float l){ return vec3(1.056*g(l,599.8,37.9,31.0) + .362*g(l,442.0,16.0,26.7) - .065*g(l,501.1,20.4,26.2), .821*g(l,568.8,46.9,40.5) + .286*g(l,530.9,16.3,31.1), 1.217*g(l,437.0,11.8,36.0) + .681*g(l,459.0,26.0,13.8)); }
+    void main(){ vec2 p = vec2((v.x - .5) * 1.778, v.y - .5); float t = uT;
+      vec2 w = vec2(fbm(p*1.3 + vec2(0., -t*.06)), fbm(p*1.3 + vec2(5.2, 1.3) + t*.05)); float sw = fbm(p*1.7 + 2.2*w + vec2(t*.03, -t*.08));
+      float dChaos = mix(1100., 70., smoothstep(-.55, .55, p.y)) * (.45 + 1.1*sw); float dCalm = mix(1300., 120., smoothstep(-.6, .6, p.y)) + 25.*sin(p.x*3. + t*.3);
+      float d = mix(dChaos, dCalm, uCalm); vec3 xyz = vec3(0.); float ys = 0.;
+      for (int k = 0; k < 16; k++){ float l = 400. + 300.*float(k)/15.; float c = cos(12.566370*1.33*d/l); float r2 = .02; float R = 2.*r2*(1.-c)/(1. + r2*r2 - 2.*r2*c); vec3 m = cmf(l); xyz += R*m; ys += m.y; }
+      xyz /= ys; vec3 rgb = max(mat3(3.2406, -.9689, .0557, -1.5372, 1.8758, -.2040, -.4986, .0415, 1.0570) * xyz, 0.) * 9.; rgb = rgb/(1. + rgb); rgb = pow(rgb, vec3(1./2.2));
+      gl_FragColor = vec4(rgb * smoothstep(1.25, .2, length(p * vec2(.8, 1.))), 1.); }`));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const lo = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lo); gl.vertexAttribPointer(lo, 2, gl.FLOAT, false, 0, 0);
+  const uT = gl.getUniformLocation(pr, 'uT'), uC = gl.getUniformLocation(pr, 'uCalm');
+  if (gl.getProgramParameter(pr, gl.LINK_STATUS)) glDraw = (t, calm) => { gl.viewport(0, 0, 1600, 900); gl.uniform1f(uT, t); gl.uniform1f(uC, calm); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+}
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function frame(n) { requestAnimationFrame(frame); const s = slides[cur], sc = s.dataset.scene; if (!sc) { x.clearRect(0, 0, W, H); return; }
+function frame(n) { requestAnimationFrame(frame); const s = slides[cur], sc = s.dataset.scene;
+  const useGL = glDraw && (sc === 'film' || sc === 'filmcalm'); glc.style.opacity = useGL ? 1 : 0;
+  if (useGL) { const t = (n - t0) / 1000; glDraw(t + 3, sc === 'filmcalm' ? ease(cl(t / 2.5)) : 0); }
+  if (!sc) { x.clearRect(0, 0, W, H); return; }
   const t = still ? 4 : (n - t0) / 1000; x.save(); SCENES[sc](t, cl(t / 3)); x.restore(); }
 document.fonts.load('800 40px "Mona Sans"').finally(() => { show(0); requestAnimationFrame(frame); });
 }
