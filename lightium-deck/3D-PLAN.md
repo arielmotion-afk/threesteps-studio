@@ -46,7 +46,7 @@ The rule: **fun at the start, once in the middle, and at the end. The work in be
 | **2 · My work** | 3 Lightricks · 4 Maestro · 5 Jamba + Ardent · 6 Notch · 7 YAAP + Wordtune · 8 How I work | **Clean screening room** (2D), one fun beat at 6 | The projects have to be easy to understand. No metaphors in the way: the work, big, with one line of context. |
 | **3 · Lightium** | 9 from the outside · 10 first 90 days · 11 a taste · 12 close | **3D heroes** | Lightium in its own language: light, wafers, optics. |
 
-**The beam is the thread.** It switches on at the end of slide 2 (your path leads to Zürich). It "goes dark" while your work plays (act 2 is about the work, not the effects), and it comes back on at slide 9 when the talk turns to Lightium. On the close, it's the line that connects everything.
+**The beam is the thread.** It switches on at the end of slide 2, when it reaches the blank Lightium print. It "goes dark" while your work plays (act 2 is about the work, not the effects), and it comes back on at slide 9 when the talk turns to Lightium. On the close, it's the line that connects everything.
 
 ---
 
@@ -54,11 +54,11 @@ The rule: **fun at the start, once in the middle, and at the end. The work in be
 
 Chosen because each one carries an idea that's hard to say in words, and together they bookend the talk.
 
-### Hero 1 · Slide 2 · The signpost (opening)
-A Swiss yellow hiking signpost in the snow. Arrow signs, one per click: **Bezalel · HSLU Luzern · Lightricks · AI21 Labs · Freelance**. The last sign reads **Zürich · Lightium**, with a "?" polaroid clipped under it. Lucerne polaroids hang on the post. Snow falls.
-- **Why it's a hero:** it's personal and funny, and very Swiss (the people in the room will recognise the sign instantly). It turns a CV timeline into a wink.
-- **Clicks:** 1 early signs · 2 career signs · 3 the Zürich sign swings in → the beam switches on, pointing where the sign points.
-- **Build:** procedural (sign shapes, post, photos as textures, instanced snowflakes). Snow is kept sparse with big flakes, because fine particles turn to mush over a screen share.
+### Hero 1 · Slide 2 · The darkroom (opening)
+A darkroom table with a row of developing trays. Each tray holds a blank print of photographic paper. On each click the beam sweeps over the next print and it **develops**, the image rising out of the white the way a real print does. In order: **Bezalel · HSLU Lucerne · Lightricks · AI21 Labs · Freelance**. The last tray stays blank, labelled **Lightium**, until the beam reaches it and it starts to develop… then cut.
+- **Why it's a hero:** it's personal (a visual-communication degree, a life in images) and it's about light (photo paper is light-sensitive, like their whole business). It turns a CV timeline into one simple, satisfying motion.
+- **Clicks:** 1 Bezalel + HSLU develop · 2 the career prints develop · 3 the beam reaches the blank Lightium print → it begins to develop, and the beam stays on for the rest of the deck.
+- **Build:** procedural: trays, table and prints are simple shapes. The "develop" is a small shader (a curve from white paper to the photo, with a slight warm tint early on). The prints use your real photos and work stills. **Lighting:** warm and dim but not deep red, so it reads clearly over a video call.
 
 ### Hero 2 · Slide 9 · The wafer and the lens (middle pivot)
 A 200 mm wafer on a stand in amber cleanroom light. The glass bubble from slide 1 comes back as a **lens**. Each click it glides to a die, and through the lens that die reads one audience and what they need to believe.
@@ -73,7 +73,7 @@ The 2027 calendar already built in 2D becomes a hanging paper object on a cobalt
 - **Build:** the existing calendar redrawn onto a canvas texture (cheapest hero: the logic is done) on a lightly bent plane; pin and string as simple meshes.
 
 ### Hero 4 · Slides 11–12 · The modulator, then the pull-back (ending)
-A lab bench. Your After Effects explainer plays on a monitor. Next to it, a small **Mach–Zehnder modulator**: the beam splits into two arms, the electrodes pulse, the light blinks on and off. On the last click the camera rises and pulls back until the whole world is visible: the signpost, the wafer, the calendar, the bench, all on one beam. "Thank you. Questions?"
+A lab bench. Your After Effects explainer plays on a monitor. Next to it, a small **Mach–Zehnder modulator**: the beam splits into two arms, the electrodes pulse, the light blinks on and off. On the last click the camera rises and pulls back until the whole world is visible: the darkroom, the wafer, the calendar, the bench, all on one beam. "Thank you. Questions?"
 - **Why it's a hero:** it ends on their technology, done accurately, and the pull-back shows the whole talk as one line.
 - **Clicks:** 1 play the explainer (cut to full screen) · 2 the modulator pulses · 3 pull back to the close.
 - **Build:** procedural (chip, waveguides, electrodes, beam as glowing tubes); the explainer as a video texture plus a full-screen video. The camera path re-uses the beam spline.
@@ -109,7 +109,7 @@ What I did, in one line.
 
 - **Video calls compress hard, at maybe 15–30 fps.** Fine grain, thin lines, small text and particles turn to mush, so:
   - type ≥ 40 px at 1080p, and no film grain;
-  - 2 px+ lines, sparse and large snow;
+  - 2 px+ lines, no fine particles, and a darkroom that's warm but not too dark;
   - camera flights of 1.5–2 s, eased, with no whip-pans.
 - **Share a Chrome tab**, not the whole screen, with "optimise for video" (Zoom) or tab audio on (Meet/Teams) if the explainer has sound. **Ask the recruiter which platform** and rehearse on it with a friend.
 - **Your laptop does three jobs at once** (the call, WebGL and video decoding). Test the fps *during a call*, plugged in, with other apps closed.
@@ -127,7 +127,7 @@ What I did, in one line.
 
 **What other models make:**
 - **Style frames (first, day 1–2):** one still per hero from an image model (Weavy or Figma Weave from this session) to lock the look.
-- **Props (only if a scene needs them):** the lab bench, monitor and a wafer stand from text/image-to-3D (Meshy, Tripo, Rodin or Spline) as GLB, compressed with `gltf-transform`. Everything else is simple enough to model in code: the signpost, wafer, lens, calendar, chip and beam.
+- **Props (only if a scene needs them):** the lab bench, monitor and a wafer stand from text/image-to-3D (Meshy, Tripo, Rodin or Spline) as GLB, compressed with `gltf-transform`. Everything else is simple enough to model in code: the darkroom trays and prints, wafer, lens, calendar, chip and beam.
 - **Code:** each hero is a self-contained module with the spec above, so it can go to another model or session one at a time.
 
 **Accuracy (technical audience):** the modulator is a Mach–Zehnder interferometer; the wafer is 200 mm. Show the hero stills to someone in photonics before the 16th.
@@ -141,7 +141,7 @@ What I did, in one line.
 | Days | What |
 |---|---|
 | 1–2 Dec | Style frames for the 4 heroes · restyle act 2 as the screening room · ask which video platform |
-| 3–5 Dec | 3D world: renderer, beam spline, beats, overlays · Hero 1 (signpost) as the test scene · rehearse it on a real call |
+| 3–5 Dec | 3D world: renderer, beam spline, beats, overlays · Hero 1 (darkroom) as the test scene · rehearse it on a real call |
 | 6–8 Dec | Hero 2 (wafer + lens) · Hero 3 (calendar) |
 | 9–11 Dec | Hero 4 (modulator + pull-back) · your explainer in |
 | 12–13 Dec | One finish pass · presenter view · timing against the notes |
