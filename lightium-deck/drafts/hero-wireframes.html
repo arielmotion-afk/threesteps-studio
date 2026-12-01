@@ -40,7 +40,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
 <body>
 <header>
   <h1>Hero slides · wireframe drafts</h1>
-  <p>Transitions first (three options), then two options per hero, three key frames each (before, mid-build, end). Thin lines are structure, hatching is where your real images or films go, the green line is the beam. Colours are only hints of each scene's light. Headlines are placeholders.</p>
+  <p>Wilder intro concepts first, then transitions (three options), then two options per hero, three key frames each (before, mid-build, end). Thin lines are structure, hatching is where your real images or films go, the green line is the beam. Colours are only hints of each scene's light. Headlines are placeholders.</p>
   <div class="legend"><span><i></i>the beam</span><span><i class="w"></i>object / structure</span><span><i class="h"></i>your real image or film</span></div>
 </header>
 
@@ -258,6 +258,88 @@ HEROES.unshift({ n: 'Transitions', t: '3D between slides, flat for the work', at
         [svg(PROJ, id => projSlide(id, '05 · Brands from zero', 'Jamba + Ardent', 'Identity, kits, datasheet, deck')), '<b>Arrive</b> · next slide']],
     pro: ['cheapest', 'most "you"', 'quick between projects'], con: ['less spatial than A'] },
 ]});
+
+// ---------- INTRO: wilder concepts ----------
+const IRI = ['#ff6ad5', '#ffd166', '#35F2BE', '#6ad1ff', '#a98bff'];
+function bubbleTitle(id) {
+  let s = txt(960, 560, 'ARIEL PAZ', 230, '#11141B', { f: 'Mona Sans', w: 900, wide: 1, a: 'middle' });
+  s += `<defs><linearGradient id="${id}ir" x1="0" y1="0" x2="1" y2="1">${IRI.map((c, k) => `<stop offset="${k / 4}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
+  return s + circ(1230, 360, 260, 'rgba(255,255,255,.18)', `url(#${id}ir)`, 10) + circ(560, 760, 120, 'rgba(255,255,255,.18)', `url(#${id}ir)`, 6);
+}
+function filmBands(id, calm) {
+  let s = ''; for (let k = 0; k < 26; k++) { const r = 120 + k * 70, c = IRI[k % 5];
+    s += `<ellipse cx="${960 + Math.sin(k) * (calm ? 10 : 90)}" cy="${540 + Math.cos(k * 1.3) * (calm ? 6 : 60)}" rx="${r * 1.5}" ry="${r * (calm ? .25 : .9)}" fill="none" stroke="${c}" stroke-width="${calm ? 10 : 34}" opacity="${calm ? .9 : .55}" transform="rotate(${calm ? 0 : k * 7} 960 540)"/>`; }
+  return s;
+}
+function nested(id, depth) {   // Droste: frames inside frames
+  let s = ''; const labels = ['one pixel', 'a Notch frame', 'a laptop', 'a booth', 'a launch', ''];
+  for (let k = depth; k >= 0; k--) { const sc = Math.pow(.42, depth - k), w = 1700 * sc, h = 960 * sc, x = 960 - w / 2, y = 560 - h / 2;
+    s += rect(x, y, w, h, k === 0 ? '#fff' : 'rgba(255,255,255,.04)', 'rgba(255,255,255,.75)', Math.max(1.5, 4 * sc), 10 * sc) + (k > 0 && k < depth + 1 && sc > .1 ? note(x + 16 * sc + 6, y + h + 30, labels[k]) : ''); }
+  return s + `<rect x="955" y="555" width="10" height="10" fill="${BEAM}"/>`;
+}
+function waferOfWork(id) {
+  let s = circ(960, 560, 440, 'rgba(255,255,255,.03)', 'rgba(255,255,255,.7)', 3);
+  for (let x = -6; x <= 6; x++) for (let y = -5; y <= 5; y++) { const cx = 960 + x * 68, cy = 560 + y * 80; if (Math.hypot(cx - 960, cy - 560) < 400) s += rect(cx - 30, cy - 36, 60, 72, `url(#${id}h)`, 'none', 0, 4); }
+  return s;
+}
+function cvPage(id, folded) {
+  let s = '';
+  if (!folded) { s += rect(660, 170, 600, 850, '#fff', 'none', 0, 4) + txt(710, 250, 'Ariel Paz', 40, '#11141B', { f: 'Arial', w: 700 });
+    ['EDUCATION', 'EMPLOYMENT', 'TOOLS'].forEach((h, k) => { s += txt(710, 340 + k * 220, h, 22, '#11141B', { f: 'Arial', w: 700 }); for (let j = 0; j < 4; j++) s += rect(710, 370 + k * 220 + j * 34, 420 - j * 50, 12, '#C9CED6', 'none', 0, 4); }); return s; }
+  s += poly([[260, 900], [960, 820], [1660, 900], [1660, 940], [960, 860], [260, 940]], '#fff', 'rgba(0,0,0,.2)', 2);   // open book
+  s += poly([[420, 860], [620, 520], [820, 840]], '#F4EFE6', '#11141B', 3) + hatch(id, 520, 600, 200, 140, 4) + txt(470, 470, 'Bezalel', 30, '#fff', { f: 'Mona Sans', w: 800, wide: 1 });
+  s += poly([[1000, 850], [1160, 470], [1380, 860]], '#F4EFE6', '#11141B', 3) + hatch(id, 1100, 560, 200, 140, 4) + txt(1060, 430, 'Lucerne', 30, '#fff', { f: 'Mona Sans', w: 800, wide: 1 });
+  return s + note(260, 1010, 'each page you turn pops up the next chapter, paper-engineered');
+}
+function aeTimeline(id, play, untitled) {
+  const rows = ['Bezalel', 'HSLU Lucerne', 'Lightricks', 'AI21 Labs', 'Freelance'], bars = [[0, .3], [.18, .25], [.3, .62], [.62, .9], [.86, 1]];
+  let s = rect(120, 300, 1680, 680, '#1E2230', 'rgba(255,255,255,.2)', 2, 10) + rect(120, 300, 1680, 50, '#262B3B', 'none', 0, 10);
+  const x0 = 520, x1 = 1760;
+  ['2013', '2017', '2022', '2026'].forEach((y, k) => s += note(x0 + k * (x1 - x0) / 3 - 20, 334, y, 'rgba(255,255,255,.6)'));
+  rows.concat(untitled ? ['untitled layer'] : []).forEach((r, k) => { const y = 380 + k * 95;
+    s += txt(150, y + 42, r, 30, k === 5 ? BEAM : '#fff', { f: 'Inter Tight', w: 500 });
+    if (k < 5) { const [a, b] = bars[k]; s += rect(x0 + a * (x1 - x0), y + 14, (b - a) * (x1 - x0), 44, ['#6E8CFF', '#A98BFF', '#FF8FB1', '#FFD166', '#35F2BE'][k], 'none', 0, 6);
+      [a + .02, (a + b) / 2, b - .02].forEach((t) => s += poly([[x0 + t * (x1 - x0), y + 22], [x0 + t * (x1 - x0) + 12, y + 36], [x0 + t * (x1 - x0), y + 50], [x0 + t * (x1 - x0) - 12, y + 36]], '#fff', 'none')); }
+    else s += rect(x0 + play * (x1 - x0), y + 14, 120, 44, 'none', BEAM, 3, 6, 'stroke-dasharray="10 8"'); });
+  const px = x0 + play * (x1 - x0);
+  return s + ln([[px, 300], [px, 980]], '#FF5A3C', 4) + poly([[px - 14, 300], [px + 14, 300], [px, 322]], '#FF5A3C', 'none');
+}
+function attic(id, reveal) {
+  let s = rect(0, 0, W, H, '#06070B', 'none', 0);
+  const objs = [[360, 760, 'a Lightricks phone'], [760, 700, 'a Maestro booth model'], [1160, 760, 'the YAAP mic'], [1560, 700, 'the Notch orb']];
+  objs.forEach(([x, y, n], k) => { const on = k < reveal; s += poly([[x - 130, y + 110], [x - 90, y - 90], [x + 90, y - 90], [x + 130, y + 110]], on ? 'rgba(255,255,255,.10)' : 'rgba(255,255,255,.03)', on ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.12)', 3);
+    if (on) s += note(x - 110, y + 160, n, '#fff'); });
+  if (reveal > 0 && reveal < 4) { const [x, y] = objs[reveal - 1]; s += cone(id, [[960, 1080], [990, 1080], [x + 170, y - 140], [x - 170, y + 160]]); }
+  return s;
+}
+const INTRO = { n: 'Intro', t: 'Wilder ideas for the opening', at: 'right after the title (or instead of it) · the rule from the reference: an ordinary thing does something impossible, and that is the point', opts: [
+  { k: '1', t: 'Thin film (my favourite)', p: 'Click on the title: the camera flies into one of your bubbles. Inside, the screen is all swirling soap-film colour. Line: “A bubble’s colours are light interfering in a film about as thin as a wavelength.” The bands calm into flat, even layers. Line: “Lightium works in thin film too. Lithium niobate, not soap. And their modulators run on interference as well.” Then the layers become the floor of the world, and the talk starts. It turns your portfolio motif into their physics in 20 seconds. <em>(Physics is right: soap-bubble colour is thin-film interference; TFLN = thin-film lithium niobate; their modulators are interferometers.)</em>',
+    f: [[svg('#E4E9F1', id => bubbleTitle(id), 'rgba(63,182,255,.3)'), '<b>Click 0</b> · the title, as now'],
+        [svg('#0B0C14', id => filmBands(id, false) + rect(80, 890, 1300, 160, 'rgba(5,6,10,.82)', 'none', 0, 18) + txt(120, 960, 'A bubble’s colours are light interfering in a film', 44, '#fff', { f: 'Mona Sans', w: 800, wide: 1 }) + txt(120, 1020, 'about as thin as a wavelength.', 44, '#fff', { f: 'Mona Sans', w: 800, wide: 1 })), '<b>Click 1</b> · inside the bubble: pure interference colour'],
+        [svg('#0B0C14', id => filmBands(id, true) + rect(80, 890, 1000, 160, 'rgba(5,6,10,.82)', 'none', 0, 18) + txt(120, 960, 'Lightium works in thin film too.', 52, '#fff', { f: 'Mona Sans', w: 800, wide: 1 }) + txt(120, 1020, 'Lithium niobate, not soap.', 40, 'rgba(255,255,255,.65)', { f: 'Mona Sans', w: 800, wide: 1 })), '<b>Click 2</b> · the colours settle into flat layers → the world']],
+    pro: ['bridges your bubbles and their physics', 'a genuinely smart first 20 s', 'technical team will enjoy it'], con: ['needs a good film shader', 'must be phrased carefully'] },
+  { k: '2', t: 'Powers of ten, from one pixel', p: 'Black screen, one glowing pixel. “Everything I’ve made ends up as this: light on a screen.” Click: a continuous zoom out. The pixel is part of a Notch frame, the frame is on a laptop, the laptop in a booth, the booth in a launch film… real work nested inside real work. Last click: you’re far out, and all your projects are tiles arranged like dies on a 200 mm wafer.',
+    f: [[svg('#000', id => `<rect x="950" y="530" width="20" height="20" fill="${BEAM}"/>` + `<rect x="910" y="490" width="100" height="100" fill="${BEAM}" opacity=".15" filter="url(#${id}b)"/>` + txt(960, 860, 'Everything I’ve made ends up as this:', 46, '#fff', { f: 'Mona Sans', w: 800, wide: 1, a: 'middle' }) + txt(960, 930, 'light on a screen.', 46, BEAM, { f: 'Mona Sans', w: 800, wide: 1, a: 'middle' })), '<b>Click 0</b> · one pixel'],
+        [svg('#05060A', id => nested(id, 4)), '<b>Click 1</b> · zooming out through nested real work'],
+        [svg('#05060A', id => waferOfWork(id) + txt(960, 1050, 'all of it, laid out like dies on a wafer', 34, 'rgba(255,255,255,.75)', { f: 'Bricolage Grotesque', w: 400, a: 'middle' })), '<b>Click 2</b> · the whole body of work, as a wafer']],
+    pro: ['shows a LOT of real work in 15 s', 'ends on their world (the wafer)'], con: ['needs good stills that nest', 'fast zooms can smear over a call'] },
+  { k: '3', t: 'The CV that won’t stay flat', p: 'Opens on exactly what they asked for: a plain one-page CV (“educational and employment history”). Beat. Then the page folds itself into a pop-up book. Each click turns a page and a chapter pops up in paper: Bezalel, Lucerne, Lightricks, AI21, freelance, each with the real work printed on it. The last spread is a blank page. It honours the brief and breaks it at the same time.',
+    f: [[svg('#D9DCE2', id => cvPage(id, false), 'rgba(255,255,255,.4)'), '<b>Click 0</b> · the brief, taken literally'],
+        [svg('#20242E', id => cvPage(id, true), 'rgba(255,255,255,.1)'), '<b>Click 1</b> · it folds into a pop-up book'],
+        [svg('#20242E', id => poly([[260, 900], [960, 820], [1660, 900], [1660, 940], [960, 860], [260, 940]], '#fff', 'rgba(0,0,0,.2)', 2) + txt(1200, 760, '?', 140, 'rgba(255,255,255,.5)', { f: 'Mona Sans', w: 900, wide: 1 }) + note(260, 1010, 'the last spread: a blank page'), 'rgba(255,255,255,.1)'), '<b>Last click</b> · a blank page']],
+    pro: ['answers the brief with a wink', 'craft-y, warm, very "designer"'], con: ['paper folding is hard to make look good'] },
+  { k: '4', t: 'My career as an After Effects comp', p: 'The world you live in: a timeline. Each job is a layer bar, with keyframes on the moments that mattered. The playhead scrubs through the years and a viewer above it plays the work at that point in time. At the end, the layers stop at the playhead… and below them sits an empty, dashed layer called “untitled”.',
+    f: [[svg('#11131B', id => aeTimeline(id, .05, false)), '<b>Click 0</b> · the comp, playhead in 2013'],
+        [svg('#11131B', id => aeTimeline(id, .55, false)), '<b>Click 1</b> · scrubbing; the viewer plays that year’s work'],
+        [svg('#11131B', id => aeTimeline(id, .97, true)), '<b>Click 2</b> · the end of the comp, and an untitled layer']],
+    pro: ['100% your native world', 'lets real work play in sync'], con: ['more UI than wonder', 'less obvious to non-designers'] },
+  { k: '5', t: 'The dark attic, with a torch', p: 'The screen goes dark. One beam of light, a torch you move with the mouse, finds objects under dust sheets, one per chapter of your career. Lift a sheet and the work plays. Interactive and about light, but dark scenes compress badly over a video call.',
+    f: [[svg('#06070B', id => attic(id, 0)), '<b>Click 0</b> · darkness'],
+        [svg('#06070B', id => attic(id, 2)), '<b>Click 2</b> · the torch finds things'],
+        [svg('#06070B', id => attic(id, 4)), '<b>Last</b> · all uncovered']],
+    pro: ['interactive, playful'], con: ['dark + remote = muddy', 'slow to get going'] },
+]};
+HEROES.unshift(INTRO);
 document.getElementById('out').innerHTML = HEROES.map((h) => `<section class="hero"><h2>${h.n} · ${h.t} <small>${h.at}</small></h2>${h.opts.map((o) => `
   <div class="opt"><h3><b>${o.k}</b>${o.t}</h3><p>${o.p}</p>
     <div class="frames">${o.f.map(([s, c]) => `<figure>${s}<figcaption>${c}</figcaption></figure>`).join('')}</div>
