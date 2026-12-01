@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette options</title>
+<style>
+body { margin: 0; background: #EEF0F3; color: #0A0D14; font: 15px/1.45 system-ui, sans-serif; padding: 28px; }
+h1 { font: 800 30px/1.1 system-ui; margin: 0; } header p { color: #6B7280; max-width: 900px; margin: 8px 0 0; }
+.c { background: #fff; border-radius: 16px; padding: 18px; margin-top: 18px; }
+.c h2 { font: 800 18px system-ui; margin: 0 0 4px; } .c > p { color: #6B7280; margin: 0 0 10px; }
+.base { display: flex; gap: 10px; } .base div { width: 160px; } .base span { display: block; height: 56px; border-radius: 10px; border: 1px solid rgba(0,0,0,.06); } .base b { display: block; font-size: 13px; margin-top: 6px; }
+.f { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 10px; align-items: center; }
+.f svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.sw { height: 100%; min-height: 90px; border-radius: 10px; display: grid; place-items: end start; padding: 8px; color: #fff; font: 700 13px system-ui; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Palette: three neutrals, one accent</h1>
+  <p>The neutrals stay fixed. Pick one accent: it’s the light in the 3D parts and the only pop on the light slides.</p>
+</header>
+<section class="c"><h2>Fixed neutrals</h2>
+  <div class="base"><div><span style="background:#F3EEE4"></span><b>Cream · #F3EEE4</b></div><div><span style="background:#DDE8F5"></span><b>Light blue · #DDE8F5</b></div><div><span style="background:#0A0D14"></span><b>Ink · #0A0D14</b><small style="color:#6B7280">type + space</small></div></div>
+</section>
+<div id="out"></div>
+<script>
+const W = 1600, H = 900, INK = '#0A0D14', CREAM = '#F3EEE4', BLUE = '#DDE8F5';
+const ACC = [['Signal orange', '#FF5A1F', 'warm, confident; reads like a laser line, strong on both dark and light'],
+             ['Electric violet', '#6E4BFF', 'cool and techy; elegant in space, calmer on cream'],
+             ['Hot red', '#F2333C', 'boldest; very “Swiss poster”, use sparingly']];
+let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const bar = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${c}"/>`;
+function space(a) { let s = `<rect width="${W}" height="${H}" fill="${INK}"/>`; seed = 3;
+  for (let i = 0; i < 200; i++) s += `<circle cx="${rnd() * W}" cy="${rnd() * H}" r="${rnd() * 1.8 + .3}" fill="#fff" opacity="${.15 + rnd() * .5}"/>`;
+  const P = [[300, 640], [520, 470], [780, 560], [1030, 360], [1250, 440]];
+  for (let i = 1; i < P.length; i++) s += `<line x1="${P[i - 1][0]}" y1="${P[i - 1][1]}" x2="${P[i][0]}" y2="${P[i][1]}" stroke="${a}" stroke-width="2.5"/>`;
+  P.forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="28" fill="${a}" opacity=".25"/><circle cx="${x}" cy="${y}" r="7" fill="#fff"/>`);
+  return s; }
+function light(a, bg) { return `<rect width="${W}" height="${H}" fill="${bg}"/>` + bar(90, 70, 170, 40, INK) + bar(90, 160, 640, 46, INK) + bar(90, 230, 420, 22, 'rgba(10,13,20,.45)')
+  + `<rect x="90" y="280" width="170" height="40" rx="20" fill="${a}"/>` + `<rect x="90" y="350" width="1420" height="480" rx="18" fill="rgba(10,13,20,.08)"/><rect x="90" y="826" width="560" height="6" rx="3" fill="${a}"/>`; }
+document.getElementById('out').innerHTML = ACC.map(([n, a, d], k) => `<section class="c"><h2>${k + 1} · ${n} · ${a}</h2><p>${d}</p>
+  <div class="f"><div class="sw" style="background:${a}">${a}</div><svg viewBox="0 0 ${W} ${H}">${space(a)}</svg><svg viewBox="0 0 ${W} ${H}">${light(a, k % 2 ? BLUE : CREAM)}</svg></div></section>`).join('');
+</script>
+</body>
+</html>
