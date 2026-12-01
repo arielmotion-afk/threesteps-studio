@@ -189,6 +189,9 @@ What I did, in one line.
 | Path: helix → timeline | `helix()` → `update(t, spool)` | your path |
 | Type waveform → tunnel | `glyphTunnel()` → `update(t, twist)` | refs 1 + 2 |
 | Spectral soap film | `filmMaterial()` | the intro |
+| **Ray of light (hero)** | `lightRay()` | the manta reference: ~60k particles, wing wave, glowing edges, speckles, a tail that sheds light |
+
+All scenes render through bloom (`UnrealBloomPass`) with neutral tone mapping, colour-managed once at the end.
 
 Specimen: `space/index.html` (needs a local server: `python3 -m http.server`). Each slide's 3D scene is built from these factories, so the world stays consistent.
 

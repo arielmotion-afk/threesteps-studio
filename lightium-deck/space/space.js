@@ -16,7 +16,7 @@ import * as THREE from 'three';
 // ------------------------------------------------------------------ palette + motion rules
 export const PALETTE = { ink: '#0A0D14', cream: '#F3EEE4', blue: '#DDE8F5', yellow: '#FFC93C', violet: '#6E4BFF', red: '#F2333C', stream: '#8FC7FF' };
 // custom shaders write raw values, so colours go in exactly as authored
-export const col = (hex) => new THREE.Color().setStyle(hex, THREE.LinearSRGBColorSpace);
+export const col = (hex) => new THREE.Color(hex);
 export const EASE = {
   inOut: (u) => (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
   out: (u) => 1 - Math.pow(1 - u, 3),
@@ -26,10 +26,10 @@ export const TIME = { transition: 1.3, build: .8, flight: 1.8 };   // seconds; k
 export const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
 // ------------------------------------------------------------------ stage
-export async function createStage(canvas, { background = PALETTE.ink, fov = 40 } = {}) {
+export async function createStage(canvas, { background = PALETTE.ink, fov = 40, bloom = { strength: .85, radius: .55, threshold: .12 } } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
-  renderer.toneMapping = THREE.AgXToneMapping;
+  renderer.toneMapping = THREE.NeutralToneMapping;   // keeps hues true (the film colours, the yellow)
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(background);
   const camera = new THREE.PerspectiveCamera(fov, 16 / 9, .01, 500);
@@ -40,9 +40,16 @@ export async function createStage(canvas, { background = PALETTE.ink, fov = 40 }
     envMap = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
     scene.environment = envMap;
   } catch (e) { /* glass still renders, just flatter */ }
-  const resize = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  // bloom: light that actually glows. RenderPass → UnrealBloom → OutputPass (tone mapping + sRGB, once)
+  let composer = null, bloomPass = null;
+  if (bloom) { try {
+    const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([import('./postprocessing/EffectComposer.js'), import('./postprocessing/RenderPass.js'), import('./postprocessing/UnrealBloomPass.js'), import('./postprocessing/OutputPass.js')]);
+    composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
+    bloomPass = new UnrealBloomPass(new THREE.Vector2(256, 256), bloom.strength, bloom.radius, bloom.threshold); composer.addPass(bloomPass); composer.addPass(new OutputPass());
+  } catch (e) { composer = null; } }
+  const resize = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); composer?.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   const ro = new ResizeObserver(resize); ro.observe(canvas); resize();
-  return { renderer, scene, camera, envMap, render: () => renderer.render(scene, camera), resize };
+  return { renderer, scene, camera, envMap, bloomPass, render: () => (composer ? composer.render() : renderer.render(scene, camera)), resize };
 }
 
 // ------------------------------------------------------------------ shared GLSL
@@ -115,7 +122,7 @@ export function filmShellMaterial() {
         float sw = fbm3(o*2.2 + vec3(0., uTime*.08, uTime*.05) + 1.6*vec3(fbm3(o*1.7 + uTime*.04), fbm3(o*1.7 - uTime*.05 + 3.), 0.));
         float d = mix(80., 950., smoothstep(.9, -.9, o.y)) * (.55 + .9*sw); vec3 c = thinFilm(d, cosT) * 7.; c = c/(1. + c);
         float fres = pow(1. - cosI, 2.2); vec3 L = normalize(vec3(-.5, .8, .6)); float spec = pow(max(dot(reflect(-L, N), V), 0.), 120.);
-        gl_FragColor = vec4(pow(c, vec3(1./2.2)) + spec, clamp(.12 + .85*fres + spec, 0., .95)); }` }) };
+        gl_FragColor = vec4(c + spec, clamp(.12 + .85*fres + spec, 0., .95)); }` }) };
 }
 export function glassSphere({ radius = 1, thread = 8, magnify = false } = {}) {
   const group = new THREE.Group(), shell = filmShellMaterial();
@@ -245,7 +252,59 @@ export function filmMaterial() {
       void main(){ vec2 p = vec2((vUv.x - .5) * uAsp, vUv.y - .5); float t = uTime;
         vec2 w = vec2(fbm2(p*1.3 + vec2(0., -t*.06)), fbm2(p*1.3 + vec2(5.2, 1.3) + t*.05)); float sw = fbm2(p*1.7 + 2.2*w + vec2(t*.03, -t*.08));
         float d = mix(mix(1100., 70., smoothstep(-.55, .55, p.y)) * (.45 + 1.1*sw), mix(1300., 120., smoothstep(-.6, .6, p.y)) + 25.*sin(p.x*3. + t*.3), uCalm);
-        vec3 c = thinFilm(d, 1.) * 9.; c = c/(1. + c); gl_FragColor = vec4(pow(c, vec3(1./2.2)) * smoothstep(1.25, .2, length(p * vec2(.8, 1.))), 1.); }` }) };
+        vec3 c = thinFilm(d, 1.) * 5.; c = c/(1. + c) * .55; gl_FragColor = vec4(c * smoothstep(1.25, .2, length(p * vec2(.8, 1.))), 1.); }` }) };
+}
+
+// ------------------------------------------------------------------ the hero: a ray of light
+// A manta ray made of ~60k particles: broad wings flapping with a travelling wave, glowing leading edges,
+// yellow speckles on its back, and a long tail that sheds a trail of light (the beam that threads the deck).
+export function lightRay({ body = 56000, tail = 7000, span = 4.2, chord = 3.8, seed = 21 } = {}) {
+  const rnd = seeded(seed), n = body + tail;
+  const aA = new Float32Array(n), aB = new Float32Array(n), aR = new Float32Array(n), aR2 = new Float32Array(n), aKind = new Float32Array(n), pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const isTail = i >= body;
+    // body: a = span position (-1..1), b = chord position (0 nose/leading edge .. 1 trailing edge), denser near the edges
+    if (!isTail) { const sgn = rnd() < .5 ? -1 : 1; aA[i] = sgn * Math.pow(rnd(), .85); aB[i] = Math.pow(rnd(), .9); }
+    else { aA[i] = rnd(); aB[i] = rnd(); }
+    aR[i] = rnd(); aR2[i] = rnd(); aKind[i] = isTail ? 1 : 0; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aA', new THREE.BufferAttribute(aA, 1)); g.setAttribute('aB', new THREE.BufferAttribute(aB, 1));
+  g.setAttribute('aR', new THREE.BufferAttribute(aR, 1)); g.setAttribute('aR2', new THREE.BufferAttribute(aR2, 1)); g.setAttribute('aKind', new THREE.BufferAttribute(aKind, 1));
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 50);
+  const uniforms = { uTime: { value: 0 }, uPx: { value: pxRatio() }, uSpan: { value: span }, uChord: { value: chord }, uY: { value: col(PALETTE.yellow) }, uB: { value: col('#5FB4FF') }, uFlap: { value: 1 } };
+  const pts = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */`
+      attribute float aA, aB, aR, aR2, aKind; uniform float uTime, uPx, uSpan, uChord, uFlap; varying vec3 vC; varying float vAl; uniform vec3 uY, uB;
+      void main(){
+        vec3 p; float bright, size; float s = abs(aA);
+        if (aKind < .5) {
+          // planform: chord shrinks toward the wingtips, the leading edge sweeps back
+          float ch = uChord * pow(1. - s, 1.25) + .05, lead = -.8 * pow(s, 1.15) * uChord;
+          float x = lead - aB * ch + uChord * .45;
+          float flap = sin(uTime * 1.35 - s * 2.3) * pow(s, 1.5) * 1.05 * uFlap;               // wings beat with a wave toward the tips
+          float camber = (1. - s) * .22 * sin(aB * 3.1416) - aB * .08;                       // a slightly domed back
+          p = vec3(aA * uSpan, flap + camber, x);                                           // span across x, nose toward +z
+          p += (vec3(aR, aR2, fract(aR * 7.31)) - .5) * .05;                                  // a little depth, so it reads as a volume
+          float lead_ = smoothstep(.09, .0, aB), trail = smoothstep(.9, 1., aB) * .5, tip = smoothstep(.85, 1., s);
+          float speck = step(.993, aR), gold = step(.9975, aR);                                // speckles: mostly cool, a few yellow
+          bright = .13 + .6 * lead_ + trail * .4 + tip * .3 + speck * 1.1; size = .02 + speck * .04 + lead_ * .01;
+          vC = mix(uB, vec3(.85, .95, 1.), lead_ * .6 + speck * .6); vC = mix(vC, uY, gold);
+        } else {
+          // tail: a thin line behind the body that sheds glittering particles
+          float u = aA, drift = fract(aR2 + uTime * .07);
+          float x = uChord * .45 - uChord - u * 5.5 - drift * 1.4;
+          float sway = sin(uTime * 1.35 - u * 3. - 2.3) * .25 * u;
+          float spread = drift * drift * .9 + .015;
+          p = vec3((aR - .5) * spread, sway + (aB - .5) * spread, x);
+          bright = (.22 + .8 * step(.93, aR2)) * (1. - drift) * (1. - u * .5); size = .018 + step(.93, aR2) * .03;
+          vC = mix(uB, uY, step(.85, aR));
+        }
+        vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
+        gl_PointSize = size * uPx * 300. / max(.1, -mv.z); vAl = bright * (.8 + .2 * sin(uTime * 3. + aR * 40.));
+      }`,
+    fragmentShader: /* glsl */`varying vec3 vC; varying float vAl;
+      void main(){ vec2 c = gl_PointCoord - .5; float d = length(c); gl_FragColor = vec4(vC, smoothstep(.5, .0, d) * vAl); }` }));
+  const group = new THREE.Group(); group.add(pts);
+  return { object: group, update: (t) => { uniforms.uTime.value = t; group.rotation.z = Math.sin(t * .3) * .14; group.position.y = Math.sin(t * .45) * .15; } };
 }
 
 // ------------------------------------------------------------------ helpers

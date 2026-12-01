@@ -45,6 +45,8 @@ const V3 = (...a) => new THREE.Vector3(...a);
 
 // each demo: build once, then show/hide; update(t, v) with v = the slider 0..1
 const DEMOS = [
+  { id: 'ray', name: 'Ray of light', ref: 'the manta reference · the hero', desc: 'A manta ray made of about 60,000 points of light: wings beating with a travelling wave, glowing leading edges, yellow speckles, and a long tail that sheds light. A ray of light, for a company that works in light; its tail is the beam that threads the deck.',
+    build() { const r = S.lightRay(); return { objs: [r.object], cam: [V3(1.2, 7.5, 7.2), V3(0, -.4, -1.4)], update(t) { r.update(t); r.object.rotation.y = .5 + Math.sin(t * .12) * .25; } }; } },
   { id: 'stars', name: 'Stars', ref: 'ref 7 · glints', desc: 'Space: thousands of soft stars, a few glinting with cross flares. The ground everything else stands on.',
     build() { return { objs: [], cam: [V3(0, 0, 10), V3(0, 0, 0)], update() {} }; } },
   { id: 'fiber', name: 'Fiber', ref: 'ref 4 · light dripping down a thread', desc: 'A glass fiber with pulses of light running along it, ending in one point of light. The beam that threads the deck.',
@@ -70,11 +72,12 @@ const DEMOS = [
   { id: 'film', name: 'Thin film', ref: 'the intro', desc: 'Real soap-film colour: the reflectance of a film a few hundred nanometres thick, computed at 16 wavelengths. Slide from swirling to calm bands.',
     build() { const f = S.filmMaterial(); const m = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), f.material); m.position.z = -1;
       return { objs: [m], cam: [V3(0, 0, 11.6), V3(0, 0, -1)], loop: 6, hideStars: true, update(t, v) { f.uniforms.uTime.value = t; f.uniforms.uCalm.value = S.EASE.inOut(v); } }; } },
-  { id: 'all', name: 'All together', ref: 'the language', desc: 'Stars, streams, the light-path floor, the spheres on their threads and the fiber ending in one point: the world the deck lives in.',
+  { id: 'all', name: 'All together', ref: 'the language', desc: 'The ray of light gliding past, stars, streams, the light-path floor, the spheres on their threads and the fiber ending in one point: the world the deck lives in.',
     build() { const st = S.streams({ count: 600 }), pl = S.streakPlane(), f = S.fiber({ points: [[0, 6, -3], [0, 2.5, -1.5], [0, .2, 0]], pulses: 4 });
       const ss = [[-3.6, .8, -2, .6], [-2, 1.6, -3.5, .4], [2.4, 1.2, -2.5, .7], [3.8, 0, -1, .45]].map(([x, y, z, r]) => { const s = S.glassSphere({ radius: r, thread: 7 }); s.object.position.set(x, y, z); return s; });
       const tip = new THREE.Sprite(new THREE.SpriteMaterial({ map: S.glowTexture('#FFC93C'), blending: THREE.AdditiveBlending, depthWrite: false })); tip.position.set(0, .2, 0); tip.scale.setScalar(1.2); pl.object.position.y = -2.2;
-      return { objs: [st.object, pl.object, f.object, tip, ...ss.map((s) => s.object)], cam: [V3(0, .6, 9), V3(0, .4, 0)], update(t, v) { st.update(t); pl.update(t); f.update(t); ss.forEach((s) => s.update(t)); camera.position.x = Math.sin(t * .1) * .8; } }; } },
+      const ray = S.lightRay({ body: 30000, tail: 4000 }); ray.object.scale.setScalar(.7); ray.object.position.set(-1, 2.6, -6); ray.object.rotation.y = 1.4;
+      return { objs: [st.object, pl.object, f.object, tip, ray.object, ...ss.map((s) => s.object)], cam: [V3(0, .6, 9), V3(0, .4, 0)], update(t, v) { st.update(t); pl.update(t); f.update(t); ray.update(t); ray.object.position.x = -9 + ((t * .6) % 18); ss.forEach((s) => s.update(t)); camera.position.x = Math.sin(t * .1) * .8; } }; } },
 ];
 
 const built = {}; let cur = null, auto = true, v = 0;
@@ -98,5 +101,5 @@ stage.renderer.setAnimationLoop(() => { const t = clock.getElapsedTime(), dt = t
   stars.update(t); if (cur) { if (!cur.b.ownCamera) { camera.position.copy(cur.b.cam[0]); camera.position.x += Math.sin(t * .15) * .25; camera.lookAt(cur.b.cam[1]); } cur.b.update(t, v); }
   stage.render(); });
 window.__space = { pick };
-pick(location.hash.slice(1) || 'all');
+pick(location.hash.slice(1) || 'ray');
 </script>
