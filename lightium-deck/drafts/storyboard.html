@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck storyboard</title>
+<style>
+body { margin: 0; background: #EEF0F3; color: #0A0D14; font: 14px/1.4 system-ui, sans-serif; padding: 24px; }
+h1 { font: 800 26px/1.1 system-ui; margin: 0 0 4px; } p.sub { color: #6B7280; margin: 0 0 14px; }
+.g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+figure { margin: 0; } svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+figcaption { font-size: 12.5px; color: #6B7280; margin-top: 4px; } figcaption b { color: #0A0D14; }
+.alt { outline: 3px dashed #F2333C; outline-offset: 3px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>The deck, in order</h1>
+<p class="sub">Current plan with every decision so far. Dark = 3D space, light = your work. Slide 10 shown both ways (dashed = the alternative).</p>
+<div class="g" id="g"></div>
+<script>
+const W = 1600, H = 900, INK = '#0A0D14', CREAM = '#F3EEE4', BLUE = '#DDE8F5', Y = '#FFC93C', V = '#6E4BFF', R = '#F2333C';
+let seed = 4; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const C = (x, y, r, f, ex = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${ex}/>`;
+const B = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(h / 2, 18)}" fill="${c}"/>`;
+const stars = (k = 140) => { let s = ''; seed = 4; for (let i = 0; i < k; i++) s += C(rnd() * W, rnd() * H, rnd() * 2 + .4, '#fff', `opacity="${.15 + rnd() * .45}"`); return s; };
+const media = (x, y, w, h, bg) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${bg}"/><polygon points="${x + w / 2 - 22},${y + h / 2 - 30} ${x + w / 2 - 22},${y + h / 2 + 30} ${x + w / 2 + 30},${y + h / 2}" fill="rgba(10,13,20,.45)"/>`;
+const head = (c = INK) => B(90, 70, 170, 40, c) + B(90, 150, 640, 50, c);
+const light = (bg, accent, extra = '') => `<rect width="${W}" height="${H}" fill="${bg}"/>` + head() + B(90, 225, 420, 22, 'rgba(10,13,20,.4)') + `<rect x="90" y="268" width="230" height="46" rx="23" fill="${accent}"/>` + media(90, 350, 1420, 470, 'rgba(10,13,20,.09)') + extra;
+const dark = (body) => `<rect width="${W}" height="${H}" fill="${INK}"/>${stars()}${body}`;
+const glowDot = (x, y, c, r = 7) => C(x, y, r * 4, c, 'opacity=".3"') + C(x, y, r, '#fff');
+const SLIDES = [
+  ['1 · Title', 'light blue · bubbles (built)', `<rect width="${W}" height="${H}" fill="${BLUE}"/>` + B(260, 330, 1000, 150, INK) + B(460, 520, 600, 60, INK) + C(1150, 300, 190, 'rgba(255,255,255,.35)', `stroke="${Y}" stroke-width="6"`) + C(380, 680, 80, 'rgba(255,255,255,.35)', `stroke="${V}" stroke-width="4"`)],
+  ['Intro', 'into the film → one point of light (built)', dark(C(800, 450, 300, Y, 'opacity=".12"') + glowDot(800, 450, Y, 9))],
+  ['2 · My path', 'vortex timeline (pick 1, 2 or 3)', dark(`<line x1="250" y1="450" x2="1300" y2="450" stroke="${Y}" stroke-width="5"/>` + [0, 1, 2, 3, 4].map(i => glowDot(450 + i * 210, 450, Y)).join('') + C(250, 450, 150, 'none', 'stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="4 10"') + C(250, 450, 80, 'none', 'stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="4 10"'))],
+  ['3 · Lightricks', 'cream · yellow highlighter (your role)', light(CREAM, Y)],
+  ['4 · Maestro', 'light blue · red edge (the lesson)', `<rect width="${W}" height="${H}" fill="${BLUE}"/>` + head() + media(90, 250, 960, 570, 'rgba(10,13,20,.09)') + `<rect x="1110" y="560" width="400" height="220" rx="16" fill="#fff"/><rect x="1110" y="560" width="16" height="220" rx="8" fill="${R}"/>` + B(1150, 610, 260, 18, INK) + B(1150, 650, 300, 14, 'rgba(10,13,20,.35)')],
+  ['5 · Brands from zero', 'cream · yellow highlight', `<rect width="${W}" height="${H}" fill="${CREAM}"/>` + head() + media(90, 280, 690, 480, 'rgba(10,13,20,.09)') + media(820, 280, 690, 480, 'rgba(10,13,20,.09)') + `<rect x="820" y="790" width="240" height="46" rx="23" fill="${Y}"/>`],
+  ['6 · Craft', 'dark · CRAFT. reel → Notch (built in 2D)', dark(`<text x="800" y="560" fill="none" stroke="${Y}" stroke-width="5" font-size="330" font-weight="900" font-family="system-ui" text-anchor="middle">CRAFT.</text>`)],
+  ['7 · Systems', 'light blue · yellow highlight', light(BLUE, Y)],
+  ['8 · How I work', 'cream · yellow on the 30%', `<rect width="${W}" height="${H}" fill="${CREAM}"/>` + head() + [0, 1, 2].map(i => `<rect x="${90 + i * 480}" y="270" width="440" height="230" rx="18" fill="#fff"/>`).join('') + [...Array(10)].map((_, i) => `<rect x="${90 + i * 142}" y="600" width="130" height="90" rx="12" fill="${i < 7 ? 'rgba(10,13,20,.15)' : Y}"/>`).join('')],
+  ['9 · From the outside', 'dark · violet · wafer under the lens', dark(C(950, 480, 320, 'none', `stroke="${V}" stroke-width="6"`) + C(800, 400, 120, 'rgba(255,255,255,.08)', 'stroke="#fff" stroke-width="4"') + [0, 1, 2, 3].map(i => `<rect x="90" y="${250 + i * 120}" width="380" height="90" rx="14" fill="rgba(255,255,255,${i ? .08 : .9})"/>`).join(''))],
+  ['10 · First 90 days', 'dark · red pin on OFC (current)', dark(`<rect x="160" y="170" width="1280" height="600" rx="10" fill="#F3EEE4" transform="rotate(-1 800 470)"/>` + [...Array(17 * 7)].map((_, i) => { const c = Math.floor(i / 7), r = i % 7, d = c * 7 + r - 3; const f = d >= 0 && d < 90 ? ['#BFD8F5', '#CFC2FF', '#FFE59A'][Math.floor(d / 30)] : 'rgba(10,13,20,.06)'; return `<rect x="${220 + c * 70}" y="${300 + r * 62}" width="60" height="52" rx="6" fill="${f}"/>`; }).join('') + C(940, 640, 14, R))],
+  ['10 · alternative', 'light · cream wall, same calendar', `<rect width="${W}" height="${H}" fill="${CREAM}"/>` + head() + `<rect x="160" y="250" width="1280" height="560" rx="10" fill="#fff"/>` + [...Array(17 * 7)].map((_, i) => { const c = Math.floor(i / 7), r = i % 7, d = c * 7 + r - 3; const f = d >= 0 && d < 90 ? ['#BFD8F5', '#CFC2FF', '#FFE59A'][Math.floor(d / 30)] : 'rgba(10,13,20,.05)'; return `<rect x="${220 + c * 70}" y="${330 + r * 62}" width="60" height="52" rx="6" fill="${f}"/>`; }).join('') + C(940, 670, 14, R), true],
+  ['11 · A taste', 'dark · violet · modulator + your explainer', dark(`<rect x="140" y="250" width="760" height="430" rx="16" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.5)" stroke-width="3"/><polygon points="490,410 490,520 580,465" fill="#fff"/>` + `<polyline points="980,470 1080,470 1140,400 1340,400 1400,470 1500,470" fill="none" stroke="${Y}" stroke-width="6"/><polyline points="1080,470 1140,540 1340,540 1400,470" fill="none" stroke="${Y}" stroke-width="6"/>` + `<rect x="1150" y="360" width="180" height="16" rx="4" fill="${V}"/>`)],
+  ['12 · Close', 'dark · tunnel back to one point', dark([...Array(14)].map((_, r) => `<ellipse cx="800" cy="450" rx="${(r + 1) * 52 * 1.4}" ry="${(r + 1) * 52}" fill="none" stroke="rgba(255,255,255,${.06 + r * .025})" stroke-width="2" stroke-dasharray="3 9"/>`).join('') + glowDot(800, 450, Y, 9))],
+];
+document.getElementById('g').innerHTML = SLIDES.map(([t, d, s, alt]) => `<figure><svg class="${alt ? 'alt' : ''}" viewBox="0 0 ${W} ${H}">${s}</svg><figcaption><b>${t}</b> · ${d}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>
