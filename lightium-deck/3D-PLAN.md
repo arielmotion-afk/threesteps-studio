@@ -160,3 +160,40 @@ What I did, in one line.
 | 12–13 Dec | One finish pass · presenter view · timing against the notes |
 | 14 Dec | Record MP4 fallbacks · PDF · photonics check · full rehearsal on the call platform |
 | 15 Dec | Freeze. Bug fixes only. |
+
+---
+
+## 8. Token budget: fixed scope, no additions
+
+The scope is frozen at what's listed here. Anything new replaces something on this list or waits until after the 16th.
+
+**Sessions (one focused session each, in this order)**
+
+| # | When | Session | Size | Done when |
+|---|---|---|---|---|
+| 0 | 1 Dec | Intro prototype (done) | – | Plays on phone and laptop |
+| – | 2–3 Dec | **You review, no tokens.** Pick: intro yes/no, which option per hero, which transition. Send all decisions in **one** message. | 0 | Decisions sent |
+| 1 | 3–4 Dec | Act 2 "screening room": restyle the existing project slides (CSS and copy, no new features) | S | All project slides flat, clean, big |
+| 2 | 4–6 Dec | 3D shell: put the intro into the deck, one shared renderer, beat model, fly-into-screen | L | Slides 1–2 are 3D, deck still navigable end to end |
+| 3 | 6–8 Dec | Hero: wafer and lens (reuses the bubble film shader) | M | 4 audience beats work |
+| 4 | 8–9 Dec | Hero: the calendar in 3D (ports the existing calendar) | M | Phases, OFC pin |
+| 5 | 9–11 Dec | Hero: modulator and pull-back, with your explainer in | M | Plays your file, ends on the close |
+| 6 | 12–13 Dec | Presenter view, record MP4 fallbacks, export PDF | S | Plan B works with WebGL switched off |
+| 7 | 14 Dec | Fixes from the rehearsal only | S | No open bugs |
+| – | 15 Dec | **Freeze.** No sessions. | 0 | – |
+
+S ≈ a short session, M ≈ about half of today, L ≈ about today. This plan is roughly two to three more days like today, spread over two weeks.
+
+**How to keep it cheap**
+- **Decide from wireframes, not builds.** Each build-then-change round costs about 5× a wireframe round.
+- **Batch feedback:** one message with every note per round, not one note at a time. Each round re-reads the files.
+- **One screenshot check per session, at low resolution.** Images are the most expensive thing I look at.
+- **Use a cheaper model for the mechanical work:** sessions 1, 6 and 7, copy edits and notes. Keep the strongest model for sessions 2–5 (3D and shaders).
+- **You do these yourself, no tokens:** the TFLN explainer in After Effects, choosing the Bezalel and Lightricks images, wording tweaks straight in `SPEAKER-NOTES.md`, rehearsing.
+- **Start each session by pointing at this file:** "Do session 3 from 3D-PLAN.md." That saves the re-explaining.
+
+**Cut list if time or tokens run short (cut from the top)**
+1. Calendar in 3D → keep the 2D calendar (already built).
+2. Modulator in 3D → your explainer plays full screen in the 2D slot (already built).
+3. 3D transitions between project slides → plain fades.
+4. Never cut: the intro, the wafer and lens, the screening room, and plan B.
