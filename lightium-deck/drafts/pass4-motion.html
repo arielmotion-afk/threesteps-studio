@@ -57,9 +57,9 @@ fig('s3a', [[s3a(1), '<b>Click 1</b> · the first principle, looping'], [s3a(2),
 // slide 3 B: out of sync → in sync
 function lanes(sync) { let s = ''; [0, 1, 2].forEach(i => { const y = 330 + i * 160, off = sync ? 0 : [0, 140, -90][i], spread = sync ? 1 : [1, .6, 1.4][i];
   s += `<line x1="200" y1="${y}" x2="1100" y2="${y}" stroke="rgba(10,13,20,.12)" stroke-width="3"/>`;
-  s += ghosts([[300 + off, y], [520 + off * spread, y], [800 + off * spread, y]], (a, b) => i === 0 ? C(a, b, 34, sync ? Y : INK) : i === 1 ? `<rect x="${a - 34}" y="${b - 34}" width="68" height="68" rx="10" fill="${sync ? Y : INK}"/>` : `<rect x="${a - 34}" y="${b - 34}" width="68" height="68" rx="34" fill="none" stroke="${sync ? Y : INK}" stroke-width="10"/>`);
-  s += curve(1220, y - 30, sync ? 'out' : ['out', 'inout', 'spring'][i], sync ? Y : INK); }); return s; }
-fig('s3b', [[svg(CREAM, head() + lanes(false)), '<b>Arrive</b> · three animations, three timings, three curves'], [svg(CREAM, head() + lanes(false) + `<rect x="0" y="0" width="${W}" height="${H}" fill="${CREAM}" opacity=".5"/>` + `<line x1="560" y1="260" x2="560" y2="820" stroke="${Y}" stroke-width="8" stroke-linecap="round"/>`), '<b>Click 1</b> · a yellow line sweeps through: the standard'], [svg(CREAM, head() + lanes(true)), '<b>After</b> · one curve, one rhythm, in sync']]);
+  s += ghosts([[300 + off, y], [520 + off * spread, y], [800 + off * spread, y]], (a, b) => i === 0 ? C(a, b, 34, INK) : i === 1 ? `<rect x="${a - 34}" y="${b - 34}" width="68" height="68" rx="10" fill="${INK}"/>` : `<rect x="${a - 34}" y="${b - 34}" width="68" height="68" rx="34" fill="none" stroke="${INK}" stroke-width="10"/>`);
+  s += curve(1220, y - 30, sync ? 'out' : ['out', 'inout', 'spring'][i], INK); }); return s + (sync ? `<rect x="1180" y="760" width="230" height="46" rx="23" fill="${Y}"/>` : ''); }
+fig('s3b', [[svg(CREAM, head() + lanes(false)), '<b>Arrive</b> · three animations, three timings, three curves'], [svg(CREAM, head() + lanes(false) + `<rect x="0" y="0" width="${W}" height="${H}" fill="${CREAM}" opacity=".5"/>` + `<line x1="560" y1="260" x2="560" y2="820" stroke="${Y}" stroke-width="8" stroke-linecap="round"/>`), '<b>Click 1</b> · a yellow line sweeps through: the standard'], [svg(CREAM, head() + lanes(true)), '<b>After</b> · one curve, one rhythm, in sync; the standard tagged in yellow']]);
 
 // slide 8
 const steps = [
