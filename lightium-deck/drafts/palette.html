@@ -17,7 +17,7 @@ h1 { font: 800 30px/1.1 system-ui; margin: 0; } header p { color: #6B7280; max-w
 </head>
 <body>
 <header>
-  <h1>Palette: three neutrals, one accent</h1>
+  <h1>Palette: three neutrals, one accent (yellow)</h1>
   <p>The neutrals stay fixed. Pick one accent: it’s the light in the 3D parts and the only pop on the light slides.</p>
 </header>
 <section class="c"><h2>Fixed neutrals</h2>
@@ -26,9 +26,8 @@ h1 { font: 800 30px/1.1 system-ui; margin: 0; } header p { color: #6B7280; max-w
 <div id="out"></div>
 <script>
 const W = 1600, H = 900, INK = '#0A0D14', CREAM = '#F3EEE4', BLUE = '#DDE8F5';
-const ACC = [['Signal orange', '#FF5A1F', 'warm, confident; reads like a laser line, strong on both dark and light'],
-             ['Electric violet', '#6E4BFF', 'cool and techy; elegant in space, calmer on cream'],
-             ['Hot red', '#F2333C', 'boldest; very “Swiss poster”, use sparingly']];
+const ACC = [['Sun yellow', '#FFC93C', 'the light in space; on light slides only as a fill with ink type on it (a highlighter), never as text or thin lines'],
+             ['Sun yellow, on light blue', '#FFC93C', 'same rule on the other light background']];
 let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const bar = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${c}"/>`;
 function space(a) { let s = `<rect width="${W}" height="${H}" fill="${INK}"/>`; seed = 3;
@@ -38,7 +37,7 @@ function space(a) { let s = `<rect width="${W}" height="${H}" fill="${INK}"/>`; 
   P.forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="28" fill="${a}" opacity=".25"/><circle cx="${x}" cy="${y}" r="7" fill="#fff"/>`);
   return s; }
 function light(a, bg) { return `<rect width="${W}" height="${H}" fill="${bg}"/>` + bar(90, 70, 170, 40, INK) + bar(90, 160, 640, 46, INK) + bar(90, 230, 420, 22, 'rgba(10,13,20,.45)')
-  + `<rect x="90" y="280" width="170" height="40" rx="20" fill="${a}"/>` + `<rect x="90" y="350" width="1420" height="480" rx="18" fill="rgba(10,13,20,.08)"/><rect x="90" y="826" width="560" height="6" rx="3" fill="${a}"/>`; }
+  + `<rect x="90" y="276" width="230" height="48" rx="24" fill="${a}"/>` + bar(112, 294, 186, 12, INK) + `<rect x="90" y="350" width="1420" height="480" rx="18" fill="rgba(10,13,20,.08)"/><rect x="1180" y="380" width="300" height="70" rx="12" fill="${a}"/>` + bar(1205, 408, 240, 14, INK); }
 document.getElementById('out').innerHTML = ACC.map(([n, a, d], k) => `<section class="c"><h2>${k + 1} · ${n} · ${a}</h2><p>${d}</p>
   <div class="f"><div class="sw" style="background:${a}">${a}</div><svg viewBox="0 0 ${W} ${H}">${space(a)}</svg><svg viewBox="0 0 ${W} ${H}">${light(a, k % 2 ? BLUE : CREAM)}</svg></div></section>`).join('');
 </script>
