@@ -100,16 +100,16 @@ export function starfield({ count = 3500, inner = 60, outer = 170, glints = 34, 
 // ------------------------------------------------------------------ fiber with pulses (ref 4)
 export function fiber({ points, color = PALETTE.yellow, radius = .02, pulses = 5, speed = .22, glow = 6 } = {}) {
   const curve = new THREE.CatmullRomCurve3(points.map((p) => (p.isVector3 ? p : new THREE.Vector3(...p))));
-  const len = curve.getLength(), uniforms = { uTime: { value: 0 }, uOn: { value: 1 }, uC: { value: col(color) }, uRep: { value: pulses }, uSpeed: { value: speed }, uLen: { value: len } };
-  const frag = (core) => `uniform float uTime, uOn, uRep, uSpeed, uLen; uniform vec3 uC; varying vec2 vUv;
+  const len = curve.getLength(), uniforms = { uTime: { value: 0 }, uOn: { value: 1 }, uReveal: { value: 1 }, uC: { value: col(color) }, uRep: { value: pulses }, uSpeed: { value: speed }, uLen: { value: len } };
+  const frag = (core) => `uniform float uTime, uOn, uRep, uSpeed, uLen, uReveal; uniform vec3 uC; varying vec2 vUv;
     void main(){ float d = fract(vUv.x * uRep - uTime * uSpeed * uRep / max(.001, uLen) * 4.); float pulse = exp(-pow((d - .5) * uLen / uRep * 9., 2.));
-      float a = ${core ? '.35 + 2.2 * pulse' : '(.06 + .5 * pulse) * (1. - abs(vUv.y - .5) * 2.)'}; gl_FragColor = vec4(uC * (${core ? '1. + pulse' : '1.'}), a * uOn); }`;
+      float a = ${core ? '.35 + 2.2 * pulse' : '(.06 + .5 * pulse) * (1. - abs(vUv.y - .5) * 2.)'}; gl_FragColor = vec4(uC * (${core ? '1. + pulse' : '1.'}), a * uOn * smoothstep(uReveal, uReveal - .015, vUv.x)); }`;
   const vs = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
   const segs = Math.max(64, Math.round(len * 24));
   const core = new THREE.Mesh(new THREE.TubeGeometry(curve, segs, radius, 8), new THREE.ShaderMaterial({ uniforms, vertexShader: vs, fragmentShader: frag(true), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   const halo = new THREE.Mesh(new THREE.TubeGeometry(curve, segs, radius * glow, 8), new THREE.ShaderMaterial({ uniforms, vertexShader: vs, fragmentShader: frag(false), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
   const group = new THREE.Group(); group.add(halo, core);
-  return { object: group, curve, update: (t) => { uniforms.uTime.value = t; }, setOn: (v) => { uniforms.uOn.value = v; } };
+  return { object: group, curve, uniforms, update: (t) => { uniforms.uTime.value = t; }, setOn: (v) => { uniforms.uOn.value = v; }, reveal: (v) => { uniforms.uReveal.value = v; } };
 }
 
 // ------------------------------------------------------------------ glass sphere on a thread (The Art of Waiting)
@@ -199,20 +199,20 @@ export function helix({ count = 900, length = 12, radius = 1.5, turns = 4.5, cha
   const aU = new Float32Array(count), size = new Float32Array(count), ph = new Float32Array(count), pos = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) { aU[i] = i / count; size[i] = .05 + ((i * 7) % 5) * .012; ph[i] = i * .37; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aU', new THREE.BufferAttribute(aU, 1)); g.setAttribute('aSize', new THREE.BufferAttribute(size, 1)); g.setAttribute('aPhase', new THREE.BufferAttribute(ph, 1));
-  const uniforms = { uTime: { value: 0 }, uSpool: { value: 0 }, uPx: { value: pxRatio() }, uL: { value: length }, uR: { value: radius }, uTurns: { value: turns }, uY: { value: col(PALETTE.yellow) } };
+  const uniforms = { uTime: { value: 0 }, uSpool: { value: 0 }, uPx: { value: pxRatio() }, uL: { value: length }, uR: { value: radius }, uTurns: { value: turns }, uY: { value: col(PALETTE.yellow) }, uAlpha: { value: 1 } };
   const SHAPE = `vec3 shape(float u, out float k){ float a = u * uTurns * 6.2832 + uTime * .6; k = clamp((uSpool * 1.3 - u) * 3., 0., 1.);
     return vec3(-uL * .5 + u * uL, sin(a) * uR * (1. - k), cos(a) * uR * (1. - k)); }`;
   const pts = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: `attribute float aU, aSize, aPhase; uniform float uTime, uSpool, uPx, uL, uR, uTurns; varying float vK, vA; ${SHAPE}
       void main(){ float k; vec3 p = shape(aU, k); vK = k; vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
         gl_PointSize = aSize * (1. + k * .6) * uPx * 300. / max(.1, -mv.z); vA = .45 + .3 * sin(uTime + aPhase); }`,
-    fragmentShader: `uniform vec3 uY; varying float vK, vA; void main(){ vec2 c = gl_PointCoord - .5; gl_FragColor = vec4(mix(vec3(.92, .95, 1.), uY, step(.97, vK)), smoothstep(.5, 0., length(c)) * (vA + vK * .5)); }` }));
+    fragmentShader: `uniform vec3 uY; uniform float uAlpha; varying float vK, vA; void main(){ vec2 c = gl_PointCoord - .5; gl_FragColor = vec4(mix(vec3(.92, .95, 1.), uY, step(.97, vK)), smoothstep(.5, 0., length(c)) * (vA + vK * .5) * uAlpha); }` }));
   // chapter stars ride the same curve (evaluated in JS so labels can follow them)
   const stars = [], group = new THREE.Group(); group.add(pts);
   const starTex = glowTexture('#FFC93C');
   for (let c = 0; c < chapters; c++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, color: '#fff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.scale.setScalar(.75); group.add(s); stars.push(s); }
   const at = (u, t, spool) => { const a = u * turns * Math.PI * 2 + t * .6, k = clamp01((spool * 1.3 - u) * 3); return [new THREE.Vector3(-length / 2 + u * length, Math.sin(a) * radius * (1 - k), Math.cos(a) * radius * (1 - k)), k]; };
-  return { object: group, stars, at, update: (t, spool) => { uniforms.uTime.value = t; uniforms.uSpool.value = spool; stars.forEach((s, c) => { const [p, k] = at((c + .5) / chapters, t, spool); s.position.copy(p); s.scale.setScalar(.6 + k * .35); }); } };
+  return { object: group, stars, at, uniforms, fade: (a) => { uniforms.uAlpha.value = a; stars.forEach((s) => (s.material.opacity = a)); }, update: (t, spool) => { uniforms.uTime.value = t; uniforms.uSpool.value = spool; stars.forEach((s, c) => { const [p, k] = at((c + .5) / chapters, t, spool); s.position.copy(p); s.scale.setScalar(.6 + k * .35); }); } };
 }
 
 // ------------------------------------------------------------------ the work as tiny type: waveform → tunnel (refs 1 + 2)
@@ -270,10 +270,10 @@ export function lightRay({ body = 56000, tail = 7000, span = 4.2, chord = 3.8, s
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aA', new THREE.BufferAttribute(aA, 1)); g.setAttribute('aB', new THREE.BufferAttribute(aB, 1));
   g.setAttribute('aR', new THREE.BufferAttribute(aR, 1)); g.setAttribute('aR2', new THREE.BufferAttribute(aR2, 1)); g.setAttribute('aKind', new THREE.BufferAttribute(aKind, 1));
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 50);
-  const uniforms = { uTime: { value: 0 }, uPx: { value: pxRatio() }, uSpan: { value: span }, uChord: { value: chord }, uY: { value: col(PALETTE.yellow) }, uB: { value: col('#5FB4FF') }, uFlap: { value: 1 } };
+  const uniforms = { uTime: { value: 0 }, uPx: { value: pxRatio() }, uSpan: { value: span }, uChord: { value: chord }, uY: { value: col(PALETTE.yellow) }, uB: { value: col('#5FB4FF') }, uFlap: { value: 1 }, uForm: { value: 1 } };
   const pts = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: /* glsl */`
-      attribute float aA, aB, aR, aR2, aKind; uniform float uTime, uPx, uSpan, uChord, uFlap; varying vec3 vC; varying float vAl; uniform vec3 uY, uB;
+      attribute float aA, aB, aR, aR2, aKind; uniform float uTime, uPx, uSpan, uChord, uFlap, uForm; varying vec3 vC; varying float vAl; uniform vec3 uY, uB;
       void main(){
         vec3 p; float bright, size; float s = abs(aA);
         if (aKind < .5) {
@@ -298,13 +298,16 @@ export function lightRay({ body = 56000, tail = 7000, span = 4.2, chord = 3.8, s
           bright = (.22 + .8 * step(.93, aR2)) * (1. - drift) * (1. - u * .5); size = .018 + step(.93, aR2) * .03;
           vC = mix(uB, uY, step(.85, aR));
         }
+        float f = clamp(uForm * 1.6 - aR2 * .6, 0., 1.); f = f < .5 ? 4.*f*f*f : 1. - pow(-2.*f + 2., 3.) / 2.;   // form from one point, staggered
+        vec3 seedP = (vec3(aR, aR2, fract(aR * 13.7)) - .5) * .25 * (1. - f);
+        p = mix(seedP, p, f); bright *= mix(2.5, 1., f);
         vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
-        gl_PointSize = size * uPx * 300. / max(.1, -mv.z); vAl = bright * (.8 + .2 * sin(uTime * 3. + aR * 40.));
+        gl_PointSize = size * uPx * 300. / max(.1, -mv.z); vAl = bright * (.8 + .2 * sin(uTime * 3. + aR * 40.)) * smoothstep(0., .08, uForm);
       }`,
     fragmentShader: /* glsl */`varying vec3 vC; varying float vAl;
       void main(){ vec2 c = gl_PointCoord - .5; float d = length(c); gl_FragColor = vec4(vC, smoothstep(.5, .0, d) * vAl); }` }));
   const group = new THREE.Group(); group.add(pts);
-  return { object: group, update: (t) => { uniforms.uTime.value = t; group.rotation.z = Math.sin(t * .3) * .14; group.position.y = Math.sin(t * .45) * .15; } };
+  return { object: group, uniforms, update: (t) => { uniforms.uTime.value = t; } };
 }
 
 // ------------------------------------------------------------------ helpers
