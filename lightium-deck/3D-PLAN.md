@@ -263,3 +263,11 @@ S ≈ a short session, M ≈ about half of today, L ≈ about today. This plan i
 2. Modulator in 3D → your explainer plays full screen in the 2D slot (already built).
 3. 3D transitions between project slides → plain fades.
 4. Never cut: the intro, the wafer and lens, the screening room, and plan B.
+
+---
+
+## Reference inbox (to look at later)
+
+Instagram links can't be opened from the cloud session; when we look at these, send a short screen recording or save them to Pinterest.
+
+- 3 Dec · Instagram · https://www.instagram.com/p/Dgfs52gmjQ4/
