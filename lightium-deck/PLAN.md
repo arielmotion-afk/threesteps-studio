@@ -62,7 +62,7 @@ Dark = 3D space (the deep-sea space). Light = your work, calm and flat.
 | **7–8 Dec** | **Merge:** put the 3D into the deck. One live 3D layer for all dark slides: the ray intro (4–6), the wafer + lens (14), the modulator (16), the type tunnel (17). The 2D stand-ins become the fallback | L |
 | **9 Dec** | Polish the ray (body flex, head fins, tail whip); corals and snow behind Notch and Craft | M |
 | **10 Dec** | Your assets in (Bezalel photos, Lightricks pieces, the explainer); final light slides | S |
-| **11 Dec** | **Copy session** on a cheaper model: every parked copy note at once | S |
+| ~~11 Dec~~ | ~~Copy session~~ done 6 Dec | ✅ |
 | **12 Dec** | Presenter view (notes + timer + next slide), **MP4 backup** of every 3D scene, PDF | M |
 | **13–14 Dec** | Rehearse on the real call platform with a timer; fixes only | S |
 | **15 Dec** | **Freeze.** No changes | – |
@@ -86,9 +86,9 @@ Reference: “Nobody modeled this CD player. Claude wrote it.” Every object bu
 - [ ] **The TFLN explainer** from After Effects (slide 16)
 - [ ] **Which video platform** they use (Zoom, Meet or Teams), to rehearse on it
 - [ ] **Your decisions**, in one message:
-  1. Keep the title + film (slides 1–3) before the ray, or start straight on the point of light?
+  1. ~~Keep the title + film before the ray, or start straight on the point of light?~~ **Decided 6 Dec: approved as in the draft (title + film first).**
   2. ~~Slide 15: keep the layer stack, or another option?~~ **Decided 6 Dec: keep the layer stack.**
-  3. Transitions: keep the four, or change?
+  3. ~~Transitions: keep the four, or change?~~ **Decided 6 Dec: keep the four.**
 - [ ] Optional: screen recordings of the 3 Instagram references in the inbox
 
 ---
@@ -96,8 +96,7 @@ Reference: “Nobody modeled this CD player. Claude wrote it.” Every object bu
 ## 6. Rules we work by
 
 - **Design before build;** low-res checks, one per round; feedback in one message per round.
-- **Copy is parked** until the copy session (11 Dec). Parked notes so far:
-  - make “I'd love the next one to be taken in Zürich” and “If you hired me…” more matter-of-fact
+- **Copy session done 6 Dec** (on the cheaper model): all speaker notes rewritten matter-of-fact, not assuming the job, no groveling; joke slot marked on the “From the outside” slide. New copy notes go in a list here and get batched into one short pass.
 - **Screen-share safe:** big type, slow camera (flights under 2 s), no fine grain, accents as solid fills.
 - **Run locally:** `python3 -m http.server` in the repo, then open the page (3D needs a server, not a double-click).
 
