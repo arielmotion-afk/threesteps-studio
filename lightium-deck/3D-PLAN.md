@@ -271,3 +271,4 @@ S ≈ a short session, M ≈ about half of today, L ≈ about today. This plan i
 Instagram links can't be opened from the cloud session; when we look at these, send a short screen recording or save them to Pinterest.
 
 - 3 Dec · Instagram · https://www.instagram.com/p/Dgfs52gmjQ4/
+- 6 Dec · Instagram (carousel, image 7) · https://www.instagram.com/p/DfmrgHfjZPM/?img_index=7
