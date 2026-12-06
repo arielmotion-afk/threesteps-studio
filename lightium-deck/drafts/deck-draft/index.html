@@ -300,15 +300,15 @@ function film(t, calm) { x.fillStyle = INK; x.fillRect(0, 0, W, H);
     for (let X = -20; X <= W + 20; X += 16) { const Yb = 20 + k * 46 + Math.sin(X / 150 + t * 1.1 + k) * lerp(70, 5, calm) + Math.sin(X / 55 - t * 1.7 + k * 2) * lerp(20, 0, calm); X === -20 ? x.moveTo(X, Yb) : x.lineTo(X, Yb); } x.stroke(); }
   x.globalAlpha = 1; const g = x.createRadialGradient(800, 450, 300, 800, 450, 1000); g.addColorStop(0, 'rgba(10,13,20,0)'); g.addColorStop(1, 'rgba(10,13,20,.85)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
 // clients as distant stars: white logos beside small glowing points, drifting with a little parallax
-const CLIENTS = [['logo-notch.png', 900, 200, .9], ['logo-elementor.svg', 1130, 150, .6], ['logo-island.png', 1250, 262, .8], ['logo-noma.png', 1000, 335, .65], ['logo-dappas.png', 1330, 388, .5]].map(([f, X, Yy, d]) => {
+const CLIENTS = [['logo-notch.png', 900, 200, 1], ['logo-elementor.svg', 1130, 150, .45], ['logo-island.png', 1250, 262, .8], ['logo-noma.png', 1000, 335, .5], ['logo-dappas.png', 1330, 388, .3]].map(([f, X, Yy, d]) => {
   const o = { X, Yy, d, ready: false }, im = new Image();
   im.onload = () => { const h = 64, w = Math.round(im.naturalWidth * h / im.naturalHeight) || h * 4, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); o.c = c; o.ready = true; };
   im.src = 'm/' + f; return o; });
-function drawClients(t) { const a = step >= 3 ? cl((performance.now() - stepT) / 1400) : 0; if (!a) return;
+function drawClients(t) { const a = step >= 3 ? cl((performance.now() - stepT) / 1400) : 0, b = .45 + .55 * a;   // the stars are always there; the logos light up on the last build
   CLIENTS.forEach((o, k) => { const X = o.X + Math.sin(t * .3 + k * 2) * 9 * o.d, Yy = o.Yy + Math.cos(t * .25 + k * 3) * 5 * o.d, tw = .7 + .3 * Math.sin(t * 1.6 + k * 5);
-    x.globalAlpha = a; glow(X, Yy, 24 * o.d + 10, 'rgba(190,220,255,.55)'); x.globalAlpha = 1; dot(X, Yy, 2 + o.d * 3.5, '#fff', a * tw);
-    if (o.d > .75) { x.strokeStyle = `rgba(220,235,255,${.4 * a * tw})`; x.lineWidth = 1.2; const L = 9 + 6 * tw; x.beginPath(); x.moveTo(X - L, Yy); x.lineTo(X + L, Yy); x.moveTo(X, Yy - L * 1.3); x.lineTo(X, Yy + L * 1.3); x.stroke(); }
-    if (o.ready) { const h = 20 + o.d * 18, w = o.c.width * h / o.c.height; x.globalAlpha = a * (.45 + .45 * o.d) * tw; x.drawImage(o.c, X + 14, Yy - h / 2, w, h); x.globalAlpha = 1; } }); }
+    x.globalAlpha = b; glow(X, Yy, 26 * o.d + 8, 'rgba(190,220,255,.6)'); x.globalAlpha = 1; dot(X, Yy, 1.6 + o.d * 4, '#fff', b * tw);
+    if (o.d > .75) { x.strokeStyle = `rgba(220,235,255,${.45 * b * tw})`; x.lineWidth = 1.2; const L = 9 + 6 * tw; x.beginPath(); x.moveTo(X - L, Yy); x.lineTo(X + L, Yy); x.moveTo(X, Yy - L * 1.3); x.lineTo(X, Yy + L * 1.3); x.stroke(); }
+    if (o.ready) { const h = 14 + o.d * 24, w = o.c.width * h / o.c.height; x.globalAlpha = a * (.3 + .65 * o.d) * tw; x.drawImage(o.c, X + 14, Yy - h / 2, w, h); x.globalAlpha = 1; } }); }
 const GLYPHS = 'MAESTROJAMBAARDENTNOTCHYAAPWORDTUNEELEMENTORISLANDLIGHTRICKS'.split('');
 const IMGS = ['maestro-hero', 'jamba', 'yaap', 'wordtune', 'elementor', 'island', 'notch-adam', 'ardent-deck'].map((n) => Object.assign(new Image(), { src: `m/${n}.jpg` }));
 const OC = Object.assign(document.createElement('canvas'), { width: W, height: H }), o = OC.getContext('2d');
