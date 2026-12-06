@@ -1,5 +1,7 @@
 # Lightium deck · 3D plan
 
+> **Superseded 6 Dec by [PLAN.md](PLAN.md)** (the current plan). Kept as history and for the teardown in section 1.
+
 Status: plan only, nothing built. Interview Wed 16 Dec 2026 (15 days from today, 1 Dec).
 Remote interview (screen share). 4 hero 3D moments; the projects are shown plainly so they're easy to understand.
 
