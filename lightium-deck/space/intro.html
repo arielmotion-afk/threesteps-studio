@@ -67,8 +67,8 @@ const PATH = new THREE.CatmullRomCurve3([V(0, 0, 0), V(1.8, .5, 3.2), V(4.2, 1.2
 const U_GLIDE = .28;
 const beam = S.fiber({ points: [...Array(81)].map((_, i) => PATH.getPointAt(U_GLIDE + (1 - U_GLIDE) * i / 80)), pulses: 7, speed: .5, radius: .018, glow: 3.5 }); beam.reveal(0); scene.add(beam.object);
 const H0 = V(-13, .2, -42);
-const helix = S.helix(); helix.object.position.copy(H0); helix.fade(0); scene.add(helix.object);
-const LABELS = [['Bezalel', 'Visual Communication', '→ 2017'], ['HSLU Lucerne', 'Exchange semester', '2014–15'], ['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Tech and cyber clients', '2025–']];
+const helix = S.helix({ chapters: 3 }); helix.object.position.copy(H0); helix.fade(0); scene.add(helix.object);
+const LABELS = [['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Tech and cyber clients', '2025–']];
 const ov = document.getElementById('ov');
 const labs = LABELS.map(([n, r, y], i) => { const d = document.createElement('div'); d.className = 'lab'; d.innerHTML = `<i>${y}</i>${n}<small>${r}</small>`; ov.appendChild(d); return d; });
 
@@ -113,7 +113,7 @@ st.renderer.setAnimationLoop(() => {
   // the helix: fades in at the end of the beam, then unspools
   const hf = beat === 4 ? S.clamp01((p - .2) / .2) : 0; helix.fade(hf); helix.object.visible = hf > 0;
   const spool = beat === 4 ? S.clamp01((p - .4) / .55) : 0; helix.update(t, spool);
-  helix.stars.forEach((s, i) => { const w = s.getWorldPosition(tmp).project(camera), d = labs[i], [, k] = helix.at((i + .5) / 5, t, spool), up = i % 2 === 1;
+  helix.stars.forEach((s, i) => { const w = s.getWorldPosition(tmp).project(camera), d = labs[i], [, k] = helix.at((i + .5) / 3, t, spool), up = i % 2 === 1;
     d.style.left = ((w.x + 1) / 2 * 100) + '%'; d.style.top = `calc(${(1 - w.y) / 2 * 100}% ${up ? '- 9cqw' : '+ 2.2cqw'})`; d.style.opacity = beat === 4 && k > .9 ? 1 : 0; });
   st.render();
 });

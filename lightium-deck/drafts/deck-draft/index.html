@@ -119,9 +119,10 @@ button.main{background:var(--Y);color:#0A0D14}
       <div class="panel" style="bottom:auto;top:620px;background:none;padding:0"><em>Light,</em> mostly.</div>
     </section>
 
-    <section class="s dark" data-scene="helix" data-steps="3" data-name="My path" data-notes="Visual communication at Bezalel, with a semester at HSLU in Lucerne. Five years at Lightricks, from leading six designers to heading product creative. Four years at AI21 Labs, senior marketing designer and video lead. And the last year and a bit, freelance for tech and cyber companies. The logos are on screen.">
+    <section class="s dark" data-scene="helix" data-steps="3" data-name="My path" data-notes="Career first. Five years at Lightricks, from leading six designers to heading product creative. Four years at AI21 Labs, senior marketing designer and video lead. And the last year and a bit, freelance for tech and cyber companies. The logos are on screen. Before all that, a design degree at Bezalel, and a semester in Lucerne, which was more life than career, but it's a good story.">
       <div class="chip">My path</div>
       <h2 class="h" style="color:#fff">How I<br><span class="dim">got here.</span></h2>
+      <p class="cap" data-step="3" style="left:70px;top:745px;width:520px;line-height:1.5"><b style="color:#fff">Before:</b> Bezalel, B.Des. Visual Communication<br><b style="color:#fff">Off the CV:</b> a semester in Lucerne, 2014–15</p>
       <div class="logos" data-step="3"><img src="m/logo-notch.png" alt="Notch"><img src="m/logo-elementor.svg" alt="Elementor"><img src="m/logo-island.png" alt="Island"><img src="m/logo-noma.png" alt="Noma"><img src="m/logo-dappas.png" alt="Dappas"></div>
     </section>
 
@@ -302,7 +303,7 @@ function film(t, calm) { x.fillStyle = INK; x.fillRect(0, 0, W, H);
 const GLYPHS = 'MAESTROJAMBAARDENTNOTCHYAAPWORDTUNEELEMENTORISLANDLIGHTRICKS'.split('');
 const IMGS = ['maestro-hero', 'jamba', 'yaap', 'wordtune', 'elementor', 'island', 'notch-adam', 'ardent-deck'].map((n) => Object.assign(new Image(), { src: `m/${n}.jpg` }));
 const OC = Object.assign(document.createElement('canvas'), { width: W, height: H }), o = OC.getContext('2d');
-const NAMES = [['Bezalel', 'Visual Communication', '→ 2017'], ['HSLU Lucerne', 'Exchange semester', '2014–15'], ['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Tech and cyber clients', '2025–']];
+const NAMES = [['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Tech and cyber clients', '2025–']];
 const SCENES = {
   bubbles(t) {
     const nm = () => { x.fillStyle = '#DDE8F5'; x.fillRect(0, 0, W, H); x.fillStyle = INK; x.font = '900 200px "Mona Sans", sans-serif'; x.fillText('Ariel Paz', 64, 470);
@@ -332,7 +333,7 @@ const SCENES = {
     for (let i = 0; i < N; i++) { const [X, Yy, z, k] = P(i / N); if (k > .97) { if (lastS) { x.strokeStyle = 'rgba(255,201,60,.9)'; x.lineWidth = 4; x.beginPath(); x.moveTo(...lastS); x.lineTo(X, Yy); x.stroke(); } lastS = [X, Yy]; }
       else dot(X, Yy, 1.4 + (z + 1) * 1.1, '#fff', .18 + (z + 1) * .3); }
     glow(lastS ? lastS[0] : 140, base, 40, 'rgba(255,201,60,.6)');
-    NAMES.forEach(([n, r, yr], i) => { const u = (i + .5) / 5, [X, Yy, z, k] = P(u), up = i % 2 === 1;
+    NAMES.forEach(([n, r, yr], i) => { const u = (i + .5) / NAMES.length, [X, Yy, z, k] = P(u), up = i % 2 === 1;
       glow(X, Yy, 40, 'rgba(255,201,60,.55)'); dot(X, Yy, 8 + (z + 1) * 1.5, '#fff'); x.globalAlpha = cl(k * 1.4); x.textAlign = 'center';
       const ly = up ? Yy - 84 : Yy + 56; x.fillStyle = Y; x.font = '700 17px "Inter Tight", sans-serif'; x.fillText(yr, X, up ? Yy - 112 : Yy + 34 + 66 + 26);
       x.fillStyle = '#fff'; x.font = '800 24px "Mona Sans", sans-serif'; x.fillText(n, X, ly); x.font = '400 16px "Inter Tight", sans-serif'; x.fillStyle = 'rgba(255,255,255,.66)'; x.fillText(r, X, ly + 26);

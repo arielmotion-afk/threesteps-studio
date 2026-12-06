@@ -31,7 +31,7 @@ Whatever I make, a launch film, a sales deck, a datasheet, it ends up on a scree
 
 ## 5 · My path
 
-Visual communication at Bezalel, with a semester at HSLU in Lucerne. Five years at Lightricks, from leading six designers to heading product creative. Four years at AI21 Labs, senior marketing designer and video lead. And the last year and a bit, freelance for tech and cyber companies. The logos are on screen.
+Career first. Five years at Lightricks, from leading six designers to heading product creative. Four years at AI21 Labs, senior marketing designer and video lead. And the last year and a bit, freelance for tech and cyber companies. The logos are on screen. Before all that, a design degree at Bezalel, and a semester in Lucerne, which was more life than career, but it's a good story.
 
 ---
 
