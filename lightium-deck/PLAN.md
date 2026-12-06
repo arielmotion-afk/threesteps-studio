@@ -38,7 +38,7 @@ Dark = 3D space (the deep-sea space). Light = your work, calm and flat.
 | 12 | Systems | light blue | YAAP + Wordtune | ✅ |
 | 13 | How I work | cream | Brief → system → templates, 70/30 | ✅ |
 | 14 | From the outside | dark, violet | Dies snap from chaos into a wafer; the lens visits four audiences | ⏳ kit ready, scene to build |
-| 15 | First 90 days | light blue | The layer stack, OFC on 7 March | ✅ (placeholder design) |
+| 15 | First 90 days | light blue | The layer stack, OFC on 7 March | ✅ (decided) |
 | 16 | A taste | dark | Your explainer, then the modulator with light pulses | ⏳ needs your explainer; 3D scene to build |
 | 17 | Close | dark | Project names as tiny type → tunnel → one point. “Thank you. Questions?” | ⏳ kit ready, scene to wire |
 
@@ -79,7 +79,7 @@ Dark = 3D space (the deep-sea space). Light = your work, calm and flat.
 - [ ] **Which video platform** they use (Zoom, Meet or Teams), to rehearse on it
 - [ ] **Your decisions**, in one message:
   1. Keep the title + film (slides 1–3) before the ray, or start straight on the point of light?
-  2. Slide 15: keep the layer stack, or another option?
+  2. ~~Slide 15: keep the layer stack, or another option?~~ **Decided 6 Dec: keep the layer stack.**
   3. Transitions: keep the four, or change?
 - [ ] Optional: screen recordings of the 3 Instagram references in the inbox
 
