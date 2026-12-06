@@ -39,7 +39,7 @@ button.main{background:#FFC93C;color:#0A0D14}
   <p class="lead">The opening, carried by the ray of light. Tap the right side or Next to advance.</p>
   <div class="stage" id="stage"><canvas id="cv"></canvas>
     <div class="ov" id="ov">
-      <div class="line big" data-b="0">It all ends up<br><em>on a screen.</em></div>
+      <div class="line big" data-b="0"><em>Light,</em> mostly.</div>
       <div class="line name" data-b="2">Ariel Paz<small>Motion and brand design.</small></div>
       <div class="line head" data-b="4">How I<br><span>got here.</span></div>
     </div>
@@ -68,7 +68,7 @@ const U_GLIDE = .28;
 const beam = S.fiber({ points: [...Array(81)].map((_, i) => PATH.getPointAt(U_GLIDE + (1 - U_GLIDE) * i / 80)), pulses: 7, speed: .5, radius: .018, glow: 3.5 }); beam.reveal(0); scene.add(beam.object);
 const H0 = V(-13, .2, -42);
 const helix = S.helix(); helix.object.position.copy(H0); helix.fade(0); scene.add(helix.object);
-const LABELS = [['Bezalel', 'Visual Communication', '→ 2017'], ['HSLU Lucerne', 'Exchange semester', '2014–15'], ['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Notch, Elementor, Island…', '2025–']];
+const LABELS = [['Bezalel', 'Visual Communication', '→ 2017'], ['HSLU Lucerne', 'Exchange semester', '2014–15'], ['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Tech and cyber clients', '2025–']];
 const ov = document.getElementById('ov');
 const labs = LABELS.map(([n, r, y], i) => { const d = document.createElement('div'); d.className = 'lab'; d.innerHTML = `<i>${y}</i>${n}<small>${r}</small>`; ov.appendChild(d); return d; });
 

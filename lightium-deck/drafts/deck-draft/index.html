@@ -74,6 +74,8 @@ button.main{background:var(--Y);color:#0A0D14}
 .layers g[data-step]{translate:0 -70px}
 .layers g[data-step].in{translate:0 0}
 .steps{font:600 13px var(--text);color:var(--muted)}
+.logos{right:70px;bottom:62px;display:flex;align-items:center;gap:30px;background:#fff;border-radius:20px;padding:18px 28px}
+.logos img{height:32px;width:auto;display:block}
 .s.cream::after,.s.blue::after{content:"Ariel Paz";position:absolute;right:70px;bottom:36px;font:600 16px var(--text);color:rgba(10,13,20,.45)}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes drop{0%{opacity:0;transform:translateY(-160px)}70%{transform:translateY(8px)}100%{opacity:1;transform:none}}
@@ -114,12 +116,13 @@ button.main{background:var(--Y);color:#0A0D14}
     </section>
 
     <section class="s dark" data-scene="point" data-name="One point" data-notes="Whatever I make, a launch film, a sales deck, a datasheet, it ends up on a screen. So, how I got here.">
-      <div class="panel" style="bottom:auto;top:620px;background:none;padding:0">It all ends up<br><em>on a screen.</em></div>
+      <div class="panel" style="bottom:auto;top:620px;background:none;padding:0"><em>Light,</em> mostly.</div>
     </section>
 
-    <section class="s dark" data-scene="helix" data-steps="3" data-name="My path" data-notes="Visual communication at Bezalel, with a semester at HSLU in Lucerne. Five years at Lightricks, from leading six designers to heading product creative. Four years at AI21 Labs, senior marketing designer and video lead. And the last year and a bit, freelance: Notch, Elementor, Island, Noma and others.">
+    <section class="s dark" data-scene="helix" data-steps="3" data-name="My path" data-notes="Visual communication at Bezalel, with a semester at HSLU in Lucerne. Five years at Lightricks, from leading six designers to heading product creative. Four years at AI21 Labs, senior marketing designer and video lead. And the last year and a bit, freelance for tech and cyber companies. The logos are on screen.">
       <div class="chip">My path</div>
       <h2 class="h" style="color:#fff">How I<br><span class="dim">got here.</span></h2>
+      <div class="logos" data-step="3"><img src="m/logo-notch.png" alt="Notch"><img src="m/logo-elementor.svg" alt="Elementor"><img src="m/logo-island.png" alt="Island"><img src="m/logo-noma.png" alt="Noma"><img src="m/logo-dappas.png" alt="Dappas"></div>
     </section>
 
     <section class="s cream" data-name="Lightricks" data-notes="At Lightricks I grew from six designers to thirteen, across motion, graphic design and 3D. What I'm proudest of isn't one piece. It's the motion standards we set for the whole company, so many teams shipping at once still felt like one product, in apps used by millions.">
@@ -299,7 +302,7 @@ function film(t, calm) { x.fillStyle = INK; x.fillRect(0, 0, W, H);
 const GLYPHS = 'MAESTROJAMBAARDENTNOTCHYAAPWORDTUNEELEMENTORISLANDLIGHTRICKS'.split('');
 const IMGS = ['maestro-hero', 'jamba', 'yaap', 'wordtune', 'elementor', 'island', 'notch-adam', 'ardent-deck'].map((n) => Object.assign(new Image(), { src: `m/${n}.jpg` }));
 const OC = Object.assign(document.createElement('canvas'), { width: W, height: H }), o = OC.getContext('2d');
-const NAMES = [['Bezalel', 'Visual Communication', '→ 2017'], ['HSLU Lucerne', 'Exchange semester', '2014–15'], ['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Notch, Elementor, Island…', '2025–']];
+const NAMES = [['Bezalel', 'Visual Communication', '→ 2017'], ['HSLU Lucerne', 'Exchange semester', '2014–15'], ['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Tech and cyber clients', '2025–']];
 const SCENES = {
   bubbles(t) {
     const nm = () => { x.fillStyle = '#DDE8F5'; x.fillRect(0, 0, W, H); x.fillStyle = INK; x.font = '900 200px "Mona Sans", sans-serif'; x.fillText('Ariel Paz', 64, 470);
