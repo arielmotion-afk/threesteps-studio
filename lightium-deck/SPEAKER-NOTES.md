@@ -7,7 +7,7 @@ Marked **[JOKE SLOT]** is yours to fill.
 
 ## 1 · Title
 
-Thanks for having me. I'm Ariel. I design, animate and write, mostly for companies whose products are hard to explain. Twelve minutes or so: where I come from, a few projects, and how I'd approach the role. Stop me any time.
+Thanks for having me. I'm Ariel. I'm a designer and animator who also writes. The last few years I worked on enterprise language models at AI21, so technical material is familiar ground, and I like telling complex stories. Twelve minutes or so: where I come from, a few projects, and how I'd approach the role. Stop me any time.
 
 ---
 
@@ -19,7 +19,7 @@ These colours aren't painted. A soap bubble is a film about as thin as a wavelen
 
 ## 3 · Simple to see
 
-Complex physics, simple to see. That's the part of my work I like most: taking something genuinely complex and making it clear, without making it wrong.
+Complex physics, simple to see. I like technical material, and I like it best when you can see how it works.
 
 ---
 
@@ -49,7 +49,7 @@ At AI21 Labs, the Maestro launch. Adva Cohen created the visual language. I buil
 
 ## 8 · Brands from zero
 
-Two brands from nothing. The Jamba hackathon, an internal AI21 event, end to end: brand, swag, social, landing page, and a participant kit so every team presented in one format. And Ardent, a science startup: the brand, then the sales kit, the AR-1 datasheet and the sales deck. That's my closest project to a deep-tech product with a technical buyer.
+Two brands from nothing. The Jamba hackathon, an internal AI21 event, end to end: brand, swag, social, landing page, and a participant kit so every team presented in one format. And Ardent, a science startup: the brand, then the sales kit, the AR-1 datasheet and the sales deck. Ardent is the one with a technical buyer.
 
 ---
 
