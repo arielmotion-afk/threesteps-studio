@@ -24,9 +24,9 @@ Dark = 3D space (the deep-sea space). Light = your work, calm and flat.
 
 | # | Slide | Look | What happens | Status |
 |---|---|---|---|---|
-| 1 | Title | light blue | “Ariel Paz · Making complex things clear.” The big bubble lenses your name | ✅ draft |
-| 2 | Into the film | dark | Fly into the bubble: real soap-film colour | ✅ draft |
-| 3 | Simple to see | dark | The film calms into bands | ✅ draft |
+| 1 | Title | light blue | “Ariel Paz · Making complex things clear.” The big bubble lenses your name | ⏸ undecided, low priority |
+| 2 | Into the film | dark | Fly into the bubble: real soap-film colour | ⏸ undecided, low priority |
+| 3 | Simple to see | dark | The film calms into bands | ⏸ undecided, low priority |
 | 4 | One point of light | dark | “Everything I make ends up as light on a screen.” | ✅ 3D (ray intro) |
 | 5 | The ray | dark | The point becomes the ray of light; it glides past | ✅ 3D (ray intro) |
 | 6 | My path | dark | The ray dives away, its beam becomes the helix, the helix unspools into the timeline | ✅ 3D (ray intro) |
@@ -86,7 +86,7 @@ Reference: “Nobody modeled this CD player. Claude wrote it.” Every object bu
 - [ ] **The TFLN explainer** from After Effects (slide 16)
 - [ ] **Which video platform** they use (Zoom, Meet or Teams), to rehearse on it
 - [ ] **Your decisions**, in one message:
-  1. ~~Keep the title + film before the ray, or start straight on the point of light?~~ **Decided 6 Dec: approved as in the draft (title + film first).**
+  1. **Open (6 Dec): the bubble title + thin film (slides 1–3) is undecided, low priority.** No work on it until the priority items are done. The ray intro is the priority opening; the bubble film stays in the draft as a placeholder and can be dropped.
   2. ~~Slide 15: keep the layer stack, or another option?~~ **Decided 6 Dec: keep the layer stack.**
   3. ~~Transitions: keep the four, or change?~~ **Decided 6 Dec: keep the four.**
 - [ ] Optional: screen recordings of the 3 Instagram references in the inbox
