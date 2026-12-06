@@ -1,7 +1,7 @@
 # Speaker notes · interview deck
 
 The current notes (updated 6 Dec). Spoken English, short sentences. About 958 words, roughly 6.8 minutes at a natural pace, plus builds, transitions and the 20-second explainer, inside the 10–15 minute slot.
-Marked **[JOKE SLOT]** is yours to fill; **[Client name]** means confirm permission first.
+Marked **[JOKE SLOT]** is yours to fill.
 
 ---
 
@@ -67,7 +67,7 @@ My favourite, so I'll be brief. For Notch I art-directed the Adam product explai
 
 ## 11 · AI co-pilot film
 
-A concept film for an AI co-pilot that runs inside an aircraft's mission computer. The audience was aviation veterans, who notice every inaccuracy, so it had to be right: the two-seat cockpit is correct down to the side-stick and the ejection seat, and every insignia is invented. They came with a loose script. I tightened it into five acts, and the story goes from overload to clarity. Alerts pile up, the pilot freezes for a moment, then the co-pilot brings forward the one that matters and the pilot approves. Human in the loop, always in command. The tone was pride, not spectacle. The part I'd show is the process: a Weavy pipeline where a master prompt feeds an LLM that writes the shot prompts, several models tested per shot, and a living rulebook of failures and fixes. Then I recut it in After Effects to a 143 BPM grid. [Client name: confirm before saying it.]
+A concept film for an AI co-pilot that runs inside an aircraft's mission computer. The audience was aviation veterans, who notice every inaccuracy, so it had to be right: the two-seat cockpit is correct down to the side-stick and the ejection seat, and every insignia is invented. They came with a loose script. I tightened it into five acts, and the story goes from overload to clarity. Alerts pile up, the pilot freezes for a moment, then the co-pilot brings forward the one that matters and the pilot approves. Human in the loop, always in command. The tone was pride, not spectacle. The part I'd show is the process: a Weavy pipeline where a master prompt feeds an LLM that writes the shot prompts, several models tested per shot, and a living rulebook of failures and fixes. Then I recut it in After Effects to a 143 BPM grid.
 
 ---
 
