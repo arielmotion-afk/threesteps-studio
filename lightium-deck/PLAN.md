@@ -71,6 +71,14 @@ Dark = 3D space (the deep-sea space). Light = your work, calm and flat.
 
 ---
 
+## 4b. Blender (from 7 Dec, when you're home)
+
+Reference: “Nobody modeled this CD player. Claude wrote it.” Every object built in Blender from code, real materials, exported for the web.
+- **How:** you connect your local copy of this repo to the session (Claude Desktop → Remote Control). I write Blender Python scripts, run Blender headless on your computer, and save GLB models into the repo; the deck loads them in three.js.
+- **What we'd model:** the ray (a sculpted body; its particles sampled from the real surface), corals, the wafer with real dies, the modulator chip, the glass spheres.
+- **Bonus:** Blender renders every 3D scene to MP4 in full quality: that's the backup for the call.
+- **Fits the schedule as:** 7–8 Dec merge + Blender models; 12 Dec Blender renders the MP4 backups.
+
 ## 5. What I need from you
 
 - [ ] **Bezalel photos** (for the path)
@@ -101,3 +109,4 @@ Instagram can't be opened from the cloud session: send a screen recording or a P
 - https://www.instagram.com/p/Dgfs52gmjQ4/
 - https://www.instagram.com/p/DfmrgHfjZPM/ (image 7)
 - https://www.instagram.com/p/DgIdc7ko7eV/
+- ✅ seen (screen recording, 6 Dec): the Blender-built CD player site, every object written in code; see 4b
