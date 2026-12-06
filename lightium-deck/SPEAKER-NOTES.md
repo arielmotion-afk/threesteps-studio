@@ -25,7 +25,7 @@ Complex physics, simple to see. I like technical material, and I like it best wh
 
 ## 4 · One point
 
-Whatever I make, a launch film, a sales deck, a datasheet, it ends up as light on a screen. So, how I got here.
+Whatever I make, a launch film, a sales deck, a datasheet, it ends up on a screen. So, how I got here.
 
 ---
 
