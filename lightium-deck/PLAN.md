@@ -83,6 +83,7 @@ Reference: “Nobody modeled this CD player. Claude wrote it.” Every object bu
 
 - [ ] **Bezalel photos** (for the path)
 - [ ] **2–3 Lightricks pieces** (slide 7)
+- [ ] **Newer clients (Axon Pulse, qbiq):** logos, 2–3 visuals each, and **confirm you can show both publicly** (client permission). Axon Pulse is framed as an aviation security product only; the story is “arrived with a vague script, I built the product”. qbiq is framed as early: a visual language that makes floor plans appealing and futuristic. New slide “Newer clients” sits after Notch; both also appear as stars on the path slide
 - [ ] **The TFLN explainer** from After Effects (slide 16)
 - [ ] **Which video platform** they use (Zoom, Meet or Teams), to rehearse on it
 - [ ] **Your decisions**, in one message:

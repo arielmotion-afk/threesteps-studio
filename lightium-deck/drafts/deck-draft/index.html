@@ -119,7 +119,7 @@ button.main{background:var(--Y);color:#0A0D14}
       <div class="panel" style="bottom:auto;top:620px;background:none;padding:0"><em>Light,</em> mostly.</div>
     </section>
 
-    <section class="s dark" data-scene="helix" data-steps="2" data-name="My path" data-notes="Career first. Five years at Lightricks, from leading six designers to heading product creative. Four years at AI21 Labs, senior marketing designer and video lead. And the last year and a bit, freelance for tech and cyber companies. The logos are on screen. Before all that, a design degree at Bezalel, and a semester in Lucerne, which was more life than career, but it's a good story.">
+    <section class="s dark" data-scene="helix" data-steps="2" data-name="My path" data-notes="Career first. Five years at Lightricks, from leading six designers to heading product creative. Four years at AI21 Labs, senior marketing designer and video lead. And the last year and a bit, freelance for tech and security companies. The logos are on screen. Before all that, a design degree at Bezalel, and a semester in Lucerne, which was more life than career, but it's a good story.">
       <div class="chip">My path</div>
       <h2 class="h" style="color:#fff">How I<br><span class="dim">got here.</span></h2>
       <p class="cap" data-step="2" style="left:70px;top:745px;width:520px;line-height:1.5"><b style="color:#fff">Before:</b> Bezalel, B.Des. Visual Communication<br><b style="color:#fff">Off the CV:</b> a semester in Lucerne, 2014–15</p>
@@ -178,6 +178,17 @@ button.main{background:var(--Y);color:#0A0D14}
       <img class="img" src="m/notch-adam.jpg" style="left:700px;top:120px;width:830px;height:467px" alt="">
       <img class="img" data-step="1" src="m/notch-orb.jpg" style="left:70px;top:520px;width:420px;height:262px" alt="">
       <p class="sub" data-step="1" style="left:520px;top:640px;width:500px;font-size:22px">That film led to a retainer, and to the Notch orb.</p>
+    </section>
+
+    <section class="s cream" data-name="Newer clients" data-notes="Two newer clients. Axon Pulse makes an aviation security product. They came with a vague Claude script and not much else, and I built them the product. qbiq is just starting. It's floor plans, a format nobody calls exciting, and I'm developing a visual language that makes it feel appealing and a bit futuristic. Both are the same kind of job: take something unglamorous and technical and make it worth looking at.">
+      <div class="chip">Newer clients</div>
+      <h2 class="h">Newer clients.</h2>
+      <div class="card" style="left:70px;top:270px;width:720px;height:540px"><b>Axon Pulse</b><p style="margin-top:4px">Aviation security</p>
+        <div class="slot" style="margin-top:22px;height:250px;border-color:rgba(10,13,20,.25);color:rgba(10,13,20,.55)">Product screens<br>to add</div>
+        <p style="margin-top:24px;color:var(--INK);font-weight:600">They arrived with a vague Claude script. I built the product.</p></div>
+      <div class="card" data-step="1" style="left:810px;top:270px;width:720px;height:540px"><b>qbiq</b><p style="margin-top:4px">Floor plans · just starting</p>
+        <div class="slot" style="margin-top:22px;height:250px;border-color:rgba(10,13,20,.25);color:rgba(10,13,20,.55)">Visual language<br>to add</div>
+        <p style="margin-top:24px;color:var(--INK);font-weight:600">A visual language that makes floor plans appealing, and a little futuristic.</p></div>
     </section>
 
     <section class="s blue" data-name="Systems" data-notes="The best compliment is a team that keeps shipping without me. YAAP is a video podcast I co-created at AI21: identity, studio, and Descript templates, so the team produced about twenty episodes on their own. For Wordtune I did the motion for many of its animations. In both, the real output was the system behind the videos.">
@@ -300,8 +311,9 @@ function film(t, calm) { x.fillStyle = INK; x.fillRect(0, 0, W, H);
     for (let X = -20; X <= W + 20; X += 16) { const Yb = 20 + k * 46 + Math.sin(X / 150 + t * 1.1 + k) * lerp(70, 5, calm) + Math.sin(X / 55 - t * 1.7 + k * 2) * lerp(20, 0, calm); X === -20 ? x.moveTo(X, Yb) : x.lineTo(X, Yb); } x.stroke(); }
   x.globalAlpha = 1; const g = x.createRadialGradient(800, 450, 300, 800, 450, 1000); g.addColorStop(0, 'rgba(10,13,20,0)'); g.addColorStop(1, 'rgba(10,13,20,.85)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
 // clients as distant stars: white logos beside small glowing points, drifting with a little parallax
-const CLIENTS = [['logo-notch.png', 900, 200, 1], ['logo-elementor.svg', 1130, 150, .45], ['logo-island.png', 1250, 262, .8], ['logo-noma.png', 1000, 335, .5], ['logo-dappas.png', 1330, 388, .3]].map(([f, X, Yy, d]) => {
+const CLIENTS = [['logo-notch.png', 900, 200, 1], ['logo-elementor.svg', 1130, 150, .45], ['logo-island.png', 1250, 262, .8], ['logo-noma.png', 1000, 335, .5], ['logo-dappas.png', 1330, 388, .3], ['text:Axon Pulse', 1390, 205, .7], ['text:qbiq', 1120, 445, .4]].map(([f, X, Yy, d]) => {
   const o = { X, Yy, d, ready: false }, im = new Image();
+  if (f.startsWith('text:')) { document.fonts.load('800 40px "Mona Sans"').finally(() => { const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '800 52px "Mona Sans", sans-serif'; c.width = Math.ceil(g.measureText(f.slice(5)).width) + 6; c.height = 70; g.font = '800 52px "Mona Sans", sans-serif'; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(f.slice(5), 3, 36); o.c = c; o.ready = true; }); return o; }
   im.onload = () => { const h = 64, w = Math.round(im.naturalWidth * h / im.naturalHeight) || h * 4, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); o.c = c; o.ready = true; };
   im.src = 'm/' + f; return o; });
 function drawClients(t) { const a = step >= 1 ? cl((performance.now() - stepT) / 1400) : 0, b = .45 + .55 * a;   // the stars are always there; the logos light up on the last build
@@ -312,7 +324,7 @@ function drawClients(t) { const a = step >= 1 ? cl((performance.now() - stepT) /
 const GLYPHS = 'MAESTROJAMBAARDENTNOTCHYAAPWORDTUNEELEMENTORISLANDLIGHTRICKS'.split('');
 const IMGS = ['maestro-hero', 'jamba', 'yaap', 'wordtune', 'elementor', 'island', 'notch-adam', 'ardent-deck'].map((n) => Object.assign(new Image(), { src: `m/${n}.jpg` }));
 const OC = Object.assign(document.createElement('canvas'), { width: W, height: H }), o = OC.getContext('2d');
-const NAMES = [['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Tech and cyber clients', '2025–']];
+const NAMES = [['Lightricks', 'Head of Product Creative', '2017–22'], ['AI21 Labs', 'Marketing design + video', '2022–26'], ['Freelance', 'Tech and security clients', '2025–']];
 const SCENES = {
   bubbles(t) {
     const nm = () => { x.fillStyle = '#DDE8F5'; x.fillRect(0, 0, W, H); x.fillStyle = INK; x.font = '900 200px "Mona Sans", sans-serif'; x.fillText('Ariel Paz', 64, 470);
