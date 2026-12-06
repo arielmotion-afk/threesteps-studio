@@ -119,10 +119,10 @@ button.main{background:var(--Y);color:#0A0D14}
       <div class="panel" style="bottom:auto;top:620px;background:none;padding:0"><em>Light,</em> mostly.</div>
     </section>
 
-    <section class="s dark" data-scene="helix" data-steps="3" data-name="My path" data-notes="Career first. Five years at Lightricks, from leading six designers to heading product creative. Four years at AI21 Labs, senior marketing designer and video lead. And the last year and a bit, freelance for tech and cyber companies. The logos are on screen. Before all that, a design degree at Bezalel, and a semester in Lucerne, which was more life than career, but it's a good story.">
+    <section class="s dark" data-scene="helix" data-steps="2" data-name="My path" data-notes="Career first. Five years at Lightricks, from leading six designers to heading product creative. Four years at AI21 Labs, senior marketing designer and video lead. And the last year and a bit, freelance for tech and cyber companies. The logos are on screen. Before all that, a design degree at Bezalel, and a semester in Lucerne, which was more life than career, but it's a good story.">
       <div class="chip">My path</div>
       <h2 class="h" style="color:#fff">How I<br><span class="dim">got here.</span></h2>
-      <p class="cap" data-step="3" style="left:70px;top:745px;width:520px;line-height:1.5"><b style="color:#fff">Before:</b> Bezalel, B.Des. Visual Communication<br><b style="color:#fff">Off the CV:</b> a semester in Lucerne, 2014–15</p>
+      <p class="cap" data-step="2" style="left:70px;top:745px;width:520px;line-height:1.5"><b style="color:#fff">Before:</b> Bezalel, B.Des. Visual Communication<br><b style="color:#fff">Off the CV:</b> a semester in Lucerne, 2014–15</p>
     </section>
 
     <section class="s cream" data-name="Lightricks" data-notes="At Lightricks I grew from six designers to thirteen, across motion, graphic design and 3D. What I'm proudest of isn't one piece. It's the motion standards we set for the whole company, so many teams shipping at once still felt like one product, in apps used by millions.">
@@ -304,7 +304,7 @@ const CLIENTS = [['logo-notch.png', 900, 200, 1], ['logo-elementor.svg', 1130, 1
   const o = { X, Yy, d, ready: false }, im = new Image();
   im.onload = () => { const h = 64, w = Math.round(im.naturalWidth * h / im.naturalHeight) || h * 4, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); o.c = c; o.ready = true; };
   im.src = 'm/' + f; return o; });
-function drawClients(t) { const a = step >= 3 ? cl((performance.now() - stepT) / 1400) : 0, b = .45 + .55 * a;   // the stars are always there; the logos light up on the last build
+function drawClients(t) { const a = step >= 1 ? cl((performance.now() - stepT) / 1400) : 0, b = .45 + .55 * a;   // the stars are always there; the logos light up on the last build
   CLIENTS.forEach((o, k) => { const X = o.X + Math.sin(t * .3 + k * 2) * 9 * o.d, Yy = o.Yy + Math.cos(t * .25 + k * 3) * 5 * o.d, tw = .7 + .3 * Math.sin(t * 1.6 + k * 5);
     x.globalAlpha = b; glow(X, Yy, 26 * o.d + 8, 'rgba(190,220,255,.6)'); x.globalAlpha = 1; dot(X, Yy, 1.6 + o.d * 4, '#fff', b * tw);
     if (o.d > .75) { x.strokeStyle = `rgba(220,235,255,${.45 * b * tw})`; x.lineWidth = 1.2; const L = 9 + 6 * tw; x.beginPath(); x.moveTo(X - L, Yy); x.lineTo(X + L, Yy); x.moveTo(X, Yy - L * 1.3); x.lineTo(X, Yy + L * 1.3); x.stroke(); }
@@ -337,7 +337,7 @@ const SCENES = {
     for (let k = 0; k < 4; k++) { const yy = (t * 260 + k * 105) % 420; glow(800, yy, 16, 'rgba(255,201,60,.7)'); dot(800, yy, 3, '#fff'); }   // ref 4: light dripping down
     glow(800, 420, 90 + Math.sin(t * 2) * 8, 'rgba(255,201,60,.85)'); dot(800, 420, 9, '#fff'); },
   helix(t, p) { SCENES.helixBase(t, p); drawClients(t); },
-  helixBase(t, p) { space(t); spool += (step / 3 - spool) * .05; const N = 360, base = 560;
+  helixBase(t, p) { space(t); spool += ((performance.now() - t0 > 2200 ? 1 : 0) - spool) * .035; /* it unspools by itself shortly after the slide opens */ const N = 360, base = 560;
     const P = (u) => { const a = u * Math.PI * 9 + t * .6, k = cl((spool * 1.3 - u) * 3); return [140 + u * 1320, base + Math.sin(a) * 150 * (1 - k), Math.cos(a) * (1 - k), k]; };
     let lastS = null; x.lineCap = 'round';
     for (let i = 0; i < N; i++) { const [X, Yy, z, k] = P(i / N); if (k > .97) { if (lastS) { x.strokeStyle = 'rgba(255,201,60,.9)'; x.lineWidth = 4; x.beginPath(); x.moveTo(...lastS); x.lineTo(X, Yy); x.stroke(); } lastS = [X, Yy]; }
