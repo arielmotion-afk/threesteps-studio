@@ -272,3 +272,4 @@ Instagram links can't be opened from the cloud session; when we look at these, s
 
 - 3 Dec · Instagram · https://www.instagram.com/p/Dgfs52gmjQ4/
 - 6 Dec · Instagram (carousel, image 7) · https://www.instagram.com/p/DfmrgHfjZPM/?img_index=7
+- 6 Dec · Instagram · https://www.instagram.com/p/DgIdc7ko7eV/
