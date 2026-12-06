@@ -83,7 +83,8 @@ Reference: “Nobody modeled this CD player. Claude wrote it.” Every object bu
 
 - [ ] **Bezalel photos** (for the path)
 - [ ] **2–3 Lightricks pieces** (slide 7)
-- [ ] **Newer clients (Axon Pulse, qbiq):** logos, 2–3 visuals each, and **confirm you can show both publicly** (client permission). Axon Pulse is framed as an aviation security product only; the story is “arrived with a vague script, I built the product”. qbiq is framed as early: a visual language that makes floor plans appealing and futuristic. New slide “Newer clients” sits after Notch; both also appear as stars on the path slide
+- [ ] **AxonPulse concept film:** its own slide (“AI co-pilot concept film”, 11), told as overload → clarity, with the Weavy process (your 70/30 story). **The client name stays off the slides until they confirm you can name them** (defense work). Only the safe frames: takeoff and formation, CO-PILOT ACTIVE cockpit, alerts stacking, the hand freeze, chip, APPROVED, network map, calm cockpit, title card, plus process material. Skip all ordnance, launches, the missile chase, impacts and the UAV strike. Send the frames (or the safe-frame files) and a one-line answer on naming.
+- [ ] **qbiq:** slide 12, framed as early (“just starting”, a direction, not a result). Send 2–3 visuals and say if I can name them.
 - [ ] **The TFLN explainer** from After Effects (slide 16)
 - [ ] **Which video platform** they use (Zoom, Meet or Teams), to rehearse on it
 - [ ] **Your decisions**, in one message:
